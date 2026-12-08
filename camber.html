@@ -60,6 +60,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 svg{width:100%;height:auto;display:block}
 .anim svg,.m3 svg{background:#fafbfc;border-radius:12px}
 #drive{max-width:560px;margin:0 auto;border-radius:12px}
+.eq{align-items:stretch}
+.pnl{background:#fafbfc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.pnl .sub{margin:0}.pnl #axle{background:transparent!important}.pnl .note{margin:0}.pnl #drive{max-width:100%}
 .step{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px}
 .def{font-size:20px;font-weight:800;text-align:center;margin:4px 0 10px;line-height:1.45}
 .def em{font-style:normal;color:var(--L)}
@@ -103,7 +106,7 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
 <nav class="tabs">
   <a href="./">캐스터</a>
   <a class="on" href="camber.html">캠버</a>
-  <button disabled>토 (준비 중)</button>
+  <a href="toe.html">토</a>
   <button disabled>킹핀 경사각 SAI (준비 중)</button>
   <button disabled>셋백 (준비 중)</button>
   <button disabled>스러스트각 (준비 중)</button>
@@ -144,25 +147,6 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
     <p class="cap" style="text-align:center">무릎 아래(파란 선)를 바퀴라고 생각해 보세요. O다리인 사람은 신발 바깥쪽이, X다리인 사람은 안쪽이 닳죠? 바퀴도 똑같아요.</p>
   </section>
 
-  <section class="card span2 m3">
-    <h2><span class="step">+</span>먼저 알고 가기: 캠버가 커지면 뭐가 달라져요?</h2>
-    <div class="g2">
-      <div>
-        <p class="sub">바퀴를 뒤에서 보면 (슬라이더 평균값)</p>
-        <svg id="side2" viewBox="0 0 400 260"></svg>
-        <p class="note" style="margin:6px 2px 0">아래 주황 사각형 = 타이어가 땅에 닿는 면(밑에서 본 모습). 빨간 부분 = 무게가 몰리는 모서리.</p>
-      </div>
-      <div>
-        <p class="sub">기울인 바퀴를 굴려 보면 (위에서 본 모습)</p>
-        <svg id="coin" viewBox="0 0 400 260"></svg>
-        <p class="note" style="margin:6px 2px 0">동전을 비스듬히 굴리면 기운 쪽으로 휘어 가죠? 바퀴도 기운 쪽으로 가려는 힘이 생겨요.</p>
-      </div>
-    </div>
-    <div class="say">바퀴가 많이 기울수록 → <span style="color:#d98b00">땅에 닿는 면이 한쪽 모서리로 몰려요</span><br>그리고 기운 바퀴는 <span style="color:#d98b00">기운 쪽으로 가려고 해요</span> (정비 용어로 '<span class="term" data-tip="기울어진 바퀴가 기운 쪽으로 가려는 힘. 좌우 캠버가 다르면 이 힘이 달라서 차가 쏠립니다.">캠버 추력</span>'이라고 해요)</div>
-    <div class="key"><b>정의 캠버가 크면(위가 바깥으로):</b> 바깥쪽 모서리만 닿아요 → <b>바깥쪽이 닳고</b>, 바퀴가 바깥으로 가려 해요. 코너에서는 더 기울어서 <b>덜 붙어요.</b><br>
-    <b>부의 캠버가 크면(위가 안쪽으로):</b> 안쪽 모서리만 닿아요 → <b>안쪽이 닳아요</b>(밖에서는 잘 안 보여요). 코너는 잘 붙지만 <b>직진·급제동 때 닿는 면이 줄어요.</b></div>
-  </section>
-
   <section class="card">
     <h2><span class="step">4</span>직접 바꿔 보기 <small>초록 = 정상 범위(예시)</small></h2>
     <div class="ctrl">
@@ -187,40 +171,49 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
   </section>
 
   <section class="card span2 m3">
-    <h2>좌우 차이 → 쏠림</h2>
-    <div class="pullgrid">
+    <h2><span class="step">+</span>먼저 알고 가기: 캠버가 커지면 뭐가 달라져요? <small>위 슬라이더 평균값</small></h2>
+    <div class="g2">
       <div>
-        <p class="sub">뒤에서 본 양쪽 바퀴 + 각 바퀴가 미는 방향</p>
-        <svg id="axle" viewBox="0 0 440 300"></svg>
+        <p class="sub">바퀴를 뒤에서 보면</p>
+        <svg id="side2" viewBox="0 0 400 260"></svg>
+        <p class="note" style="margin:6px 2px 0">아래 주황 사각형 = 타이어가 땅에 닿는 면(밑에서 본 모습). 빨간 부분 = 무게가 몰리는 모서리.</p>
       </div>
       <div>
-        <p class="sub">힘겨루기 미터</p>
-        <svg id="meter" viewBox="0 0 300 165"></svg>
-        <p class="sub" style="margin-top:10px">운전석에서 본 핸들</p>
-        <svg id="cock" viewBox="0 0 300 130"></svg>
+        <p class="sub">기울인 바퀴를 굴려 보면 (위에서 본 모습)</p>
+        <svg id="coin" viewBox="0 0 400 260"></svg>
+        <p class="note" style="margin:6px 2px 0">동전을 비스듬히 굴리면 기운 쪽으로 휘어 가죠? 바퀴도 기운 쪽으로 가려는 힘이 생겨요.</p>
       </div>
     </div>
-    <div class="say" id="pullSay"></div>
-    <p class="note" style="text-align:center">양쪽 바퀴가 각자 기운 쪽으로 미는 힘겨루기로 단순화한 그림입니다. 실제 쏠림에는 캐스터·타이어 상태도 함께 작용합니다.</p>
+    <div class="say">바퀴가 많이 기울수록 → <span style="color:#d98b00">땅에 닿는 면이 한쪽 모서리로 몰려요</span><br>그리고 기운 바퀴는 <span style="color:#d98b00">기운 쪽으로 가려고 해요</span> (정비 용어로 '<span class="term" data-tip="기울어진 바퀴가 기운 쪽으로 가려는 힘. 좌우 캠버가 다르면 이 힘이 달라서 차가 쏠립니다.">캠버 추력</span>'이라고 해요)</div>
+    <div class="key"><b>정의 캠버가 크면(위가 바깥으로):</b> 바깥쪽 모서리만 닿아요 → <b>바깥쪽이 닳고</b>, 바퀴가 바깥으로 가려 해요. 코너에서는 더 기울어서 <b>덜 붙어요.</b><br>
+    <b>부의 캠버가 크면(위가 안쪽으로):</b> 안쪽 모서리만 닿아요 → <b>안쪽이 닳아요</b>(밖에서는 잘 안 보여요). 코너는 잘 붙지만 <b>직진·급제동 때 닿는 면이 줄어요.</b></div>
   </section>
 
   <section class="card span2 m3">
-    <h2>운전자가 느끼는 것 <small>지금 값에서 생기는 증상만 카드로 떠요</small></h2>
-    <p class="sub">고속 직진 · 반투명한 차 = 정상 차</p>
-    <svg id="lane" viewBox="0 0 600 200"></svg>
-    <div class="cards" id="cards" style="margin-top:12px"></div>
-  </section>
-
-  <section class="card span2">
-    <h2>주행해 보기</h2>
+    <h2>캠버가 틀어지면 뭐가 달라져요? <small>위 슬라이더 값</small></h2>
     <div class="modes">
       <button data-m="straight" class="on">직진</button>
       <button data-m="left">좌회전</button>
       <button data-m="right">우회전</button>
       <button data-m="roll">코너에서 차가 기울 때</button>
     </div>
-    <svg id="drive" viewBox="0 0 680 560"></svg>
+    <div class="g2 eq">
+      <div class="pnl">
+        <p class="sub">뒤에서 본 양쪽 바퀴 + 각 바퀴가 미는 방향</p>
+        <svg id="axle" viewBox="0 0 440 340"></svg>
+        <p class="note">양쪽 바퀴가 각자 기운 쪽으로 미는 힘겨루기로 단순화했어요. 실제 쏠림에는 캐스터·타이어 상태도 함께 작용합니다.</p>
+      </div>
+      <div class="pnl">
+        <p class="sub">주행해 보기 (위에서 본 모습)</p>
+        <svg id="drive" viewBox="0 0 680 560"></svg>
+      </div>
+    </div>
     <div class="explain" id="explain"></div>
+  </section>
+
+  <section class="card span2 m3">
+    <h2>운전자가 느끼는 것 <small>지금 값에서 생기는 증상만 카드로 떠요</small></h2>
+    <div class="cards" id="cards"></div>
   </section>
 
   <section class="card span2">
@@ -501,35 +494,10 @@ function buildPull(){
   const net=ad>0.25?-sgn(diff)*clamp(ad*34,14,110):0;
   g+=net?arrowH(220+sgn(net)*18,258,net,'#d64545',6):'';
   g+=`<text x="220" y="298" text-anchor="middle" font-size="12" font-weight="800" fill="${net?'#d64545':'#1f9d55'}">${net?`합친 힘: ${dir}으로`:'합친 힘: 비김'}</text>`;
-  $('axle').innerHTML=g;
-  // 미터
-  const m=clamp(diff,-2.5,2.5)*44;
-  let h=`<text x="150" y="26" text-anchor="middle" font-size="15" font-weight="800">차이 ${ad.toFixed(2)}°</text>`;
-  h+=`<rect x="30" y="62" width="240" height="18" rx="9" fill="#eceef2"/><rect x="128" y="62" width="44" height="18" fill="#c9ecd7"/><line x1="150" y1="56" x2="150" y2="86" stroke="#9aa3b2" stroke-width="2"/>`;
-  h+=`<circle cx="${(150-m).toFixed(1)}" cy="71" r="13" fill="${ad>N.cross?'#d64545':'#1f9d55'}" stroke="#fff" stroke-width="3"/>`;
-  h+=`<text x="30" y="108" font-size="12" fill="${LC}">← 왼쪽으로</text><text x="270" y="108" text-anchor="end" font-size="12" fill="${RC}">오른쪽으로 →</text>`;
-  h+=`<text x="150" y="145" text-anchor="middle" font-size="16" font-weight="800" fill="${ad>N.cross?'#d64545':'#1f9d55'}">${ad>N.cross?`${dir}이 이김 → ${dir}으로 쏠림`:'비김 → 똑바로'}</text>`;
-  $('meter').innerHTML=h;
-  const rot=ad>N.cross?(diff>0?28:-28):0;
-  $('cock').innerHTML=wheel(150,56,rot,42)+`<text x="150" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="${ad>N.cross?'#d64545':'#1f9d55'}">${ad>N.cross?`핸들을 ${diff>0?'오른쪽':'왼쪽'}으로 계속 잡아 줘야 해요`:'손을 놓아도 똑바로 가요'}</text>`;
-  $('pullSay').innerHTML=ad<=0.25?'양쪽 바퀴가 미는 힘이 같아서 <span style="color:#1f9d55">비겨요 → 똑바로 가요</span>'
-    :ad<=N.cross?'조금 차이 나지만 0.5° 이내라 <span style="color:#1f9d55">거의 느끼지 못해요</span>'
-    :`${dir} 바퀴가 반대쪽보다 더 정(+) 쪽(위가 바깥)이라 ${dir}으로 미는 힘이 세요 → <span style="color:#d64545">${dir}으로 쏠려요</span>`;
+  $('axle').innerHTML='<g transform="translate(0 20)">'+g+'</g>';
 }
 
 /* ---------- 운전자가 느끼는 것 ---------- */
-function aLane(t){
-  const p=((t/1000)%4.5)/4.5,x=30+520*p,diff=S.L-S.R,ad=Math.abs(diff),d=sgn(diff);
-  const k=ad>0.25?(ad-0.25)*40:0,drift=Math.min(k*p*p,52),ang=-d*Math.min(Math.atan2(2*k*p,520)*180/Math.PI*2,8);
-  let g=`<rect x="0" y="15" width="600" height="170" fill="#5d6470"/>`;
-  const off=(t/8)%50;
-  for(const yy of[40,160])for(let xx=-50+off;xx<600;xx+=50)g+=`<rect x="${xx.toFixed(1)}" y="${yy-2}" width="26" height="4" fill="#fff" opacity=".8"/>`;
-  g+=carTop(x,100,90,'#ffffff',0.35);
-  g+=carTop(x,100-d*drift,90+ang,'#e0582b');
-  g+=`<text x="590" y="180" text-anchor="end" font-size="13" fill="#fff">진행 →</text>`;
-  if(ad>N.cross)g+=`<text x="10" y="34" font-size="13" font-weight="700" fill="#fff">손을 놓으면 ${diff>0?'왼쪽(위)':'오른쪽(아래)'}으로 흘러요</text>`;
-  $('lane').innerHTML=g;
-}
 function sc(tag,tc,title,svg,ch,note){
   return `<div class="sc"><h3><span class="tag" style="background:${tc}">${tag}</span>${title}</h3>${svg?`<svg viewBox="0 0 300 150" style="background:#fafbfc;border-radius:10px">${svg}</svg>`:''}${ch?`<div class="chain2">${ch.map((x,i)=>(i?'<em>→</em>':'')+`<span>${x}</span>`).join('')}</div>`:''}${note?`<p class="note">${note}</p>`:''}</div>`;
 }
@@ -541,7 +509,7 @@ function buildCards(){
     const s=`<text x="75" y="20" text-anchor="middle" font-size="12" fill="#5b6475">정상</text><text x="225" y="20" text-anchor="middle" font-size="12" font-weight="800">지금</text><line x1="150" y1="10" x2="150" y2="145" stroke="#e3e6ec"/>`+
       `<line x1="75" y1="135" x2="75" y2="40" stroke="#1f9d55" stroke-width="3" stroke-dasharray="6 5"/>`+carTop(75,112,0,'#9aa3b2',1,0.45)+
       `<path d="M225 135 Q225 70 ${225+d*55} 40" fill="none" stroke="#d64545" stroke-width="3" stroke-dasharray="6 5"/>`+carTop(225,112,0,'#e0582b',1,0.45);
-    out.push(sc('좌우 차이','#d64545',`"손을 놓으면 ${dir}으로 흘러요"`,s,[`좌우 차이 ${ad.toFixed(2)}°`,`더 정(+) 쪽인 ${dir} 바퀴가 그쪽으로 끎`,`${dir}으로 쏠림`],'"차가 한쪽으로 쏠려요"로 들어오는 대표 증상이에요. 캐스터·타이어도 같이 봐요.'));
+    out.push(sc('좌우 차이','#d64545',`"손을 놓으면 ${dir}으로 흘러요"`,s,[`좌우 차이 ${ad.toFixed(2)}°`,`더 정(+) 쪽인 ${dir} 바퀴가 그쪽으로 끎`,`${dir}으로 쏠림`,`핸들을 반대로 잡아야 직진`],'"차가 한쪽으로 쏠려요"로 들어오는 대표 증상이에요. 캐스터·타이어도 같이 봐요.'));
   }
   const pos=[['L',L],['R',R]].filter(([,c])=>c>N.max).sort((a,b)=>b[1]-a[1]);
   if(pos.length){
@@ -663,8 +631,8 @@ function update(){
 }
 const VIS=new Set();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?VIS.add(e.target.id):VIS.delete(e.target.id)));
-['concept','why','legs','coin','lane','drive'].forEach(id=>io.observe($(id)));
-const AN={concept:aConcept,why:aWhy,legs:aLegs,coin:aCoin,lane:aLane,drive:aDrive};
+['concept','why','legs','coin','drive'].forEach(id=>io.observe($(id)));
+const AN={concept:aConcept,why:aWhy,legs:aLegs,coin:aCoin,drive:aDrive};
 function loop(t){for(const k in AN)if(VIS.has(k))AN[k](t);requestAnimationFrame(loop)}
 setCap();update();
 for(const k in AN)AN[k](0);
