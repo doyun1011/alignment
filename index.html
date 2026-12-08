@@ -50,7 +50,7 @@ canvas{width:100%;max-width:520px;display:block;margin:0 auto;border-radius:10px
 .explain{font-size:14px;margin-top:8px;padding:10px;border-radius:10px;background:#f6f7fa}
 .explain b{color:var(--ink)}
 .sym{display:grid;gap:9px}
-.sym .item{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center;font-size:14px}
+.sym .item{display:grid;grid-template-columns:136px 1fr;gap:8px;align-items:center;font-size:14px}
 .sym .name{font-weight:700}
 .bar{height:10px;border-radius:6px;background:#eceef2;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:6px}
@@ -60,6 +60,26 @@ canvas{width:100%;max-width:520px;display:block;margin:0 auto;border-radius:10px
 .sides{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sides svg,.front svg,.wear svg{width:100%;height:auto;display:block}
 .legendL{color:var(--L);font-weight:700}.legendR{color:var(--R);font-weight:700}
+.anim svg{width:100%;height:auto;display:block;background:#fafbfc;border-radius:12px}
+.step{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px}
+.def{font-size:20px;font-weight:800;text-align:center;margin:4px 0 10px;line-height:1.45}
+.def em{font-style:normal;color:var(--L)}
+.caption{font-size:21px;font-weight:800;text-align:center;margin:12px 0 4px;min-height:34px}
+.actl{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px}
+.actl button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:15px}
+.dots{display:flex;gap:6px;margin:0 6px}.dots b{width:10px;height:10px;border-radius:50%;background:#c8ccd4;cursor:pointer}.dots b.on{background:var(--accent)}
+.more{margin-top:10px;font-size:14px;background:#f6f7fa;border-radius:10px;padding:8px 12px}
+.more summary{color:var(--sub)}.more p{margin:6px 0}
+.why{border:1px solid var(--L);color:var(--L);background:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px;margin-left:6px;vertical-align:1px}
+.why.on{background:var(--L);color:#fff}
+.chain{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#f1f5ff;border-radius:10px;padding:10px}
+.chain span{background:#fff;border:1px solid #c9d8fb;border-radius:8px;padding:4px 9px;font-size:13px}
+.chain em{font-style:normal;color:var(--L);font-weight:800}
+.chain small{flex-basis:100%;color:var(--sub);font-size:12px}
+.golink{color:var(--L);font-weight:700;cursor:pointer;text-decoration:underline}
+.term{border-bottom:2px dotted var(--L);cursor:pointer;font-weight:600}
+#whyCard{scroll-margin-top:64px}
+#tip{position:absolute;max-width:260px;background:#1d2330;color:#fff;font-size:13px;padding:8px 10px;border-radius:8px;z-index:20;display:none;line-height:1.5}
 footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color:var(--sub)}
 </style>
 </head>
@@ -78,21 +98,41 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
 </nav>
 
 <main>
-  <section class="card span2">
-    <details>
-      <summary>캐스터란? (눌러서 보기)</summary>
-      <ul>
-        <li><b>정의</b>: 차를 <b>옆에서</b> 봤을 때, 바퀴가 도는 축(조향축: 스트럿 윗부분 ~ 아래 볼조인트)이 수직선에서 기울어진 각도.</li>
-        <li><b>+ 캐스터(정)</b>: 축의 위쪽이 <b>뒤로</b> 누움. 요즘 승용차는 거의 다 +.</li>
-        <li><b>− 캐스터(부)</b>: 축의 위쪽이 <b>앞으로</b> 누움.</li>
-        <li><b>트레일</b>: 축을 땅까지 연장한 점이 타이어 접지점보다 앞에 있는 거리. 마트 카트 바퀴처럼 바퀴가 <b>뒤에서 끌려가며</b> 똑바로 서려는 힘(복원력)이 생깁니다.</li>
-        <li><b>역할</b>: 직진 안정성, 핸들 복원력. 너무 크면 핸들이 무겁고, 좌우가 다르면 <b>캐스터가 작은 쪽으로 쏠림</b>.</li>
-      </ul>
+  <section class="card span2 anim">
+    <h2><span class="step">1</span>캐스터가 뭐예요?</h2>
+    <div class="def">옆에서 봤을 때, <em>바퀴가 도는 축</em>이 <em>뒤로 누운 각도</em></div>
+    <svg id="concept" viewBox="0 0 600 260"></svg>
+    <details class="more"><summary>자세히 ▾</summary>
+      <p><b>바퀴가 도는 축(조향축)</b>: 핸들을 돌릴 때 바퀴가 도는 중심선. 스트럿 윗부분 ~ 아래 볼조인트를 잇는 선입니다.</p>
+      <p><b>+ 캐스터</b>: 축의 위가 뒤로 누움. 요즘 승용차는 거의 다 + 입니다. <b>− 캐스터</b>: 위가 앞으로 누움.</p>
     </details>
   </section>
 
+  <section class="card span2 anim" id="whyCard">
+    <h2><span class="step">2</span>그래서 뭐가 좋아요?</h2>
+    <svg id="why" viewBox="0 0 600 300"></svg>
+    <div class="caption" id="cap"></div>
+    <div class="actl">
+      <button id="aPrev">◀</button>
+      <button id="aPlay">⏸ 멈춤</button>
+      <div class="dots" id="dots"><b></b><b></b><b></b></div>
+      <button id="aNext">▶</button>
+    </div>
+    <details class="more"><summary>자세히 ▾</summary>
+      <p><b>① 트레일</b>: 바퀴가 도는 축을 땅까지 늘리면, 타이어가 땅에 닿는 점보다 앞에 닿습니다. 이 앞뒤 거리를 트레일이라고 합니다.</p>
+      <p><b>② 복원력</b>: 차가 앞으로 가면 땅은 타이어를 뒤로 잡아당깁니다. 타이어가 회전 중심보다 뒤에 있으니 깃발처럼 뒤따라가며 일직선이 됩니다. 캐스터가 0°면 트레일이 없어서 틀어진 채로 남습니다. 이 힘이 직진 안정성과 핸들 복원력입니다.</p>
+      <p><b>③ 후진</b>: 뒤로 가면 땅이 타이어를 반대로 밀어, 바퀴가 일직선이 아니라 더 꺾이는 쪽으로 돌아갑니다. 후진할 때 핸들을 꼭 잡아야 하는 이유입니다.</p>
+    </details>
+  </section>
+
+  <section class="card span2 anim">
+    <h2><span class="step">3</span>이미 겪어 봤어요: 마트 카트</h2>
+    <svg id="cart" viewBox="0 0 600 170"></svg>
+    <div class="caption" style="font-size:18px">밀면 앞바퀴가 뒤로 따라붙어 일직선 — 캐스터와 같은 원리예요</div>
+  </section>
+
   <section class="card">
-    <h2>값 조절 <small>초록 = 정상 범위(예시)</small></h2>
+    <h2><span class="step">4</span>직접 바꿔 보기 <small>초록 = 정상 범위(예시)</small></h2>
     <div class="ctrl">
       <div class="row"><label class="legendL">왼쪽</label><input id="sL" type="range" min="-3" max="10" step="0.25" value="4"><span class="val" id="vL"></span></div>
       <div class="row"><label class="legendR">오른쪽</label><input id="sR" type="range" min="-3" max="10" step="0.25" value="4"><span class="val" id="vR"></span></div>
@@ -110,7 +150,7 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
   </section>
 
   <section class="card">
-    <h2>결과 <small>지금 값 기준</small></h2>
+    <h2>결과 <small>지금 값 기준 · '왜?'를 누르면 이유가 나와요</small></h2>
     <div class="sym" id="sym"></div>
   </section>
 
@@ -129,13 +169,13 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
   <section class="card">
     <h2>옆에서 본 모습 <small>차 앞쪽 →</small></h2>
     <div class="sides"><div id="sideL"></div><div id="sideR"></div></div>
-    <p class="cap">그림은 잘 보이게 각도를 3배 과장했습니다. 빨간 점 = 축이 땅에 닿는 점, 검은 점 = 타이어 접지점.</p>
+    <p class="cap">그림은 잘 보이게 각도를 3배 과장했습니다. 빨간 점 = 축이 땅에 닿는 점, 검은 점 = 타이어 접지점. 두 점 사이 = <span class="term" data-tip="축을 땅까지 늘린 점과 타이어가 땅에 닿는 점 사이의 앞뒤 거리. 길수록 바퀴가 똑바로 서려는 힘이 셉니다.">트레일</span></p>
   </section>
 
   <section class="card">
     <h2>회전할 때 캠버 변화 <small>뒤에서 본 모습</small></h2>
     <div class="front" id="front"></div>
-    <p class="cap">캐스터가 있으면 핸들을 꺾을 때 바깥 바퀴는 −캠버, 안쪽 바퀴는 +캠버 쪽으로 기웁니다. 주행해 보기에서 좌·우회전을 고르면 실시간으로 움직입니다. (그림 3배 과장)</p>
+    <p class="cap"><span class="term" data-tip="앞(뒤)에서 봤을 때 바퀴가 안팎으로 기울어진 각도. 위가 차 안쪽으로 기울면 − 캠버.">캠버</span> 변화: 캐스터가 있으면 핸들을 꺾을 때 바깥 바퀴는 −캠버, 안쪽 바퀴는 +캠버 쪽으로 기웁니다. 주행해 보기에서 좌·우회전을 고르면 실시간으로 움직입니다. (그림 3배 과장)</p>
   </section>
 
   <section class="card span2 wear">
@@ -190,15 +230,40 @@ function judge(){
   return r;
 }
 const word={ok:'정상',warn:'주의',bad:'이상'};
+const openWhy=new Set();
+function chain(steps,note,go){
+  return `<div class="chain">${steps.map(s=>`<span>${s}</span>`).join('<em>→</em>')}${note||go!==undefined?`<small>${note||''}${go!==undefined?` <span class="golink" onclick="goScene(${go})">원리 애니메이션 보기</span>`:''}</small>`:''}</div>`;
+}
+function whyChains(r){
+  const ad=Math.abs(r.diff),big=r.diff>0?'오른쪽':'왼쪽',small=r.diff>0?'왼쪽':'오른쪽',a=r.avg;
+  return {
+    pull: ad<=N.cross
+      ? chain(['좌우 캐스터가 거의 같음','양쪽 바퀴가 미는 힘이 같음','어느 쪽으로도 안 밀림'],'양쪽 바퀴가 서로 가운데로 미는 힘겨루기라고 생각하면 쉬워요.')
+      : chain([`${big} 캐스터가 더 큼`,`${big} 바퀴가 차를 더 세게 밂`,`약한 ${small}으로 밀려남`],'양쪽 바퀴가 서로 가운데로 미는 힘겨루기라고 생각하면 쉬워요. ※ 실제로는 차 무게·킹핀 경사각이 함께 작용하는 것을 단순하게 줄인 설명입니다.'),
+    weight: a>N.max ? chain(['캐스터 큼','트레일 김','바퀴를 세우는 힘이 셈','그 힘을 이기고 돌려야 해서 무거움'],'',1)
+      : a<N.min ? chain(['캐스터 작음','트레일 짧음','바퀴를 세우는 힘이 약함','핸들이 가벼움 (대신 불안정)'],'',1)
+      : chain(['캐스터 적당','트레일 적당','세우는 힘 적당','무게 적당'],'',1),
+    ret: a<=0 ? chain(['캐스터 0° 이하','트레일 없음(또는 반대)','땅이 당겨도 바퀴가 따라오지 않음','핸들이 안 돌아옴'],'',1)
+      : chain(['트레일 있음','땅이 타이어를 뒤로 당김','바퀴가 깃발처럼 뒤따라감','핸들이 가운데로 돌아옴'],'캐스터가 클수록 트레일이 길어 더 빨리 돌아와요.',1),
+    stab: a<N.min ? chain(['캐스터 작음','트레일 짧음','작은 요철에도 바퀴가 틀어지고 잘 안 돌아옴','차가 좌우로 흐름'],'',1)
+      : ad>N.cross ? chain(['좌우 캐스터가 다름','한쪽으로 계속 밀림','핸들을 반대로 잡고 달려야 함'],'')
+      : chain(['트레일이 바퀴를 계속 일직선으로 세움','손을 살짝 놓아도 똑바로 감'],'',1),
+    shim: a>7.5 ? chain(['캐스터 과대','바퀴를 세우는 힘이 너무 셈','저속에서 바퀴가 좌우로 튕기듯 떨릴 수 있음(시미)'],'')
+      : a<N.min ? chain(['캐스터 부족','바퀴를 잡아 주는 힘이 약함','고속에서 핸들이 가볍게 흔들림'],'')
+      : chain(['캐스터 정상 범위','떨림을 만드는 원인이 아님'],'떨림이 있다면 휠 밸런스·타이어·부싱 등을 먼저 의심해요.')
+  };
+}
 function renderSym(){
-  const r=judge();
+  const r=judge(),W=whyChains(r);
   const bar=(p,c)=>`<div class="bar"><i class="${c}" style="width:${p}%"></i></div>`;
+  const wb=k=>`<button class="why${openWhy.has(k)?' on':''}" data-w="${k}">왜?</button>`;
+  const ch=k=>openWhy.has(k)?W[k]:'';
   $('sym').innerHTML=`
-  <div class="item"><span class="name">쏠림</span><span><span class="badge ${r.pull.c}">${r.pull.t}</span></span><span class="txt">${r.pull.d}</span></div>
-  <div class="item"><span class="name">핸들 무게</span>${bar(r.weight.p,r.weight.c)}<span class="txt"><b>${r.weight.t}</b> · ${r.weight.d}</span></div>
-  <div class="item"><span class="name">핸들 복원력</span>${bar(r.ret.p,r.ret.c)}<span class="txt"><b>${r.ret.t}</b> · ${r.ret.d}</span></div>
-  <div class="item"><span class="name">직진 안정성</span>${bar(r.stab.p,r.stab.c)}<span class="txt"><b>${r.stab.t}</b> · ${r.stab.d}</span></div>
-  <div class="item"><span class="name">떨림</span><span><span class="badge ${r.shim.c}">${r.shim.t}</span></span><span class="txt">${r.shim.d}</span></div>
+  <div class="item"><span class="name">쏠림${wb('pull')}</span><span><span class="badge ${r.pull.c}">${r.pull.t}</span></span><span class="txt">${r.pull.d}</span>${ch('pull')}</div>
+  <div class="item"><span class="name">핸들 무게${wb('weight')}</span>${bar(r.weight.p,r.weight.c)}<span class="txt"><b>${r.weight.t}</b> · ${r.weight.d}</span>${ch('weight')}</div>
+  <div class="item"><span class="name">핸들 복원력${wb('ret')}</span>${bar(r.ret.p,r.ret.c)}<span class="txt"><b>${r.ret.t}</b> · ${r.ret.d}</span>${ch('ret')}</div>
+  <div class="item"><span class="name">직진 안정성${wb('stab')}</span>${bar(r.stab.p,r.stab.c)}<span class="txt"><b>${r.stab.t}</b> · ${r.stab.d}</span>${ch('stab')}</div>
+  <div class="item"><span class="name">떨림${wb('shim')}</span><span><span class="badge ${r.shim.c}">${r.shim.t}</span></span><span class="txt">${r.shim.d}</span>${ch('shim')}</div>
   <div class="item"><span class="name">개별 판정</span><span><span class="legendL">왼쪽 ${fmt(S.L)}</span> <span class="badge ${level(S.L)}">${word[level(S.L)]}</span> &nbsp; <span class="legendR">오른쪽 ${fmt(S.R)}</span> <span class="badge ${level(S.R)}">${word[level(S.R)]}</span></span></div>`;
 }
 
@@ -282,7 +347,8 @@ function renderExplain(){
     h=`<b>직진 (핸들을 살짝 놓았을 때)</b><br>${pullTxt}<br>`+
       (r.avg<N.min?`평균 캐스터가 ${fmt(r.avg)}로 작아 <b>차가 좌우로 흐릅니다(방황)</b>. 트레일이 짧아 바퀴를 똑바로 세우는 힘이 약하기 때문입니다.`
       :r.avg>N.max?`평균 캐스터가 ${fmt(r.avg)}로 커서 직진성은 강하지만 <b>핸들이 무겁고</b> 노면 충격이 핸들로 더 전달됩니다.`
-      :`평균 캐스터 ${fmt(r.avg)}: 바퀴가 카트 바퀴처럼 뒤로 끌려가며 <b>똑바로 서려는 힘</b>이 적당합니다.`);
+      :`평균 캐스터 ${fmt(r.avg)}: 바퀴가 카트 바퀴처럼 뒤로 끌려가며 <b>똑바로 서려는 힘</b>이 적당합니다.`)+
+      `<br><span class="golink" onclick="goScene(1)">왜? → 원리 애니메이션 ② 보기</span>`;
   }else if(S.mode==='left'||S.mode==='right'){
     const dir=S.mode==='left'?'좌회전':'우회전',outer=S.mode==='left'?'오른쪽':'왼쪽',inner=S.mode==='left'?'왼쪽':'오른쪽';
     h=`<b>${dir} 후 핸들을 놓았을 때</b><br>`+
@@ -290,12 +356,13 @@ function renderExplain(){
       :r.avg<N.min?`복원력이 약해 핸들이 <b>천천히</b> 가운데로 돌아옵니다.`
       :`캐스터 덕분에 <b>핸들이 저절로 가운데로 돌아옵니다</b>(복원력). 캐스터가 클수록 빨리 돌아오고 핸들은 무거워집니다.`)+
       `<br>꺾는 동안 바깥 바퀴(${outer})는 −캠버, 안쪽 바퀴(${inner})는 +캠버 쪽으로 기웁니다 → 차체가 기울어도 바깥 타이어가 땅을 잘 잡게 도와줍니다.`+
-      (ad>N.cross?`<br>${pullTxt}`:'');
+      (ad>N.cross?`<br>${pullTxt}`:'')+`<br><span class="golink" onclick="goScene(1)">왜? → 원리 애니메이션 ② 보기</span>`;
   }else{
     h=`<b>후진 (핸들을 살짝 놓았을 때)</b><br>후진하면 접지점과 축의 앞뒤 관계가 반대가 되어 <b>캐스터가 거꾸로 작용</b>합니다. 카트를 뒤로 밀면 바퀴가 휙 돌아가는 것과 같습니다.<br>`+
       (r.avg>0?`그래서 + 캐스터 차는 후진 때 <b>핸들이 가운데로 돌아오지 않고 한쪽으로 꺾이려 합니다</b>(캐스터가 클수록 강함). 후진할 땐 핸들을 꼭 잡고 있어야 하는 이유입니다.`
       :`− 캐스터라 후진 때는 오히려 바퀴가 똑바로 서려 합니다. 대신 전진 때 불안정합니다.`)+
-      `<br><span style="color:#888">실제로는 후진 속도가 느려 힘이 약하지만, 방향은 이렇게 작용합니다.</span>`;
+      `<br><span style="color:#888">실제로는 후진 속도가 느려 힘이 약하지만, 방향은 이렇게 작용합니다.</span>`+
+      `<br><span class="golink" onclick="goScene(2)">왜? → 원리 애니메이션 ③ 보기</span>`;
   }
   $('explain').innerHTML=h;
 }
@@ -407,6 +474,148 @@ function update(reset){
   if(reset)resetSim();
 }
 resetSim();update(false);requestAnimationFrame(loop);
+
+/* ---------- 왜? 버튼 · 용어 풀이 ---------- */
+$('sym').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const k=b.dataset.w;openWhy.has(k)?openWhy.delete(k):openWhy.add(k);renderSym()});
+const tip=document.createElement('div');tip.id='tip';document.body.appendChild(tip);
+document.addEventListener('click',e=>{const t=e.target.closest('.term');if(!t){tip.style.display='none';return}
+  const r=t.getBoundingClientRect();tip.textContent=t.dataset.tip;tip.style.display='block';
+  tip.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+innerWidth-276))+'px';tip.style.top=(window.scrollY+r.bottom+6)+'px'});
+/* ---------- 원리 애니메이션 ---------- */
+(function(){
+const D=Math.PI/180, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const defs=`<defs>
+ <marker id="mo" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="14" refY="11" orient="auto"><path d="M0,0 L22,11 L0,22 z" fill="#d98b00"/></marker>
+</defs>`;
+
+/* ---------- 1. 개념 ---------- */
+function concept(t){
+  const T=t%6; // 0~1 수직, 1~2.5 눕기, 2.5~5 유지, 5~6 복귀
+  let k=T<1?0:T<2.5?ease((T-1)/1.5):T<5?1:1-ease(T-5);
+  const a=20*k*D, real=(5*k).toFixed(1);
+  const cx=300,cy=150,g=235,r=82;
+  const top={x:cx-Math.sin(a)*150,y:cy-Math.cos(a)*150}, bot={x:cx+Math.sin(a)*40,y:cy+Math.cos(a)*40};
+  const arc=k>0.02?`<path d="M ${cx} ${cy-150+55} A 55 55 0 0 0 ${top.x+Math.sin(a)*55} ${top.y+Math.cos(a)*55}" fill="none" stroke="#2563eb" stroke-width="3"/>`:'';
+  return `${defs}
+  <text x="585" y="28" font-size="16" text-anchor="end" fill="#888">차 앞쪽 →</text>
+  <line x1="0" y1="${g}" x2="600" y2="${g}" stroke="#aaa" stroke-width="3"/>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="#2b2f36"/><circle cx="${cx}" cy="${cy}" r="${r*.6}" fill="#c9ced6"/>
+  <line x1="${cx}" y1="${cy-155}" x2="${cx}" y2="${g}" stroke="#aaa" stroke-dasharray="6 6" stroke-width="2"/>
+  <text x="${cx+8}" y="${cy-138}" font-size="13" fill="#999">수직선</text>
+  <line x1="${top.x}" y1="${top.y}" x2="${bot.x}" y2="${bot.y}" stroke="#2563eb" stroke-width="12" stroke-linecap="round" opacity=".9"/>
+  <circle cx="${bot.x}" cy="${bot.y}" r="8" fill="#2563eb"/>
+  ${arc}
+  <text x="${top.x-12}" y="${top.y+8}" font-size="15" text-anchor="end" fill="#2563eb" font-weight="700">바퀴가 도는 축</text>
+  <text x="420" y="120" font-size="44" font-weight="800" fill="#2563eb">+${real}°</text>
+  <text x="420" y="148" font-size="13" fill="#666">${k>0.95?'위가 뒤로 누움 = + 캐스터':k<0.05?'수직 = 0°':''}</text>
+  <text x="16" y="252" font-size="12" fill="#999">그림은 잘 보이게 각도를 과장했어요</text>`;
+}
+
+/* ---------- 2. 원리 3장면 ---------- */
+const SC=[{len:4,cap:'축은 타이어보다 앞에 닿아요'},{len:5,cap:'뒤에서 끌려가니 저절로 똑바로 서요'},{len:4,cap:'후진하면 반대로 더 꺾여요'}];
+let scene=0, st=0, playing=true;
+
+function road(cx,off,dir){ // 진행 방향 표시용 도로 점선
+  let s='';const gap=50,o=((off%gap)+gap)%gap;
+  for(let y=-gap;y<330;y+=gap){const yy=y+o;s+=`<line x1="${cx-95}" y1="${yy}" x2="${cx-95}" y2="${yy+24}" stroke="#ccd" stroke-width="4"/><line x1="${cx+95}" y1="${yy}" x2="${cx+95}" y2="${yy+24}" stroke="#ccd" stroke-width="4"/>`}
+  return s;
+}
+function tire(px,py,th,trail,arrowDir,showArrow){ // 위에서 본 바퀴. px,py=회전 중심
+  const cx=px-Math.sin(th*D)*trail, cy=py+Math.cos(th*D)*trail;
+  let s=`<g transform="translate(${cx} ${cy}) rotate(${th})"><rect x="-20" y="-52" width="40" height="104" rx="10" fill="#2b2f36" opacity=".55"/></g>`;
+  if(trail>0) s+=`<line x1="${px}" y1="${py}" x2="${cx}" y2="${cy}" stroke="#666" stroke-width="2" stroke-dasharray="4 4"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="7" fill="#111"/>`;
+  if(showArrow) s+=`<line x1="${cx}" y1="${cy+arrowDir*8}" x2="${cx}" y2="${cy+arrowDir*70}" stroke="#d98b00" stroke-width="7" marker-end="url(#mo)"/>`;
+  s+=`<circle cx="${px}" cy="${py}" r="9" fill="#d64545"/>`;
+  return {s,cx,cy};
+}
+function why(sc,t){
+  let s=defs;
+  if(sc===0){
+    const cx=300,cy=150,g=260,r=90,a=22*D;
+    const top={x:cx-Math.sin(a)*150,y:cy-Math.cos(a)*150}, gx=cx+Math.tan(a)*(g-cy);
+    const p=clamp((t-0.4)/1.4,0,1), ex=top.x+(gx-top.x)*p, ey=top.y+(g-top.y)*p;
+    s+=`<text x="585" y="26" font-size="15" text-anchor="end" fill="#888">옆에서 본 모습 · 앞 →</text>
+    <line x1="0" y1="${g}" x2="600" y2="${g}" stroke="#aaa" stroke-width="3"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="#2b2f36"/><circle cx="${cx}" cy="${cy}" r="${r*.6}" fill="#c9ced6"/>
+    <line x1="${top.x}" y1="${top.y}" x2="${cx-Math.sin(a)*40}" y2="${cy-Math.cos(a)*40}" stroke="#2563eb" stroke-width="12" stroke-linecap="round"/>
+    <line x1="${top.x}" y1="${top.y}" x2="${ex}" y2="${ey}" stroke="#2563eb" stroke-width="4" stroke-dasharray="10 6"/>
+    <circle cx="${cx}" cy="${g}" r="9" fill="#111"/>
+    <text x="${cx-16}" y="${g+30}" font-size="14" text-anchor="end" font-weight="700">타이어가 닿는 점</text>`;
+    if(p>=1){
+      const blink=t>2?0.55+0.45*Math.sin((t-2)*7):1;
+      s+=`<circle cx="${gx}" cy="${g}" r="9" fill="#d64545"/>
+      <text x="${gx+16}" y="${g+30}" font-size="14" fill="#d64545" font-weight="700">축이 닿는 점</text>`;
+      if(t>2) s+=`<line x1="${cx}" y1="${g-18}" x2="${gx}" y2="${g-18}" stroke="#d98b00" stroke-width="6" opacity="${blink}"/>
+      <text x="${(cx+gx)/2+40}" y="${g-26}" font-size="18" fill="#d98b00" font-weight="800" opacity="${blink}">트레일</text>`;
+    }
+  }else if(sc===1){
+    const off=t*120, hit=1.0;
+    const th0 = t<hit?0:22+2*Math.sin(t*3);              // 0°: 그대로
+    const thP = t<hit?0:t<hit+0.35?22:22*Math.exp(-1.8*(t-hit-0.35)); // +: 복귀
+    s+=`<line x1="300" y1="0" x2="300" y2="300" stroke="#e3e6ec" stroke-width="2"/>`;
+    s+=road(150,off,1)+road(450,off,1);
+    // 돌멩이
+    const sy=-20+ (t*120); if(t<hit+0.4){[150,450].forEach(x=>{s+=`<ellipse cx="${x-12}" cy="${clamp(sy,-20,160)}" rx="9" ry="7" fill="#8b7d6b"/>`})}
+    const A=tire(150,95,th0,0,1,false), B=tire(450,70,thP,55,1,t>hit+0.1&&thP>1.5);
+    s+=A.s+B.s;
+    s+=`<text x="20" y="28" font-size="16" font-weight="800">캐스터 0°</text><text x="20" y="48" font-size="13" fill="#888">(트레일 없음)</text>
+    <text x="320" y="28" font-size="16" font-weight="800" fill="#2563eb">캐스터 +</text><text x="320" y="48" font-size="13" fill="#888">(트레일 있음)</text>
+    <text x="280" y="28" font-size="13" fill="#888" text-anchor="end">진행 ↑</text><text x="300" y="296" font-size="12" fill="#d64545" text-anchor="middle">● 빨간 점 = 바퀴가 도는 중심</text><text x="580" y="28" font-size="13" fill="#888" text-anchor="end">진행 ↑</text>`;
+    if(t>hit+0.6){
+      s+=`<text x="150" y="272" font-size="17" text-anchor="middle" font-weight="800" fill="#d64545">틀어진 채 그대로 ✕</text>
+      <text x="450" y="272" font-size="17" text-anchor="middle" font-weight="800" fill="#1f9d55">${thP<2?'저절로 똑바로 ✓':'뒤로 끌려가며 복귀 중…'}</text>`;
+    }
+    if(t>hit+0.1 && thP>1.5) s+=`<text x="${B.cx+22}" y="${B.cy+48}" font-size="13" fill="#d98b00" font-weight="700">땅이 뒤로 당김</text>`;
+  }else{
+    const off=-t*80, th=clamp(3*Math.exp(1.0*t),0,38);
+    s+=road(300,off,-1);
+    const B=tire(300,90,th,55,-1,true);
+    s+=B.s+`<text x="20" y="28" font-size="16" font-weight="800" fill="#2563eb">캐스터 + · 후진</text>
+    <text x="580" y="28" font-size="14" fill="#888" text-anchor="end">진행 ↓ (후진)</text>
+    <text x="${B.cx-24}" y="${B.cy-40}" font-size="13" fill="#d98b00" font-weight="700" text-anchor="end">땅이 앞으로 밂</text>
+    <text x="300" y="285" font-size="17" text-anchor="middle" font-weight="800" fill="#d64545">${th>20?'점점 더 꺾여요 ✕':''}</text>`;
+  }
+  return s;
+}
+window.goScene=i=>{setScene(i);playing=true;document.getElementById('aPlay').textContent='⏸ 멈춤';document.getElementById('whyCard').scrollIntoView({behavior:'smooth',block:'start'})};
+function setScene(i){scene=(i+3)%3;st=0;document.querySelectorAll('#dots b').forEach((b,k)=>b.classList.toggle('on',k===scene));document.getElementById('cap').textContent=SC[scene].cap}
+document.getElementById('aPrev').onclick=()=>setScene(scene-1);
+document.getElementById('aNext').onclick=()=>setScene(scene+1);
+document.querySelectorAll('#dots b').forEach((b,k)=>b.onclick=()=>setScene(k));
+document.getElementById('aPlay').onclick=e=>{playing=!playing;e.target.textContent=playing?'⏸ 멈춤':'▶ 재생'};
+
+/* ---------- 3. 카트 ---------- */
+function cart(t){
+  const T=t%4, off=T<0.6?0:(T-0.6)*90;
+  const phi=T<0.6?90:90*Math.exp(-2.2*(T-0.6));
+  let s=`<text x="300" y="24" font-size="15" text-anchor="middle" fill="#888">위에서 본 카트 · 밀기 →</text>`;
+  for(let x=-60;x<660;x+=60){const xx=x-((off%60)+60)%60;s+=`<line x1="${xx}" y1="155" x2="${xx+30}" y2="155" stroke="#ccd" stroke-width="4"/>`}
+  s+=`<rect x="190" y="45" width="220" height="90" rx="8" fill="none" stroke="#555" stroke-width="4"/>
+      <line x1="190" y1="60" x2="160" y2="60" stroke="#555" stroke-width="4"/><line x1="190" y1="120" x2="160" y2="120" stroke="#555" stroke-width="4"/><line x1="160" y1="55" x2="160" y2="125" stroke="#555" stroke-width="6"/>`;
+  [[400,55],[400,125]].forEach(([px,py])=>{
+    const dx=-Math.cos(phi*D), dy=Math.sin(phi*D), wx=px+dx*16, wy=py+dy*16, ang=Math.atan2(dy,dx)/D;
+    s+=`<line x1="${px}" y1="${py}" x2="${wx}" y2="${wy}" stroke="#555" stroke-width="3"/>
+        <g transform="translate(${wx} ${wy}) rotate(${ang})"><rect x="-12" y="-5" width="24" height="10" rx="3" fill="#2b2f36"/></g>
+        <circle cx="${px}" cy="${py}" r="5" fill="#d64545"/>`;
+  });
+  [[205,55],[205,125]].forEach(([x,y])=>{s+=`<rect x="${x-12}" y="${y-5}" width="24" height="10" rx="3" fill="#2b2f36"/>`});
+  s+=`<text x="420" y="94" font-size="13" fill="#d64545" font-weight="700">빨간 점 = 회전축</text>`;
+  return s;
+}
+
+/* ---------- 루프 ---------- */
+const $c=document.getElementById('concept'),$w=document.getElementById('why'),$k=document.getElementById('cart');
+let last=performance.now(),gt=0;setScene(0);
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;gt+=dt;
+  if(playing){st+=dt;if(st>SC[scene].len+0.6)setScene(scene+1)}
+  $c.innerHTML=concept(gt);$w.innerHTML=why(scene,Math.min(st,SC[scene].len));$k.innerHTML=cart(gt);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+
 </script>
 </body>
 </html>
