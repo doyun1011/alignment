@@ -108,7 +108,7 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
   <a class="on" href="./">캐스터</a>
   <a href="camber.html">캠버</a>
   <a href="toe.html">토</a>
-  <button disabled>킹핀 경사각 SAI (준비 중)</button>
+  <a href="sai.html">킹핀 경사각 SAI</a>
   <button disabled>셋백 (준비 중)</button>
   <button disabled>스러스트각 (준비 중)</button>
 </nav>
@@ -119,6 +119,7 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
     <div class="def">옆에서 봤을 때, <em>바퀴가 도는 축</em>이 <em>뒤로 누운 각도</em></div>
     <svg id="concept" viewBox="0 0 600 260"></svg>
     <details class="more"><summary>자세히 ▾</summary>
+      <figure style="margin:8px 0 12px"><img src="img/caster_parts.webp" alt="캐스터 각: 옆에서 본 조향축의 앞뒤 기울기와 캐스터 트레일" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid #e3e6ec;background:#fff"><figcaption style="font-size:12px;color:#5b6475;text-align:center;margin-top:4px">실제 부품으로 보면: 어퍼 마운트 ~ 로어 볼조인트를 잇는 선이 조향축, 이 축이 뒤로 누운 각도가 캐스터</figcaption></figure>
       <p><b>바퀴가 도는 축(조향축)</b>: 핸들을 돌릴 때 바퀴가 도는 중심선. 스트럿 윗부분 ~ 아래 볼조인트를 잇는 선입니다.</p>
       <p><b>+ 캐스터</b>: 축의 위가 뒤로 누움. 요즘 승용차는 거의 다 + 입니다. <b>− 캐스터</b>: 위가 앞으로 누움.</p>
     </details>
@@ -128,16 +129,16 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
     <h2><span class="step">2</span>그래서 뭐가 좋아요?</h2>
     <svg id="why" viewBox="0 0 600 300"></svg>
     <div class="caption" id="cap"></div>
+    <div style="text-align:center;font-size:12px;color:#5b6475" id="whyHint">그림을 누르면 멈춰요</div>
     <div class="actl">
       <button id="aPrev">◀</button>
       <button id="aPlay">⏸ 멈춤</button>
-      <div class="dots" id="dots"><b></b><b></b><b></b></div>
+      <div class="dots" id="dots"><b></b><b></b></div>
       <button id="aNext">▶</button>
     </div>
     <details class="more"><summary>자세히 ▾</summary>
       <p><b>① 트레일</b>: 바퀴가 도는 축을 땅까지 늘리면, 타이어가 땅에 닿는 점보다 앞에 닿습니다. 이 앞뒤 거리를 트레일이라고 합니다.</p>
       <p><b>② 복원력</b>: 차가 앞으로 가면 땅은 타이어를 뒤로 잡아당깁니다. 타이어가 회전 중심보다 뒤에 있으니 깃발처럼 뒤따라가며 일직선이 됩니다. 캐스터가 0°면 트레일이 없어서 틀어진 채로 남습니다. 이 힘이 직진 안정성과 핸들 복원력입니다.</p>
-      <p><b>③ 후진</b>: 뒤로 가면 땅이 타이어를 반대로 밀어, 바퀴가 일직선이 아니라 더 꺾이는 쪽으로 돌아갑니다. 그래서 전진할 땐 핸들을 놓으면 가운데로 돌아오지만, <b>후진할 땐 핸들이 저절로 한쪽으로 돌아가 차가 휩니다</b>. 주차하며 후진할 때 핸들을 꼭 잡아야 하는 이유입니다. (후진은 느려서 힘은 약해요)</p>
     </details>
   </section>
 
@@ -214,7 +215,7 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
 </main>
 
 <footer>
-  정상 범위는 일반 승용차 예시입니다(+2° ~ +6°, 좌우 차이 0.5° 이내). 정확한 값은 차종별 정비지침서를 확인하세요.<br>
+  정상 범위는 일반 승용차 예시입니다(+2° ~ +6°, 좌우 차이 0.5° 이내). 신 교재 측정 사진의 앞 캐스터도 4.07° ~ 4.60°예요. 구 교재는 1° ~ 3°라고 적혀 있어요(시험 대비). 정확한 값은 차종별 정비지침서를 확인하세요.<br>
   실제 차는 킹핀 경사각·스크럽 반경·타이어 등이 함께 작용합니다. 이 화면은 캐스터만 바꿔 본 단순 모형입니다.
 </footer>
 
@@ -332,8 +333,7 @@ function renderExplain(){
     h=`<b>후진 (핸들을 살짝 놓았을 때)</b><br>후진하면 접지점과 축의 앞뒤 관계가 반대가 되어 <b>캐스터가 거꾸로 작용</b>합니다. 카트를 뒤로 밀면 바퀴가 휙 돌아가는 것과 같습니다.<br>`+
       (r.avg>0?`그래서 + 캐스터 차는 후진 때 <b>핸들이 가운데로 돌아오지 않고 한쪽으로 꺾이려 합니다</b>(캐스터가 클수록 강함). 후진할 땐 핸들을 꼭 잡고 있어야 하는 이유입니다.`
       :`− 캐스터라 후진 때는 오히려 바퀴가 똑바로 서려 합니다. 대신 전진 때 불안정합니다.`)+
-      `<br><span style="color:#888">실제로는 후진 속도가 느려 힘이 약하지만, 방향은 이렇게 작용합니다.</span>`+
-      `<br><span class="golink" onclick="goScene(2)">왜? → 원리 애니메이션 ③ 보기</span>`;
+      `<br><span style="color:#888">실제로는 후진 속도가 느려 힘이 약하지만, 방향은 이렇게 작용합니다.</span>`;
   }
   $('explain').innerHTML=h;
 }
@@ -554,7 +554,7 @@ function pull(t){
   a+=`<text x="20" y="139" font-size="12" fill="#2563eb" font-weight="800">왼쪽</text><rect x="62" y="129" width="${bl(S.L)}" height="12" rx="6" fill="#d98b00"/>
   <text x="20" y="157" font-size="12" fill="#e0582b" font-weight="800">오른쪽</text><rect x="62" y="147" width="${bl(S.R)}" height="12" rx="6" fill="#d98b00"/>
   <text x="430" y="152" font-size="13" text-anchor="end" font-weight="800" fill="${ad>N.cross?'#d64545':'#1f9d55'}">차이 ${ad.toFixed(2)}°</text>
-  <text x="220" y="178" font-size="11" text-anchor="middle" fill="#d98b00" font-weight="700">주황이 길수록 = 바퀴와 축 사이가 멂 = 미는 힘이 셈 (거리는 4.5배 과장)</text>
+  <text x="220" y="178" font-size="11" text-anchor="middle" fill="#d98b00" font-weight="700">주황이 길수록 = 바퀴와 축 사이가 멂 = 미는 힘이 셈</text>
   <line x1="10" y1="188" x2="430" y2="188" stroke="#e3e6ec" stroke-width="2"/>`;
   // 아래: 위에서 본 앞바퀴
   const Y=255;
@@ -564,8 +564,9 @@ function pull(t){
   a+=`<line x1="${128+tx}" y1="${Y+30}" x2="${312+tx}" y2="${Y+30}" stroke="#555" stroke-width="7" stroke-linecap="round"/>
   <text x="220" y="${Y+50}" font-size="11" text-anchor="middle" fill="#555">타이로드 (두 바퀴가 같이 움직임)</text>`;
   const lenL=Math.min(80,6+fL*10), lenR=Math.min(80,6+fR*10);
-  if(fL>0) a+=`<line x1="138" y1="${Y-20}" x2="${138+lenL}" y2="${Y-20}" stroke="#2563eb" stroke-width="${2+fL*1.4}" marker-end="url(#aL)"/>`;
-  if(fR>0) a+=`<line x1="302" y1="${Y-20}" x2="${302-lenR}" y2="${Y-20}" stroke="#e0582b" stroke-width="${2+fR*1.4}" marker-end="url(#aR)"/>`;
+  const hA=(x,len,dir,w,col)=>{const hl=10+w*1.1,hw=w/2+6,xe=x+dir*len,xs=xe-dir*hl;return `<line x1="${x}" y1="${Y-20}" x2="${xs.toFixed(1)}" y2="${Y-20}" stroke="${col}" stroke-width="${w.toFixed(1)}"/><path d="M${xe.toFixed(1)} ${Y-20} L${xs.toFixed(1)} ${(Y-20-hw).toFixed(1)} L${xs.toFixed(1)} ${(Y-20+hw).toFixed(1)}Z" fill="${col}"/>`};
+  if(fL>0) a+=hA(138,lenL+14,1,clamp(2+fL*1.4,3,14),'#2563eb');
+  if(fR>0) a+=hA(302,lenR+14,-1,clamp(2+fR*1.4,3,14),'#e0582b');
   if(ad>0.05){const dir=diff>0?-1:1;a+=`<line x1="220" y1="${Y+75}" x2="${220+dir*clamp(ad*30,20,80)}" y2="${Y+75}" stroke="#1d2330" stroke-width="6" marker-end="url(#ab)"/>
   <text x="220" y="${Y+120}" font-size="14" text-anchor="middle" font-weight="800">결과: ${weak}으로 밀림</text>`}
   else a+=`<text x="220" y="${Y+115}" font-size="14" text-anchor="middle" font-weight="800" fill="#1f9d55">양쪽 힘이 같아 똑바로</text>`;
@@ -684,7 +685,7 @@ function concept(t){
 }
 
 /* ---------- 2. 원리 3장면 ---------- */
-const SC=[{len:4,cap:'축은 타이어보다 앞에 닿아요'},{len:5,cap:'뒤에서 끌려가니 저절로 똑바로 서요'},{len:5,cap:'후진 땐 핸들이 저절로 돌아가요 → 꼭 잡고 후진!'}];
+const SC=[{len:4,cap:'축은 타이어보다 앞에 닿아요'},{len:5,cap:'뒤에서 끌려가니 저절로 똑바로 서요'}];
 let scene=0, st=0, playing=true;
 
 function road(cx,off,dir){ // 진행 방향 표시용 도로 점선
@@ -754,11 +755,12 @@ function why(sc,t){
   return s;
 }
 window.goScene=i=>{setScene(i);playing=true;document.getElementById('aPlay').textContent='⏸ 멈춤';document.getElementById('whyCard').scrollIntoView({behavior:'smooth',block:'start'})};
-function setScene(i){scene=(i+3)%3;st=0;document.querySelectorAll('#dots b').forEach((b,k)=>b.classList.toggle('on',k===scene));document.getElementById('cap').textContent=SC[scene].cap}
+function setScene(i){scene=(i+2)%2;st=0;document.querySelectorAll('#dots b').forEach((b,k)=>b.classList.toggle('on',k===scene));document.getElementById('cap').textContent=SC[scene].cap}
 document.getElementById('aPrev').onclick=()=>setScene(scene-1);
 document.getElementById('aNext').onclick=()=>setScene(scene+1);
 document.querySelectorAll('#dots b').forEach((b,k)=>b.onclick=()=>setScene(k));
-document.getElementById('aPlay').onclick=e=>{playing=!playing;e.target.textContent=playing?'⏸ 멈춤':'▶ 재생'};
+const togglePlay=()=>{playing=!playing;document.getElementById('aPlay').textContent=playing?'⏸ 멈춤':'▶ 재생';document.getElementById('whyHint').textContent=playing?'그림을 누르면 멈춰요':'멈춤 · 그림을 누르면 이어서 재생'};
+document.getElementById('aPlay').onclick=togglePlay;document.getElementById('why').onclick=togglePlay;document.getElementById('why').style.cursor='pointer';
 
 /* ---------- 3. 카트 ---------- */
 function cart(t){

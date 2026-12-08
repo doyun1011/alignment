@@ -117,7 +117,7 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
   <a href="./">캐스터</a>
   <a href="camber.html">캠버</a>
   <a class="on" href="toe.html">토</a>
-  <button disabled>킹핀 경사각 SAI (준비 중)</button>
+  <a href="sai.html">킹핀 경사각 SAI</a>
   <button disabled>셋백 (준비 중)</button>
   <button disabled>스러스트각 (준비 중)</button>
 </nav>
@@ -126,7 +126,9 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
   <section class="card span2 anim">
     <h2><span class="step">1</span>토가 뭐예요?</h2>
     <div class="def">차를 위에서 봤을 때, <em>바퀴 앞쪽</em>이 <em>안쪽이나 바깥쪽을 향한 각도</em></div>
-    <svg id="concept" viewBox="0 0 600 280"></svg>
+    <svg id="walk" viewBox="0 0 600 260"></svg>
+    <div class="caption" style="font-size:18px" id="walkCap"></div>
+    <p class="cap" style="text-align:center">발끝 방향 = 바퀴 앞쪽 방향이에요. 발끝이 안으로 모이면 안짱걸음(토인), 밖으로 벌어지면 팔자걸음(토아웃)이에요.</p>
     <details class="more"><summary>자세히 ▾</summary>
       <p><b>토인(+)</b>: 바퀴 앞쪽이 차 안쪽을 봄 (앞쪽 간격이 뒤쪽보다 좁음). <b>토아웃(−)</b>: 바퀴 앞쪽이 차 바깥쪽을 봄 (앞쪽 간격이 더 넓음).</p>
       <p><b>개별 토</b>는 바퀴 하나의 각도, <b>총 토(전체 토)</b>는 왼쪽+오른쪽을 더한 값입니다. 장비에 따라 각도(°) 대신 앞뒤 간격 차이(mm)로도 나옵니다.</p>
@@ -138,6 +140,7 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
     <h2><span class="step">2</span>그래서 뭐가 좋아요?</h2>
     <svg id="why" viewBox="0 0 600 300"></svg>
     <div class="caption" id="cap"></div>
+    <div style="text-align:center;font-size:12px;color:#5b6475" id="whyHint">그림을 누르면 멈춰요</div>
     <div class="actl">
       <button id="aPrev">◀</button>
       <button id="aPlay">⏸ 멈춤</button>
@@ -149,6 +152,7 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
       <p><b>② 직진 안정</b>: 양쪽이 살짝 안쪽을 보면(토인) 두 바퀴가 서로 반대로 밀어 버팁니다. 그래서 작은 흔들림이 생겨도 금방 가라앉습니다. 반대로 토아웃이면 서로 벌어지려 해서 작은 힘에도 차가 좌우로 흔들립니다.</p>
       <p><b>③ 너무 돌아가 있으면</b>: 차는 똑바로 가는데 바퀴는 비스듬히 가리키고 있으니, 바퀴가 옆으로 미끄러지듯 끌리며 굴러갑니다. 이 끌림 때문에 트레드 블록이 한쪽으로 깎여 톱날 모양(깃털 마모)이 되고, 구름 저항이 늘어 연비가 나빠집니다.</p>
     </details>
+    <div class="key"><b>어떻게 조정해요?</b> 타이로드 엔드 로크 너트를 풀고 → 벨로즈 클립을 풀고 → 타이로드를 돌려 맞추고 → 클립 장착, 로크 너트 규정 토크. <b>좌우를 같은 양</b>으로 돌려야 핸들 중심이 안 틀어져요. 순서는 <b>뒷바퀴 토 먼저, 앞바퀴는 나중</b>(스러스트각 기준).</div>
   </section>
 
   <section class="card span2 m3">
@@ -170,15 +174,8 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
     <div class="key" style="margin-top:12px"><b>왜 딱 0°가 아니라 살짝 토인일까요?</b> 달릴 때는 바퀴에 걸리는 힘 때문에 고무 부싱이 조금 휘어서 토가 변해요. 그래서 멈춰 있을 때 미리 살짝 맞춰 두면, 달릴 때 거의 똑바로(0° 근처)가 돼요. 차마다 변하는 방향과 크기가 달라서 정확한 기준값은 정비지침서를 따라요.</div>
   </section>
 
-  <section class="card span2 anim">
-    <h2><span class="step">3</span>이미 봤어요: 사람 걸음</h2>
-    <svg id="walk" viewBox="0 0 600 260"></svg>
-    <div class="caption" style="font-size:18px" id="walkCap"></div>
-    <p class="cap" style="text-align:center">발끝 방향 = 바퀴 앞쪽 방향이에요. 발끝이 안으로 모이면 안짱걸음(토인), 밖으로 벌어지면 팔자걸음(토아웃)이에요.</p>
-  </section>
-
   <section class="card">
-    <h2><span class="step">4</span>직접 바꿔 보기 <small>초록 = 정상 범위(예시)</small></h2>
+    <h2><span class="step">3</span>직접 바꿔 보기 <small>초록 = 정상 범위(예시)</small></h2>
     <div class="ctrl">
       <div class="row"><label class="legendL">왼쪽</label><input id="sL" type="range" min="-1" max="1" step="0.05" value="0.1"><span class="val" id="vL"></span></div>
       <div class="row"><label class="legendR">오른쪽</label><input id="sR" type="range" min="-1" max="1" step="0.05" value="0.1"><span class="val" id="vR"></span></div>
@@ -241,7 +238,7 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
 </main>
 
 <footer>
-  정상 범위는 일반 승용차 앞바퀴 예시입니다(개별 토 0° ~ +0.2°, 총 토 0° ~ +0.4°). mm 값은 지름 약 40cm 기준으로 환산한 대략값입니다. 정확한 값은 차종별 정비지침서를 확인하세요.<br>
+  정상 범위는 일반 승용차 앞바퀴 예시입니다(개별 토 0° ~ +0.2°, 총 토 0° ~ +0.4°). 구 교재는 토인 2~6mm라고 적혀 있어요(시험 대비). mm 값은 지름 약 40cm 기준으로 환산한 대략값입니다. 정확한 값은 차종별 정비지침서를 확인하세요.<br>
   실제 차는 캐스터·캠버·부싱·타이어 상태 등이 함께 작용합니다. 이 화면은 토만 바꿔 본 단순 모형이고, 그림의 각도는 과장했습니다.
 </footer>
 <div id="tip"></div>
@@ -334,15 +331,16 @@ function aConcept(t){
 }
 
 /* ---------- 2. 왜 ---------- */
-const WY={sc:0,t0:0,play:true};
+const WY={sc:0,t0:0,play:true,pe:0};
 const WCAP=['바퀴는 <b>앞쪽이 가리키는 방향</b>으로 굴러가려고 해요',
  '양쪽이 <b>살짝 안쪽</b>을 보면 서로 버텨 줘서, 흔들려도 금방 똑바로 돌아와요',
  '하지만 <b>너무</b> 돌아가 있으면 바퀴가 옆으로 끌리며 굴러요 → 톱날처럼 닳고, 기름도 더 먹어요'];
 function setCap(){$('cap').innerHTML=WCAP[WY.sc];[...$('dots').children].forEach((b,i)=>b.classList.toggle('on',i===WY.sc))}
-function goWhy(n,t){WY.sc=(n+3)%3;WY.t0=t||performance.now();setCap()}
+function goWhy(n,t){WY.sc=(n+3)%3;WY.t0=t||performance.now();WY.pe=0;setCap()}
+function togglePlay(){const now=performance.now();if(WY.play){WY.pe=(now-WY.t0)/1000;WY.play=false}else{WY.t0=now-WY.pe*1000;WY.play=true}$('aPlay').textContent=WY.play?'⏸ 멈춤':'▶ 재생';$('whyHint').textContent=WY.play?'그림을 누르면 멈춰요':'멈춤 · 그림을 누르면 이어서 재생'}
 function aWhy(t){
   if(!WY.t0)WY.t0=t;
-  let e=(t-WY.t0)/1000;
+  let e=WY.play?(t-WY.t0)/1000:WY.pe;
   if(WY.play&&e>9){goWhy(WY.sc+1,t);e=0}
   let g='';
   if(WY.sc===0){
@@ -389,7 +387,7 @@ function aWhy(t){
 }
 $('aPrev').onclick=()=>goWhy(WY.sc-1);
 $('aNext').onclick=()=>goWhy(WY.sc+1);
-$('aPlay').onclick=()=>{WY.play=!WY.play;$('aPlay').textContent=WY.play?'⏸ 멈춤':'▶ 재생';if(WY.play)WY.t0=performance.now()};
+$('aPlay').onclick=togglePlay;$('why').onclick=togglePlay;$('why').style.cursor='pointer';
 [...$('dots').children].forEach((b,i)=>b.onclick=()=>goWhy(i));
 
 /* ---------- 3. 사람 걸음 ---------- */
@@ -599,8 +597,8 @@ function update(){
 }
 const VIS=new Set();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?VIS.add(e.target.id):VIS.delete(e.target.id)));
-['concept','why','walk','drive'].forEach(id=>io.observe($(id)));
-const AN={concept:aConcept,why:aWhy,walk:aWalk,drive:aDrive};
+['why','walk','drive'].forEach(id=>io.observe($(id)));
+const AN={why:aWhy,walk:aWalk,drive:aDrive};
 function loop(t){for(const k in AN)if(VIS.has(k))AN[k](t);requestAnimationFrame(loop)}
 setCap();update();
 for(const k in AN)AN[k](0);

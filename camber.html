@@ -107,7 +107,7 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
   <a href="./">캐스터</a>
   <a class="on" href="camber.html">캠버</a>
   <a href="toe.html">토</a>
-  <button disabled>킹핀 경사각 SAI (준비 중)</button>
+  <a href="sai.html">킹핀 경사각 SAI</a>
   <button disabled>셋백 (준비 중)</button>
   <button disabled>스러스트각 (준비 중)</button>
 </nav>
@@ -116,7 +116,9 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
   <section class="card span2 anim">
     <h2><span class="step">1</span>캠버가 뭐예요?</h2>
     <div class="def">차를 뒤(앞)에서 봤을 때, <em>바퀴 윗부분</em>이 <em>안팎으로 기울어진 각도</em></div>
-    <svg id="concept" viewBox="0 0 600 262"></svg>
+    <svg id="legs" viewBox="0 0 600 250"></svg>
+    <div class="caption" style="font-size:18px" id="legCap"></div>
+    <p class="cap" style="text-align:center">무릎 아래(파란 선)를 바퀴라고 생각해 보세요. O다리인 사람은 신발 바깥쪽이, X다리인 사람은 안쪽이 닳죠? 바퀴도 똑같아요.</p>
     <details class="more"><summary>자세히 ▾</summary>
       <p><b>정의 캠버(+)</b>: 바퀴 위가 차 바깥쪽으로 기움. <b>부의 캠버(−)</b>: 바퀴 위가 차 안쪽으로 기움.</p>
       <p>요즘 승용차 앞바퀴는 대부분 <b>0° 근처이거나 살짝 부의 캠버</b>입니다. 각도가 아주 작아서 눈으로는 거의 안 보여요. 그래서 이 화면의 그림은 각도를 크게 과장했습니다.</p>
@@ -127,6 +129,7 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
     <h2><span class="step">2</span>그래서 뭐가 좋아요?</h2>
     <svg id="why" viewBox="0 0 600 300"></svg>
     <div class="caption" id="cap"></div>
+    <div style="text-align:center;font-size:12px;color:#5b6475" id="whyHint">그림을 누르면 멈춰요</div>
     <div class="actl">
       <button id="aPrev">◀</button>
       <button id="aPlay">⏸ 멈춤</button>
@@ -138,17 +141,12 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
       <p><b>② 코너</b>: 회전하면 차체가 바깥으로 기울고(롤), 바깥 바퀴도 같이 정(+) 쪽으로 기웁니다. 그래서 미리 살짝 부의 캠버로 맞춰 두면 코너에서 타이어가 평평해집니다.</p>
       <p><b>③ 너무 기울면</b>: 한쪽 모서리(숄더)에 무게가 몰려 그쪽만 닳고, 기운 바퀴는 기운 쪽으로 가려는 힘(캠버 추력)이 생깁니다.</p>
     </details>
-  </section>
-
-  <section class="card span2 anim">
-    <h2><span class="step">3</span>이미 봤어요: 사람 다리</h2>
-    <svg id="legs" viewBox="0 0 600 250"></svg>
-    <div class="caption" style="font-size:18px" id="legCap"></div>
-    <p class="cap" style="text-align:center">무릎 아래(파란 선)를 바퀴라고 생각해 보세요. O다리인 사람은 신발 바깥쪽이, X다리인 사람은 안쪽이 닳죠? 바퀴도 똑같아요.</p>
+    <div class="key"><b>어떻게 조정해요?</b> 맥퍼슨: 스트럿 위 마운트 블록 또는 스트럿 체결 볼트 · 더블 위시본: 어퍼암 조정 심 두께 또는 캠 볼트 · 뒷바퀴: 로어암 캠 볼트(1눈금 약 0.2°). 조정 장치가 없는 차는 휜 부품부터 확인해요.<br>
+    <b>증상표:</b> 핸들이 가볍다 ← 캠버 과다 · 한쪽으로 쏠린다 ← 좌우 캠버 편차 · 타이어 한쪽 숄더 마모 ← 캠버·토 불량</div>
   </section>
 
   <section class="card">
-    <h2><span class="step">4</span>직접 바꿔 보기 <small>초록 = 정상 범위(예시)</small></h2>
+    <h2><span class="step">3</span>직접 바꿔 보기 <small>초록 = 정상 범위(예시)</small></h2>
     <div class="ctrl">
       <div class="row"><label class="legendL">왼쪽</label><input id="sL" type="range" min="-4" max="3" step="0.25" value="-0.5"><span class="val" id="vL"></span></div>
       <div class="row"><label class="legendR">오른쪽</label><input id="sR" type="range" min="-4" max="3" step="0.25" value="-0.5"><span class="val" id="vR"></span></div>
@@ -168,25 +166,6 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
   <section class="card">
     <h2>결과 <small>지금 값 기준 · '왜?'를 누르면 이유가 나와요</small></h2>
     <div class="sym" id="sym"></div>
-  </section>
-
-  <section class="card span2 m3">
-    <h2><span class="step">+</span>먼저 알고 가기: 캠버가 커지면 뭐가 달라져요? <small>위 슬라이더 평균값</small></h2>
-    <div class="g2">
-      <div>
-        <p class="sub">바퀴를 뒤에서 보면</p>
-        <svg id="side2" viewBox="0 0 400 260"></svg>
-        <p class="note" style="margin:6px 2px 0">아래 주황 사각형 = 타이어가 땅에 닿는 면(밑에서 본 모습). 빨간 부분 = 무게가 몰리는 모서리.</p>
-      </div>
-      <div>
-        <p class="sub">기울인 바퀴를 굴려 보면 (위에서 본 모습)</p>
-        <svg id="coin" viewBox="0 0 400 260"></svg>
-        <p class="note" style="margin:6px 2px 0">동전을 비스듬히 굴리면 기운 쪽으로 휘어 가죠? 바퀴도 기운 쪽으로 가려는 힘이 생겨요.</p>
-      </div>
-    </div>
-    <div class="say">바퀴가 많이 기울수록 → <span style="color:#d98b00">땅에 닿는 면이 한쪽 모서리로 몰려요</span><br>그리고 기운 바퀴는 <span style="color:#d98b00">기운 쪽으로 가려고 해요</span> (정비 용어로 '<span class="term" data-tip="기울어진 바퀴가 기운 쪽으로 가려는 힘. 좌우 캠버가 다르면 이 힘이 달라서 차가 쏠립니다.">캠버 추력</span>'이라고 해요)</div>
-    <div class="key"><b>정의 캠버가 크면(위가 바깥으로):</b> 바깥쪽 모서리만 닿아요 → <b>바깥쪽이 닳고</b>, 바퀴가 바깥으로 가려 해요. 코너에서는 더 기울어서 <b>덜 붙어요.</b><br>
-    <b>부의 캠버가 크면(위가 안쪽으로):</b> 안쪽 모서리만 닿아요 → <b>안쪽이 닳아요</b>(밖에서는 잘 안 보여요). 코너는 잘 붙지만 <b>직진·급제동 때 닿는 면이 줄어요.</b></div>
   </section>
 
   <section class="card span2 m3">
@@ -224,7 +203,7 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
 </main>
 
 <footer>
-  정상 범위는 일반 승용차 앞바퀴 예시입니다(−1.0° ~ +0.5°, 좌우 차이 0.5° 이내). 정확한 값은 차종별 정비지침서를 확인하세요.<br>
+  정상 범위는 일반 승용차 앞바퀴 예시입니다(−1.0° ~ +0.5°, 좌우 차이 0.5° 이내). 교재 문장은 '승용차 앞 + 캠버, 뒤 − 캠버'예요(시험 대비). 정확한 값은 차종별 정비지침서를 확인하세요.<br>
   실제 차는 캐스터·토·타이어 상태 등이 함께 작용합니다. 이 화면은 캠버만 바꿔 본 단순 모형이고, 그림의 각도는 과장했습니다.
 </footer>
 <div id="tip"></div>
@@ -318,15 +297,16 @@ function aConcept(t){
 }
 
 /* ---------- 2. 왜 ---------- */
-const WY={sc:0,t0:0,play:true};
+const WY={sc:0,t0:0,play:true,pe:0};
 const WCAP=['타이어는 땅에 <b>평평하게</b> 닿아야 가장 꽉 붙어요',
  '코너에서 차가 기울면 바퀴도 같이 기울어요 → 미리 <b>살짝 부의 캠버</b>로 두면 코너에서 평평해져요',
  '하지만 <b>너무</b> 기울면 한쪽 모서리만 닿아요 → 그쪽만 닳고, 차가 그쪽으로 끌려요'];
 function setCap(){$('cap').innerHTML=WCAP[WY.sc];[...$('dots').children].forEach((b,i)=>b.classList.toggle('on',i===WY.sc))}
-function goWhy(n,t){WY.sc=(n+3)%3;WY.t0=t||performance.now();setCap()}
+function goWhy(n,t){WY.sc=(n+3)%3;WY.t0=t||performance.now();WY.pe=0;setCap()}
+function togglePlay(){const now=performance.now();if(WY.play){WY.pe=(now-WY.t0)/1000;WY.play=false}else{WY.t0=now-WY.pe*1000;WY.play=true}$('aPlay').textContent=WY.play?'⏸ 멈춤':'▶ 재생';$('whyHint').textContent=WY.play?'그림을 누르면 멈춰요':'멈춤 · 그림을 누르면 이어서 재생'}
 function aWhy(t){
   if(!WY.t0)WY.t0=t;
-  let e=(t-WY.t0)/1000;
+  let e=WY.play?(t-WY.t0)/1000:WY.pe;
   if(WY.play&&e>9){goWhy(WY.sc+1,t);e=0}
   let g='';
   if(WY.sc===0){
@@ -361,7 +341,6 @@ function aWhy(t){
       g+=foot(cx+78,gy+14,c0+roll,'R',{w:54,h:44});
       g+=`<text x="${cx+78}" y="${gy+92}" text-anchor="middle" font-size="12" font-weight="800" fill="${turning?'#d64545':'#5b6475'}">${turning?'바깥 바퀴 (힘 받음)':'오른쪽 바퀴'}</text>`;
     });
-    g+=`<text x="300" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2330">${turning?'왼쪽으로 돌면 차체가 오른쪽(바깥)으로 기울어요 → 오른쪽이 바깥 바퀴':'뒤에서 본 모습 · 아직 직진이라 차체가 안 기울었어요'}</text>`;
   }else{
     const k=ease(Math.min(e/2.2,1)),c=3*k,w2=ease(clamp((e-2.4)/2,0,1)),p=((e%3)/3);
     g+=`<text x="140" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="${RC}">많이 기운 바퀴</text>`;
@@ -380,7 +359,7 @@ function aWhy(t){
 }
 $('aPrev').onclick=()=>goWhy(WY.sc-1);
 $('aNext').onclick=()=>goWhy(WY.sc+1);
-$('aPlay').onclick=()=>{WY.play=!WY.play;$('aPlay').textContent=WY.play?'⏸ 멈춤':'▶ 재생';if(WY.play)WY.t0=performance.now()};
+$('aPlay').onclick=togglePlay;$('why').onclick=togglePlay;$('why').style.cursor='pointer';
 [...$('dots').children].forEach((b,i)=>b.onclick=()=>goWhy(i));
 
 /* ---------- 3. 사람 다리 ---------- */
@@ -422,7 +401,7 @@ function buildSide2(){
   g+=tire(200,172,a,'R',{W:50,H:118,stub:30,ac:col,label:'평균 '+fmt(a),lc:col});
   g+=`<text x="330" y="100" text-anchor="end" font-size="12" fill="#5b6475">바깥 →</text><text x="70" y="100" font-size="12" fill="#5b6475">← 차 안쪽</text>`;
   g+=foot(200,188,a,'R',{w:96,h:46,io:true});
-  $('side2').innerHTML=g;
+  if($('side2'))$('side2').innerHTML=g;
 }
 function aCoin(t){
   const p=((t/1000)%3.4)/3.4,q=ease(Math.min(p/0.85,1));
@@ -542,7 +521,7 @@ function buildCards(){
     <li><b>한쪽만</b> 틀어짐 → 연석·포트홀·사고 충격으로 너클·스트럿·로어암이 휘었을 수 있어요</li>
     <li><b>양쪽 다 부의 캠버</b>로 커짐 → 차고를 낮췄거나 스프링이 주저앉았을 수 있어요</li>
     <li><b>조금씩</b> 변함 → 로어암 부싱·볼조인트·스트럿 마운트 마모</li></ul>
-    <p class="note">많은 승용차는 앞 캠버를 따로 조정하는 장치가 없거나 범위가 좁아요. 그래서 크게 틀어졌으면 휜 부품·마모 부품부터 확인해요. (차종별 정비지침서 확인)</p></div>`);
+    <p class="note">조정: 맥퍼슨은 마운트 블록·스트럿 체결 볼트, 더블 위시본은 조정 심·캠 볼트, 뒷바퀴는 캠 볼트로 해요(교재). 조정 장치가 없거나 범위가 좁은 차도 많아서, 크게 틀어졌으면 휜 부품·마모 부품부터 확인해요. (차종별 정비지침서 확인)</p></div>`);
   $('cards').innerHTML=out.join('');
 }
 
@@ -631,8 +610,8 @@ function update(){
 }
 const VIS=new Set();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?VIS.add(e.target.id):VIS.delete(e.target.id)));
-['concept','why','legs','coin','drive'].forEach(id=>io.observe($(id)));
-const AN={concept:aConcept,why:aWhy,legs:aLegs,coin:aCoin,drive:aDrive};
+['why','legs','drive'].forEach(id=>io.observe($(id)));
+const AN={why:aWhy,legs:aLegs,drive:aDrive};
 function loop(t){for(const k in AN)if(VIS.has(k))AN[k](t);requestAnimationFrame(loop)}
 setCap();update();
 for(const k in AN)AN[k](0);
