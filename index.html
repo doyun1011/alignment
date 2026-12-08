@@ -79,6 +79,20 @@ canvas{width:100%;max-width:520px;display:block;margin:0 auto;border-radius:10px
 .golink{color:var(--L);font-weight:700;cursor:pointer;text-decoration:underline}
 .term{border-bottom:2px dotted var(--L);cursor:pointer;font-weight:600}
 #whyCard{scroll-margin-top:64px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pullgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+@media(max-width:760px){.pullgrid,.g2{grid-template-columns:1fr}}
+.sub{font-size:14px;font-weight:800;margin:0 0 6px}
+.say{font-size:18px;font-weight:800;text-align:center;margin:10px 0 2px;line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.sc{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.sc h3{margin:0;font-size:16px}
+.sc .tag{display:inline-block;font-size:11px;font-weight:800;color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:2px}
+.key{background:#fff7e0;border:1px solid #f3d98a;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:10px}
+.m3 svg{width:100%;height:auto;display:block;background:#fafbfc;border-radius:12px}
+.m3 .note{font-size:12px;color:var(--sub)}
+.chain2{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12.5px}
+.chain2 span{background:#f1f5ff;border:1px solid #c9d8fb;border-radius:7px;padding:2px 7px}.chain2 em{font-style:normal;color:var(--L);font-weight:800}
 #tip{position:absolute;max-width:260px;background:#1d2330;color:#fff;font-size:13px;padding:8px 10px;border-radius:8px;z-index:20;display:none;line-height:1.5}
 footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color:var(--sub)}
 </style>
@@ -132,6 +146,24 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
     <p class="cap" style="text-align:center">카트 앞바퀴도 회전축보다 <b>뒤</b>에 달려 있어요. 자동차 캐스터의 트레일과 같은 원리입니다.</p>
   </section>
 
+  <section class="card span2 m3">
+  <h2><span class="step">+</span>먼저 알고 가기: 캐스터가 커지면 뭐가 달라져요?</h2>
+  <div class="g2">
+    <div>
+      <p class="sub">바퀴를 옆에서 보면 (슬라이더 평균값)</p>
+      <svg id="side" viewBox="0 0 400 260"></svg>
+      <p class="note" style="margin:6px 2px 0">실제로는 축 윗부분이 뒤로 눕고, 바퀴는 아주 조금만 따라가요. 그래서 바퀴와 축 사이가 멀어져요.</p>
+    </div>
+    <div>
+      <p class="sub">문으로 생각해 보기 (위에서 본 문)</p>
+      <svg id="door" viewBox="0 0 400 260"></svg>
+    </div>
+  </div>
+  <div class="say">축이 많이 누울수록 → <span style="color:#d98b00">바퀴와 축 사이가 멀어져요</span> (이 거리를 정비 용어로 '트레일'이라고 해요)<br>문 손잡이가 경첩에서 멀면 살짝 당겨도 문이 확 돌아가죠? 바퀴도 똑같아요.</div>
+  <div class="key"><b>그래서 바퀴와 축 사이가 멀면(캐스터 큼):</b> 땅이 당길 때 바퀴가 <b>확 돌아와요</b>(복원력 셈). 대신 내가 핸들을 돌릴 때도 그만큼 <b>버티는 힘이 커서 무거워요.</b><br>
+  <b>바퀴와 축 사이가 짧으면(캐스터 작음):</b> 핸들은 가볍지만, 바퀴를 똑바로 세우는 힘이 약해서 <b>잘 안 돌아오고 흔들려요.</b></div>
+</section>
+
   <section class="card">
     <h2><span class="step">4</span>직접 바꿔 보기 <small>초록 = 정상 범위(예시)</small></h2>
     <div class="ctrl">
@@ -154,6 +186,31 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
     <h2>결과 <small>지금 값 기준 · '왜?'를 누르면 이유가 나와요</small></h2>
     <div class="sym" id="sym"></div>
   </section>
+
+  <section class="card span2 m3">
+  <h2>좌우 차이 → 쏠림</h2>
+  <div class="pullgrid">
+    <div>
+      <p class="sub">왼쪽·오른쪽 바퀴 옆모습 + 위에서 본 앞바퀴</p>
+      <svg id="axle" viewBox="0 0 440 385"></svg>
+    </div>
+    <div>
+      <p class="sub">힘겨루기 미터</p>
+      <svg id="meter" viewBox="0 0 300 175"></svg>
+      <p class="sub" style="margin-top:10px">운전석에서 본 핸들</p>
+      <svg id="cock" viewBox="0 0 300 130"></svg>
+    </div>
+  </div>
+  <div class="say" id="pullSay"></div>
+  <p class="note" style="text-align:center">양쪽 바퀴가 서로 가운데로 미는 힘겨루기로 단순화한 그림입니다. 실제로는 차 무게·킹핀 경사각이 함께 작용합니다.</p>
+</section>
+
+  <section class="card span2 m3">
+  <h2>운전자가 느끼는 것 <small>지금 값에서 생기는 증상만 카드로 떠요</small></h2>
+  <p class="sub">고속 직진 · 반투명한 차 = 정상 차</p>
+  <svg id="lane" viewBox="0 0 600 200"></svg>
+  <div class="cards" id="cards" style="margin-top:12px"></div>
+</section>
 
   <section class="card span2">
     <h2>주행해 보기 <small>위에서 본 모습</small></h2>
@@ -471,6 +528,7 @@ function loop(now){
 /* ---------- 갱신 ---------- */
 function update(reset){
   $('vL').textContent=fmt(S.L);$('vR').textContent=fmt(S.R);
+  if(window.m3build)window.m3build();
   renderSym();renderSide();renderWear();renderExplain();
   if(reset)resetSim();
 }
@@ -482,6 +540,206 @@ const tip=document.createElement('div');tip.id='tip';document.body.appendChild(t
 document.addEventListener('click',e=>{const t=e.target.closest('.term');if(!t){tip.style.display='none';return}
   const r=t.getBoundingClientRect();tip.textContent=t.dataset.tip;tip.style.display='block';
   tip.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+innerWidth-276))+'px';tip.style.top=(window.scrollY+r.bottom+6)+'px'});
+/* ---------- 먼저 알고 가기 · 쏠림 · 느끼는 것 ---------- */
+(function(){
+const D=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),$=id=>document.getElementById(id);
+const N={min:2,max:6,cross:0.5,norm:4};
+const fmt=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2).replace(/\.?0+$/,'')+'°';
+const TP=c=>c*6;            // 트레일(그림용 px) = 캐스터에 비례
+
+const mk=(id,col)=>`<marker id="${id}" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="12" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="${col}"/></marker>`;
+const defs=`<defs>${mk('ab','#1d2330')}${mk('aL','#2563eb')}${mk('aR','#e0582b')}${mk('ao','#d98b00')}</defs>`;
+const swheel=(x,y,rot,r=26,col='#1d2330',op=1)=>`<g transform="translate(${x} ${y}) rotate(${rot})" opacity="${op}"><circle r="${r}" fill="none" stroke="${col}" stroke-width="${r/4.3}"/><line x1="${-r}" y1="0" x2="${r}" y2="0" stroke="${col}" stroke-width="${r/6}"/><line x1="0" y1="0" x2="0" y2="${r}" stroke="${col}" stroke-width="${r/6}"/><circle cx="0" cy="${-r}" r="${r/5}" fill="#ffd34d"/></g>`;
+
+/* 옆모습: 축 기울기 + 트레일(주황 막대). k=크기 배율 */
+function sideView(cx,g,c,col,k=1,ghost=false,ex=1){
+  const r=48*k, cy=g-r, a=clamp(c*3*ex,-45,45)*D, tr=TP(c)*k*ex, px=cx+tr;
+  const top={x:px-Math.sin(a)*170*k,y:g-Math.cos(a)*170*k};
+  let s='';
+  if(ghost){const ag=N.norm*3*D,pg=cx+TP(N.norm)*k;s+=`<line x1="${pg}" y1="${g}" x2="${pg-Math.sin(ag)*170*k}" y2="${g-Math.cos(ag)*170*k}" stroke="#b8bec9" stroke-width="${3*k}" stroke-dasharray="6 5"/>`}
+  s+=`<line x1="${cx-110*k}" y1="${g}" x2="${cx+110*k}" y2="${g}" stroke="#aaa" stroke-width="2"/>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="#2b2f36"/><circle cx="${cx}" cy="${cy}" r="${r*.6}" fill="#c9ced6"/>
+  <line x1="${px}" y1="${g}" x2="${top.x}" y2="${top.y}" stroke="${col}" stroke-width="${7*k}" stroke-linecap="round" opacity=".85"/>`;
+  if(Math.abs(tr)>1) s+=`<line x1="${cx}" y1="${g+10*k}" x2="${px}" y2="${g+10*k}" stroke="#d98b00" stroke-width="${8*k}" stroke-linecap="round"/>`;
+  s+=`<circle cx="${cx}" cy="${g}" r="${6*k}" fill="#111"/><circle cx="${px}" cy="${g}" r="${6*k}" fill="#d64545"/>`;
+  return s;
+}
+
+/* ---------- 먼저 알고 가기 ---------- */
+function sidePanel(){
+  const avg=(S.L+S.R)/2, tr=TP(avg);
+  let s=`<text x="390" y="22" font-size="13" text-anchor="end" fill="#888">차 앞쪽 →</text>`+sideView(170,215,avg,'#1d2330',1,true);
+  s+=`<text x="16" y="28" font-size="16" font-weight="800">캐스터 ${fmt(avg)}</text>
+  <text x="16" y="48" font-size="12" fill="#888">회색 점선 = 정상(+4°) 축</text>
+  <text x="170" y="250" font-size="13" text-anchor="middle" font-weight="700" fill="#d98b00">${Math.abs(tr)<1?'바퀴와 축 사이 거리 없음':avg<0?'바퀴가 축 앞으로 넘어감 (거꾸로)':'주황 = 바퀴와 축 사이 거리'}</text>
+  <text x="390" y="44" font-size="11" text-anchor="end" fill="#d64545" font-weight="700">빨간 점 = 축이 땅에 닿는 곳</text>
+  <text x="390" y="60" font-size="11" text-anchor="end" fill="#111" font-weight="700">검은 점 = 타이어가 닿는 곳</text>`;
+  $('side').innerHTML=s;
+}
+function doorPanel(t){
+  const T=t%4.5;
+  const one=(x0,y0,d,lab,sub)=>{
+    const th=T<0.8?60:60*Math.exp(-0.035*d*(T-0.8)), L=150, c=Math.cos(th*D), sn=Math.sin(th*D);
+    const hx=x0+d*c, hy=y0-d*sn;
+    let s=`<line x1="${x0-10}" y1="${y0}" x2="${x0+170}" y2="${y0}" stroke="#ccd" stroke-width="3" stroke-dasharray="5 5"/>
+    <line x1="${x0}" y1="${y0}" x2="${x0+L*c}" y2="${y0-L*sn}" stroke="#8a6a4a" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="${x0}" cy="${y0}" r="8" fill="#d64545"/>
+    <circle cx="${hx}" cy="${hy}" r="8" fill="#ffd34d" stroke="#1d2330" stroke-width="2"/>`;
+    if(T>0.8&&th>3) s+=`<line x1="${hx}" y1="${hy}" x2="${hx+sn*38}" y2="${hy+c*38}" stroke="#d98b00" stroke-width="5" marker-end="url(#ao)"/>`;
+    s+=`<text x="${x0+80}" y="${y0+56}" font-size="13" text-anchor="middle" font-weight="800">${lab}</text><text x="${x0+80}" y="${y0+73}" font-size="12" text-anchor="middle" fill="#666">${sub}</text>`;
+    if(T>0.8&&th<3) s+=`<text x="${x0+80}" y="${y0-14}" font-size="13" text-anchor="middle" font-weight="800" fill="#1f9d55">쾅! 닫힘</text>`;
+    return s;
+  };
+  let s=defs+`<text x="200" y="22" font-size="13" text-anchor="middle" fill="#666">같은 힘(주황)으로 당겨도…</text>`;
+  s+=one(20,160,35,'손잡이가 경첩 가까이','= 캐스터 작음 → 천천히')+one(215,160,130,'손잡이가 경첩에서 멀리','= 캐스터 큼 → 확!');
+  s+=`<text x="200" y="254" font-size="12" text-anchor="middle" fill="#888">빨간 점 = 경첩(바퀴의 축) · 노란 점 = 손잡이(타이어)</text>`;
+  $('door').innerHTML=s;
+}
+
+/* ---------- 쏠림 패널 ---------- */
+function pull(t){
+  const diff=S.R-S.L, ad=Math.abs(diff), weak=diff>0?'왼쪽':'오른쪽', strong=diff>0?'오른쪽':'왼쪽';
+  const fL=Math.max(0,S.L), fR=Math.max(0,S.R);
+  const steer=clamp(-diff*10,-30,30)*(0.8+0.2*Math.sin(t*2));
+  let a=defs;
+  // 위: 옆모습 두 개
+  const EX=1.8;
+  a+=sideView(110,108,S.L,'#2563eb',.55,false,EX)+sideView(330,108,S.R,'#e0582b',.55,false,EX)+`
+  <text x="134" y="40" font-size="13" fill="#2563eb" font-weight="800">왼쪽 ${fmt(S.L)}</text>
+  <text x="354" y="40" font-size="13" fill="#e0582b" font-weight="800">오른쪽 ${fmt(S.R)}</text>
+  <text x="10" y="16" font-size="11" fill="#888">옆에서 본 모습 · 앞 →</text>`;
+  const bl=c=>Math.max(0,TP(c)*2.2);
+  a+=`<text x="20" y="139" font-size="12" fill="#2563eb" font-weight="800">왼쪽</text><rect x="62" y="129" width="${bl(S.L)}" height="12" rx="6" fill="#d98b00"/>
+  <text x="20" y="157" font-size="12" fill="#e0582b" font-weight="800">오른쪽</text><rect x="62" y="147" width="${bl(S.R)}" height="12" rx="6" fill="#d98b00"/>
+  <text x="430" y="150" font-size="13" text-anchor="end" font-weight="800" fill="${ad>N.cross?'#d64545':'#1f9d55'}">차이 ${ad.toFixed(2)}°</text>
+  <text x="220" y="178" font-size="11" text-anchor="middle" fill="#d98b00" font-weight="700">주황이 길수록 = 바퀴와 축 사이가 멂 = 미는 힘이 셈 (그림은 1.8배 과장)</text>
+  <line x1="10" y1="188" x2="430" y2="188" stroke="#e3e6ec" stroke-width="2"/>`;
+  // 아래: 위에서 본 앞바퀴
+  const Y=255;
+  a+=`<text x="430" y="204" font-size="12" text-anchor="end" fill="#888">위에서 본 모습 · 앞 ↑</text><rect x="120" y="${Y-50}" width="200" height="150" rx="14" fill="#eef1f5"/>`;
+  [[110,'#2563eb'],[330,'#e0582b']].forEach(([x,c])=>{a+=`<g transform="translate(${x} ${Y}) rotate(${steer})"><rect x="-17" y="-40" width="34" height="80" rx="9" fill="#2b2f36"/><rect x="-17" y="-40" width="34" height="80" rx="9" fill="none" stroke="${c}" stroke-width="3"/></g>`});
+  const tx=Math.sin(steer*D)*20;
+  a+=`<line x1="${128+tx}" y1="${Y+30}" x2="${312+tx}" y2="${Y+30}" stroke="#555" stroke-width="7" stroke-linecap="round"/>
+  <text x="220" y="${Y+50}" font-size="11" text-anchor="middle" fill="#555">타이로드 (두 바퀴가 같이 움직임)</text>`;
+  const lenL=Math.min(80,6+fL*10), lenR=Math.min(80,6+fR*10);
+  if(fL>0) a+=`<line x1="138" y1="${Y-20}" x2="${138+lenL}" y2="${Y-20}" stroke="#2563eb" stroke-width="${2+fL*1.4}" marker-end="url(#aL)"/>`;
+  if(fR>0) a+=`<line x1="302" y1="${Y-20}" x2="${302-lenR}" y2="${Y-20}" stroke="#e0582b" stroke-width="${2+fR*1.4}" marker-end="url(#aR)"/>`;
+  if(ad>0.05){const dir=diff>0?-1:1;a+=`<line x1="220" y1="${Y+75}" x2="${220+dir*clamp(ad*30,20,80)}" y2="${Y+75}" stroke="#1d2330" stroke-width="6" marker-end="url(#ab)"/>
+  <text x="220" y="${Y+120}" font-size="14" text-anchor="middle" font-weight="800">결과: ${weak}으로 밀림</text>`}
+  else a+=`<text x="220" y="${Y+115}" font-size="14" text-anchor="middle" font-weight="800" fill="#1f9d55">양쪽 힘이 같아 똑바로</text>`;
+  $('axle').innerHTML=a;
+  // 미터
+  const ang=clamp(-diff*25,-70,70), ok=ad<=N.cross, cx=150,cy=150,r=95,arcp=q=>`${cx+r*Math.sin(q*D)} ${cy-r*Math.cos(q*D)}`;
+  $('meter').innerHTML=`<text x="150" y="24" font-size="20" text-anchor="middle" font-weight="800" fill="${ok?'#1f9d55':'#d64545'}">좌우 차이 ${ad.toFixed(2)}°</text>
+  <text x="150" y="42" font-size="12" text-anchor="middle" fill="#666">기준: 0.5° 이내 (초록)</text>
+  <path d="M ${arcp(-90)} A ${r} ${r} 0 0 1 ${arcp(90)}" fill="none" stroke="#f3d0d0" stroke-width="16"/>
+  <path d="M ${arcp(-12.5)} A ${r} ${r} 0 0 1 ${arcp(12.5)}" fill="none" stroke="#c9ecd7" stroke-width="16"/>
+  <line x1="${cx}" y1="${cy}" x2="${cx+82*Math.sin(ang*D)}" y2="${cy-82*Math.cos(ang*D)}" stroke="${ok?'#1f9d55':'#d64545'}" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="${cx}" cy="${cy}" r="8" fill="#1d2330"/>
+  <text x="10" y="170" font-size="12" fill="#666">← 왼쪽 쏠림</text><text x="290" y="170" font-size="12" fill="#666" text-anchor="end">오른쪽 쏠림 →</text>`;
+  const hold=ok?0:clamp(diff*8,-35,35);
+  $('cock').innerHTML=`<rect x="0" y="0" width="300" height="130" fill="#2f343d"/><rect x="0" y="0" width="300" height="55" fill="#7fa7cf"/>
+  <line x1="150" y1="55" x2="150" y2="0" stroke="#fff" stroke-width="3" stroke-dasharray="8 8"/>`+swheel(150,92,hold,34,'#e9ecf1')+`<text x="10" y="20" font-size="12" fill="#1d2330" font-weight="700">똑바로 가는 중</text>`;
+  $('pullSay').innerHTML=ok?'<span style="color:#1f9d55">핸들 중앙 그대로, 손을 놓아도 똑바로 가요 ✓</span>'
+    :`<span style="color:#d64545">${strong} 바퀴가 축과 더 멀리 떨어져 있어서 미는 힘이 세요 → ${weak}으로 밀려요<br>똑바로 가려면 핸들을 ${strong}으로 살짝 잡고 있어야 해요 (핸들이 삐딱해 보임)</span>`;
+}
+
+/* ---------- 유령 차 차선 ---------- */
+function car(x,y,op,col){return `<g opacity="${op}" transform="translate(${x} ${y})"><rect x="-34" y="-17" width="68" height="34" rx="9" fill="${col}" stroke="#222" stroke-width="2"/><rect x="8" y="-13" width="16" height="26" rx="3" fill="#9fb6d6"/></g>`}
+let corr=0,lastSign=0,lastCycle=-1;
+function lane(t){
+  const avg=(S.L+S.R)/2, diff=S.R-S.L, T=t%6, X=T/6*700-50;
+  if(Math.floor(t/6)!==lastCycle){lastCycle=Math.floor(t/6);corr=0}
+  const drift=-diff*7*Math.pow(T,2)/2*0.9, wanderA=avg<N.min?(N.min-avg)*9:0;
+  const wv=Math.sin(T*2.3)+0.5*Math.sin(T*4.1+1), y=clamp(100+drift+wanderA*wv,30,170), sgn=Math.sign(wv);
+  if(wanderA>0&&sgn!==lastSign){corr++;lastSign=sgn}
+  let s=`<rect x="0" y="0" width="600" height="200" fill="#5d6470"/>
+  <line x1="0" y1="35" x2="600" y2="35" stroke="#fff" stroke-width="3" stroke-dasharray="26 18"/><line x1="0" y1="165" x2="600" y2="165" stroke="#fff" stroke-width="3" stroke-dasharray="26 18"/>
+  <text x="590" y="194" font-size="12" fill="#fff" text-anchor="end">진행 →</text>`+car(X,100,.35,'#ffffff')+car(X,y,1,'#ffd34d')+
+  `<text x="10" y="22" font-size="13" fill="#fff">노란 차 = 지금 값 · 흰 반투명 차 = 정상 차</text>`;
+  if(wanderA>0) s+=`<text x="10" y="190" font-size="14" fill="#ffd34d" font-weight="800">운전자가 핸들로 보정한 횟수: ${corr}회</text>`;
+  $('lane').innerHTML=s;
+}
+
+/* ---------- 증상 카드 ---------- */
+const C=arr=>`<div class="chain2">${arr.map(x=>`<span>${x}</span>`).join('<em>→</em>')}</div>`;
+function cardsList(){
+  const avg=(S.L+S.R)/2, ad=Math.abs(S.R-S.L), L=[], tg=avg<=0?'−':'부족';
+  if(ad>N.cross) L.push({k:'pull',tag:['쏠림','#d64545'],t:'"직진인데 핸들이 삐딱해요"',chain:['좌우 바퀴와 축 사이 거리가 다름','먼 쪽이 더 세게 밂','핸들을 반대로 잡아야 직진'],note:'위 \'좌우 차이 → 쏠림\' 칸 참고'});
+  if(avg>N.max){
+    L.push({k:'heavy',tag:['과대','#d98b00'],t:'"주차할 때 핸들이 무거워요"',chain:['축이 많이 누움','바퀴와 축 사이가 멂','핸들을 돌리면 땅이 타이어를 잡고 버팀','멀수록 버티는 힘이 큼 = 무거움'],note:'그림 아래 막대 = 핸들 돌리는 데 드는 힘. 문 손잡이 쪽을 누가 잡고 버티면, 경첩 쪽에서 돌리는 사람은 힘들죠.'});
+    L.push({k:'kick',tag:['과대','#d98b00'],t:'"울퉁불퉁한 길에서 핸들이 더 움찔거려요"',chain:['길이 타이어를 옆으로 툭 밂','바퀴와 축 사이가 멀수록 지렛대가 김','더 크게 비틀림','핸들이 더 움찔'],note:'같은 힘이라도 긴 지렛대 끝을 밀면 더 크게 돌아가요(문 그림과 같은 원리). ※ 정면으로 턱을 넘을 때 핸들이 \'툭\' 치는 건 주로 스크럽 반경·부싱 쪽 문제예요.'});
+    L.push({k:'ret',tag:['과대','#d98b00'],t:'"회전 후 핸들이 너무 세게 돌아와요"',chain:['바퀴와 축 사이가 멂','문 손잡이처럼 확 돌아감','핸들이 세게 풀림']});
+  }
+  if(avg>7.5) L.push({k:'shim',tag:['가능성','#8a92a3'],t:'"저속에서 바퀴가 떨릴 수 있어요"',chain:['세우는 힘이 너무 셈','좌우로 튕기듯 떨림(시미)'],note:'주원인은 휠 밸런스·유격·부싱. 캐스터는 거드는 정도예요.'});
+  if(avg<N.min){
+    L.push({k:'wander',tag:[tg,'#d64545'],t:'"고속에서 차가 차선 안에서 흘러요"',chain:['바퀴와 축 사이가 짧음','똑바로 세우는 힘이 약함','작은 요철에도 흔들림','계속 핸들로 잡아줘야 함'],note:'위 차선 그림의 보정 횟수 참고'});
+    L.push({k:'heavy',tag:[tg,'#d64545'],t:'"핸들이 가볍고 붕 떠요"',chain:['축이 거의 서 있음','바퀴와 축 사이가 짧음','버티는 힘이 작음','핸들이 가볍고 손에 느낌이 없음']});
+    L.push({k:'ret',tag:[tg,'#d64545'],t:avg<=0?'"회전 후 핸들이 안 돌아와요"':'"회전 후 핸들이 잘 안 풀려요"',chain:['바퀴와 축 사이가 짧음(또는 거꾸로)','당겨도 조금만 돌아감(안 돌아감)','손으로 풀어야 함'],note:'경첩 바로 옆 손잡이는 당겨도 문이 잘 안 돌아가요.'});
+  }
+  if(!L.length) L.push({k:'ok',tag:['정상','#1f9d55'],t:'특별한 증상이 없어요',chain:['좌우 차이 0.5° 이내','평균 +2° ~ +6°','직진·복원·핸들 무게 모두 적당'],note:'타이어 마모가 있다면 캐스터보다 토·캠버를 먼저 의심해요.'});
+  return L;
+}
+let cardKeys='';
+function build(){
+  sidePanel();
+  const L=cardsList(), keys=L.map(c=>c.k+c.t).join('|');
+  if(keys!==cardKeys){cardKeys=keys;
+    $('cards').innerHTML=L.map((c,i)=>`<div class="sc"><h3><span class="tag" style="background:${c.tag[1]}">${c.tag[0]}</span>${c.t}</h3>
+      <svg data-k="${c.k}" viewBox="0 0 300 150"></svg>${C(c.chain)}${c.note?`<div class="note">${c.note}</div>`:''}</div>`).join('');
+  }
+}
+/* 위에서 본 바퀴: 축(빨간 점) 뒤로 trail px 떨어진 곳에 타이어 */
+function topTire(px,py,th,tr,op=1){
+  const cx=px-Math.sin(th*D)*tr, cy=py+Math.cos(th*D)*tr;
+  return {s:`<g opacity="${op}"><g transform="translate(${cx} ${cy}) rotate(${th})"><rect x="-12" y="-28" width="24" height="56" rx="6" fill="#2b2f36"/></g>
+  ${Math.abs(tr)>1?`<line x1="${px}" y1="${py}" x2="${cx}" y2="${cy}" stroke="#d98b00" stroke-width="4"/>`:''}<circle cx="${px}" cy="${py}" r="6" fill="#d64545"/></g>`,cx,cy};
+}
+function mini(k,t){
+  const avg=(S.L+S.R)/2, trN=TP(N.norm)*0.8, trA=clamp(TP(avg)*0.8,-20,60);
+  const halves=`<line x1="150" y1="0" x2="150" y2="150" stroke="#e3e6ec" stroke-width="2"/><text x="75" y="16" font-size="12" text-anchor="middle" fill="#888">정상</text><text x="225" y="16" font-size="12" text-anchor="middle" font-weight="800">지금</text>`;
+  if(k==='heavy'){
+    const T=t%4, th=T<2?25*Math.sin(Math.min(T,1.5)/1.5*Math.PI/2):25*(1-Math.min(T-2,1));
+    const A=topTire(75,46,th,trN), B=topTire(225,46,th,trA);
+    const need=v=>clamp(Math.abs(v)/60,0.04,1);
+    const bar=(x,v,col)=>`<rect x="${x-55}" y="134" width="110" height="10" rx="5" fill="#eceef2"/><rect x="${x-55}" y="134" width="${110*v*Math.min(1,th/25)}" height="10" rx="5" fill="${col}"/>`;
+    return defs+halves+A.s+B.s+`<line x1="${A.cx}" y1="${A.cy}" x2="${A.cx}" y2="${A.cy+26}" stroke="#d98b00" stroke-width="4" marker-end="url(#ao)"/><line x1="${B.cx}" y1="${B.cy}" x2="${B.cx}" y2="${B.cy+26}" stroke="#d98b00" stroke-width="4" marker-end="url(#ao)"/>
+`+bar(75,need(trN),'#9aa3b2')+bar(225,need(trA),avg>N.max?'#d98b00':'#d64545');
+  }
+  if(k==='ret'){
+    const T=t%6, rel=T<0.8?0:T-0.8, rate=tr=>tr>1?0.075*tr:0;
+    const a0=40*Math.exp(-rate(trN)*rel), a1=40*Math.exp(-rate(trA)*rel);
+    const A=topTire(75,46,a0,trN), B=topTire(225,46,a1,trA);
+    const tt=tr=>rate(tr)>0?(Math.log(40/1.5)/rate(tr)).toFixed(1)+'초':'안 돌아옴';
+    let s=defs+halves+A.s+B.s;
+    if(T>0.8){[[A,a0],[B,a1]].forEach(([P,a])=>{if(a>2)s+=`<line x1="${P.cx}" y1="${P.cy}" x2="${P.cx}" y2="${P.cy+26}" stroke="#d98b00" stroke-width="4" marker-end="url(#ao)"/>`})}
+    s+=swheel(32,118,-a0*2.5,13,'#9aa3b2')+swheel(182,118,-a1*2.5,13);
+    s+=`<text x="75" y="145" font-size="11" text-anchor="middle" fill="#888">돌아오는 데 ${tt(trN)}${a0<1.5&&T>0.8?' ✓':''}</text><text x="225" y="145" font-size="11" text-anchor="middle" font-weight="800">돌아오는 데 ${tt(trA)}${a1<1.5&&T>0.8?' ✓':''}</text>`;
+    return s;
+  }
+  if(k==='kick'){
+    const T=t%4.5, hitT=1.2, dt=T-hitT;
+    const tw=amp=>dt>0&&dt<2.8?amp*Math.exp(-1.5*dt)*Math.sin(5*dt):0;
+    const aN=tw(trN*0.45), aA=tw(clamp(trA,0,60)*0.45);
+    const A=topTire(75,46,aN,trN), B=topTire(225,46,aA,trA);
+    let s=defs+halves+A.s+B.s;
+    if(dt>-0.5&&dt<0.5){[A,B].forEach(P=>{s+=`<line x1="${P.cx+46}" y1="${P.cy}" x2="${P.cx+16}" y2="${P.cy}" stroke="#8b5a2b" stroke-width="5" marker-end="url(#ab)"/>`});
+      s+=`<text x="150" y="142" font-size="13" text-anchor="middle" font-weight="800" fill="#8b5a2b">길이 옆으로 툭!</text>`}
+    s+=swheel(32,118,aN*2,13,'#9aa3b2')+swheel(182,118,aA*2,13);
+    return s;
+  }
+  if(k==='shim'){const a=8*Math.sin(t*28)*(0.6+0.4*Math.sin(t*1.5));
+    return `<text x="150" y="20" font-size="13" text-anchor="middle" fill="#666">위에서 본 앞바퀴 (저속)</text><g transform="translate(150 80) rotate(${a})"><rect x="-16" y="-40" width="32" height="80" rx="8" fill="#2b2f36"/></g>`}
+  if(k==='wander'){const T=t%5, y=75+(N.min-avg)*7*(Math.sin(T*2.3)+0.5*Math.sin(T*4.1+1));
+    return `<rect x="0" y="0" width="300" height="150" fill="#5d6470"/><line x1="0" y1="25" x2="300" y2="25" stroke="#fff" stroke-width="2" stroke-dasharray="14 10"/><line x1="0" y1="125" x2="300" y2="125" stroke="#fff" stroke-width="2" stroke-dasharray="14 10"/>`+car(150,clamp(y,40,110),1,'#ffd34d')}
+  if(k==='pull') return `<text x="150" y="20" font-size="13" text-anchor="middle" fill="#666">직진 중 핸들 모습</text>`+swheel(150,85,clamp((S.R-S.L)*8,-35,35),40);
+  return `<text x="150" y="88" font-size="44" text-anchor="middle" fill="#1f9d55">✓</text>`;
+}
+let last=performance.now(),gt=0;
+function loop(now){gt+=Math.min(.05,(now-last)/1000);last=now;doorPanel(gt);pull(gt);lane(gt);
+  document.querySelectorAll('#cards svg').forEach(s=>s.innerHTML=mini(s.dataset.k,gt));requestAnimationFrame(loop)}
+window.m3build=build;build();requestAnimationFrame(loop);
+})();
 /* ---------- 원리 애니메이션 ---------- */
 (function(){
 const D=Math.PI/180, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
