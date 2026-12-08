@@ -121,14 +121,15 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
     <details class="more"><summary>자세히 ▾</summary>
       <p><b>① 트레일</b>: 바퀴가 도는 축을 땅까지 늘리면, 타이어가 땅에 닿는 점보다 앞에 닿습니다. 이 앞뒤 거리를 트레일이라고 합니다.</p>
       <p><b>② 복원력</b>: 차가 앞으로 가면 땅은 타이어를 뒤로 잡아당깁니다. 타이어가 회전 중심보다 뒤에 있으니 깃발처럼 뒤따라가며 일직선이 됩니다. 캐스터가 0°면 트레일이 없어서 틀어진 채로 남습니다. 이 힘이 직진 안정성과 핸들 복원력입니다.</p>
-      <p><b>③ 후진</b>: 뒤로 가면 땅이 타이어를 반대로 밀어, 바퀴가 일직선이 아니라 더 꺾이는 쪽으로 돌아갑니다. 후진할 때 핸들을 꼭 잡아야 하는 이유입니다.</p>
+      <p><b>③ 후진</b>: 뒤로 가면 땅이 타이어를 반대로 밀어, 바퀴가 일직선이 아니라 더 꺾이는 쪽으로 돌아갑니다. 그래서 전진할 땐 핸들을 놓으면 가운데로 돌아오지만, <b>후진할 땐 핸들이 저절로 한쪽으로 돌아가 차가 휩니다</b>. 주차하며 후진할 때 핸들을 꼭 잡아야 하는 이유입니다. (후진은 느려서 힘은 약해요)</p>
     </details>
   </section>
 
   <section class="card span2 anim">
     <h2><span class="step">3</span>이미 겪어 봤어요: 마트 카트</h2>
     <svg id="cart" viewBox="0 0 600 170"></svg>
-    <div class="caption" style="font-size:18px">밀면 앞바퀴가 뒤로 따라붙어 일직선 — 캐스터와 같은 원리예요</div>
+    <div class="caption" style="font-size:18px" id="cartCap"></div>
+    <p class="cap" style="text-align:center">카트 앞바퀴도 회전축보다 <b>뒤</b>에 달려 있어요. 자동차 캐스터의 트레일과 같은 원리입니다.</p>
   </section>
 
   <section class="card">
@@ -512,7 +513,7 @@ function concept(t){
 }
 
 /* ---------- 2. 원리 3장면 ---------- */
-const SC=[{len:4,cap:'축은 타이어보다 앞에 닿아요'},{len:5,cap:'뒤에서 끌려가니 저절로 똑바로 서요'},{len:4,cap:'후진하면 반대로 더 꺾여요'}];
+const SC=[{len:4,cap:'축은 타이어보다 앞에 닿아요'},{len:5,cap:'뒤에서 끌려가니 저절로 똑바로 서요'},{len:5,cap:'후진 땐 핸들이 저절로 돌아가요 → 꼭 잡고 후진!'}];
 let scene=0, st=0, playing=true;
 
 function road(cx,off,dir){ // 진행 방향 표시용 도로 점선
@@ -568,13 +569,16 @@ function why(sc,t){
     }
     if(t>hit+0.1 && thP>1.5) s+=`<text x="${B.cx+22}" y="${B.cy+48}" font-size="13" fill="#d98b00" font-weight="700">땅이 뒤로 당김</text>`;
   }else{
-    const off=-t*80, th=clamp(3*Math.exp(1.0*t),0,38);
-    s+=road(300,off,-1);
-    const B=tire(300,90,th,55,-1,true);
-    s+=B.s+`<text x="20" y="28" font-size="16" font-weight="800" fill="#2563eb">캐스터 + · 후진</text>
-    <text x="580" y="28" font-size="14" fill="#888" text-anchor="end">진행 ↓ (후진)</text>
-    <text x="${B.cx-24}" y="${B.cy-40}" font-size="13" fill="#d98b00" font-weight="700" text-anchor="end">땅이 앞으로 밂</text>
-    <text x="300" y="285" font-size="17" text-anchor="middle" font-weight="800" fill="#d64545">${th>20?'점점 더 꺾여요 ✕':''}</text>`;
+    const wheel=(x,y,rot)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><circle r="24" fill="none" stroke="#1d2330" stroke-width="6"/><line x1="-24" y1="0" x2="24" y2="0" stroke="#1d2330" stroke-width="4"/><line x1="0" y1="0" x2="0" y2="24" stroke="#1d2330" stroke-width="4"/><circle cx="0" cy="-24" r="5" fill="#ffd34d"/></g>`;
+    const thF=14*Math.exp(-1.4*t), thR=clamp(3*Math.exp(1.0*t),0,35);
+    s+=`<line x1="300" y1="0" x2="300" y2="300" stroke="#e3e6ec" stroke-width="2"/>`+road(150,t*120,1)+road(450,-t*80,-1);
+    const A=tire(150,55,thF,55,1,thF>1.5), B=tire(450,55,thR,55,-1,true);
+    s+=A.s+B.s+wheel(150,228,thF*5)+wheel(450,228,thR*5);
+    s+=`<text x="16" y="26" font-size="16" font-weight="800">전진 · 핸들 놓음</text><text x="284" y="26" font-size="13" fill="#888" text-anchor="end">진행 ↑</text>
+    <text x="316" y="26" font-size="16" font-weight="800" fill="#d64545">후진 · 핸들 놓음</text><text x="584" y="26" font-size="13" fill="#888" text-anchor="end">진행 ↓</text>
+    <text x="196" y="232" font-size="12" fill="#666">핸들</text><text x="496" y="232" font-size="12" fill="#666">핸들</text>`;
+    if(t>1.8) s+=`<text x="150" y="286" font-size="17" text-anchor="middle" font-weight="800" fill="#1f9d55">핸들이 가운데로 ✓</text>
+    <text x="450" y="286" font-size="17" text-anchor="middle" font-weight="800" fill="#d64545">핸들이 저절로 돌아감 ✕</text>`;
   }
   return s;
 }
@@ -587,20 +591,34 @@ document.getElementById('aPlay').onclick=e=>{playing=!playing;e.target.textConte
 
 /* ---------- 3. 카트 ---------- */
 function cart(t){
-  const T=t%4, off=T<0.6?0:(T-0.6)*90;
-  const phi=T<0.6?90:90*Math.exp(-2.2*(T-0.6));
-  let s=`<text x="300" y="24" font-size="15" text-anchor="middle" fill="#888">위에서 본 카트 · 밀기 →</text>`;
-  for(let x=-60;x<660;x+=60){const xx=x-((off%60)+60)%60;s+=`<line x1="${xx}" y1="155" x2="${xx+30}" y2="155" stroke="#ccd" stroke-width="4"/>`}
-  s+=`<rect x="190" y="45" width="220" height="90" rx="8" fill="none" stroke="#555" stroke-width="4"/>
-      <line x1="190" y1="60" x2="160" y2="60" stroke="#555" stroke-width="4"/><line x1="190" y1="120" x2="160" y2="120" stroke="#555" stroke-width="4"/><line x1="160" y1="55" x2="160" y2="125" stroke="#555" stroke-width="6"/>`;
-  [[400,55],[400,125]].forEach(([px,py])=>{
-    const dx=-Math.cos(phi*D), dy=Math.sin(phi*D), wx=px+dx*16, wy=py+dy*16, ang=Math.atan2(dy,dx)/D;
-    s+=`<line x1="${px}" y1="${py}" x2="${wx}" y2="${wy}" stroke="#555" stroke-width="3"/>
-        <g transform="translate(${wx} ${wy}) rotate(${ang})"><rect x="-12" y="-5" width="24" height="10" rx="3" fill="#2b2f36"/></g>
-        <circle cx="${px}" cy="${py}" r="5" fill="#d64545"/>`;
-  });
-  [[205,55],[205,125]].forEach(([x,y])=>{s+=`<rect x="${x-12}" y="${y-5}" width="24" height="10" rx="3" fill="#2b2f36"/>`});
-  s+=`<text x="420" y="94" font-size="13" fill="#d64545" font-weight="700">빨간 점 = 회전축</text>`;
+  const T=t%5.5, moving=T>=1.3, off=moving?(T-1.3)*70:0;
+  const phi=T<1.3?90:90*Math.exp(-2.3*(T-1.3));
+  const ph=T<1.3?0:phi>6?1:2;
+  const cap=['① 처음엔 앞바퀴가 옆을 보고 있어요','② 밀면 바퀴가 회전축 뒤로 따라붙으며 돌아가고','③ 앞을 보고 똑바로 굴러가요 = 직진성'][ph];
+  const el=document.getElementById('cartCap'); if(el&&el.textContent!==cap) el.textContent=cap;
+  let s=`<text x="170" y="22" font-size="15" text-anchor="middle" font-weight="800">마트 카트 (옆모습)</text>`;
+  for(let x=-40;x<340;x+=40){const xx=x-((off%40)+40)%40;s+=`<line x1="${xx}" y1="160" x2="${xx+20}" y2="160" stroke="#ccd" stroke-width="4"/>`}
+  // 바구니
+  s+=`<polygon points="70,40 270,40 250,110 90,110" fill="#eef2f7" stroke="#555" stroke-width="4"/>`;
+  for(let x=95;x<260;x+=22) s+=`<line x1="${x}" y1="42" x2="${x-3+(x-170)*0.06}" y2="108" stroke="#9aa3b2" stroke-width="2"/>`;
+  s+=`<line x1="78" y1="75" x2="262" y2="75" stroke="#9aa3b2" stroke-width="2"/>
+  <line x1="70" y1="40" x2="40" y2="30" stroke="#555" stroke-width="5"/><line x1="40" y1="22" x2="40" y2="40" stroke="#d64545" stroke-width="8" stroke-linecap="round"/>
+  <line x1="90" y1="110" x2="95" y2="132" stroke="#555" stroke-width="4"/><line x1="250" y1="110" x2="245" y2="132" stroke="#555" stroke-width="4"/>
+  <line x1="88" y1="132" x2="252" y2="132" stroke="#555" stroke-width="5"/>
+  <circle cx="95" cy="146" r="12" fill="#2b2f36"/><circle cx="${245-6*Math.cos(phi*D)}" cy="146" r="12" fill="#2b2f36"/>
+  <circle cx="245" cy="132" r="5" fill="#d64545"/>
+  <text x="300" y="${moving?95:0}" font-size="15" font-weight="800" fill="#1d2330" opacity="${moving?1:0}">밀기 →</text>
+  <text x="18" y="60" font-size="12" fill="#d64545">손잡이</text>`;
+  // 확대
+  const zx=465,zy=78,dx=-Math.cos(phi*D),dy=Math.sin(phi*D),wx=zx+dx*42,wy=zy+dy*42,ang=Math.atan2(dy,dx)/D;
+  s+=`<circle cx="${zx-15}" cy="${zy+12}" r="74" fill="#fff" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="${zx-15}" y="22" font-size="14" text-anchor="middle" font-weight="800">앞바퀴를 위에서 확대</text>
+  <text x="${zx+40}" y="${zy+75}" font-size="12" fill="#888">앞 →</text>
+  <line x1="${zx}" y1="${zy}" x2="${wx}" y2="${wy}" stroke="#555" stroke-width="5"/>
+  <g transform="translate(${wx} ${wy}) rotate(${ang})"><rect x="-30" y="-11" width="60" height="22" rx="6" fill="#2b2f36"/></g>
+  <circle cx="${zx}" cy="${zy}" r="8" fill="#d64545"/>
+  <text x="${zx+12}" y="${zy-10}" font-size="12" fill="#d64545" font-weight="700">회전축</text>
+  ${ph===2?`<text x="${zx-15}" y="${zy+60}" font-size="14" text-anchor="middle" font-weight="800" fill="#1f9d55">일직선 ✓</text>`:''}`;
   return s;
 }
 
