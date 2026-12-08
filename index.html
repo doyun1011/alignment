@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>휠 얼라인먼트 시뮬레이터 · 캐스터</title>
+<meta name="description" content="캐스터 값을 바꾸고 직진·좌회전·우회전·후진 때 차가 어떻게 되는지 직접 확인해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="휠 얼라인먼트 시뮬레이터 · 캐스터">
+<meta property="og:description" content="값을 바꾸고 직진·회전·후진 때 쏠림·핸들 복원력·캠버 변화를 눈으로 확인">
+<meta property="og:url" content="https://doyun1011.github.io/alignment/">
+<style>
+:root{--bg:#f3f4f7;--card:#fff;--ink:#1d2330;--sub:#5b6475;--line:#dde1e8;--ok:#1f9d55;--warn:#d98b00;--bad:#d64545;--L:#2563eb;--R:#e0582b;--accent:#1d2330}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+header{background:var(--accent);color:#fff;padding:14px 16px 12px}
+header h1{margin:0;font-size:19px}
+header p{margin:2px 0 0;font-size:13px;opacity:.75}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;color:var(--sub)}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.tabs button:disabled{opacity:.45}
+main{max-width:1120px;margin:0 auto;padding:12px;display:grid;gap:12px}
+@media(min-width:900px){main{grid-template-columns:1fr 1fr;align-items:start}.span2{grid-column:1/3}}
+.card{background:var(--card);border-radius:14px;padding:14px 14px 12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 8px;font-size:16px}
+.card h2 small{font-weight:400;color:var(--sub);font-size:12px;margin-left:4px}
+.cap{font-size:12px;color:var(--sub);margin:4px 0 0}
+details summary{cursor:pointer;font-weight:600}
+details p,details li{font-size:14px}
+.ctrl{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:56px 1fr 72px;align-items:center;gap:8px}
+.row label{font-weight:700}
+.row .val{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;font-size:17px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:6px;outline:none;
+ background:linear-gradient(90deg,#f3d0d0 0%,#f3d0d0 38.46%,#c9ecd7 38.46%,#c9ecd7 69.23%,#f7e1b5 69.23%,#f7e1b5 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid currentColor;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid currentColor}
+#sL{color:var(--L)}#sR{color:var(--R)}
+.scale{display:grid;grid-template-columns:56px 1fr 72px;gap:8px;font-size:11px;color:var(--sub)}
+.scale div:nth-child(2){display:flex;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button,.modes button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;font-size:13px}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.modes button{font-size:15px;padding:10px 4px;font-weight:600}
+.modes button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.lock{display:flex;align-items:center;gap:6px;font-size:14px}
+.lock input{width:18px;height:18px}
+canvas{width:100%;max-width:520px;display:block;margin:0 auto;border-radius:10px;background:#5d6470}
+.explain{font-size:14px;margin-top:8px;padding:10px;border-radius:10px;background:#f6f7fa}
+.explain b{color:var(--ink)}
+.sym{display:grid;gap:9px}
+.sym .item{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center;font-size:14px}
+.sym .name{font-weight:700}
+.bar{height:10px;border-radius:6px;background:#eceef2;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.sym .txt{grid-column:2;font-size:13px;color:var(--sub);margin-top:-4px}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
+.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sides svg,.front svg,.wear svg{width:100%;height:auto;display:block}
+.legendL{color:var(--L);font-weight:700}.legendR{color:var(--R);font-weight:700}
+footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color:var(--sub)}
+</style>
+</head>
+<body>
+<header>
+  <h1>휠 얼라인먼트 시뮬레이터</h1>
+  <p>값을 바꾸고 직진·좌회전·우회전·후진 때 차가 어떻게 되는지 확인해 보세요</p>
+</header>
+<nav class="tabs">
+  <button class="on">캐스터</button>
+  <button disabled>캠버 (준비 중)</button>
+  <button disabled>토 (준비 중)</button>
+  <button disabled>킹핀 경사각 SAI (준비 중)</button>
+  <button disabled>셋백 (준비 중)</button>
+  <button disabled>스러스트각 (준비 중)</button>
+</nav>
+
+<main>
+  <section class="card span2">
+    <details>
+      <summary>캐스터란? (눌러서 보기)</summary>
+      <ul>
+        <li><b>정의</b>: 차를 <b>옆에서</b> 봤을 때, 바퀴가 도는 축(조향축: 스트럿 윗부분 ~ 아래 볼조인트)이 수직선에서 기울어진 각도.</li>
+        <li><b>+ 캐스터(정)</b>: 축의 위쪽이 <b>뒤로</b> 누움. 요즘 승용차는 거의 다 +.</li>
+        <li><b>− 캐스터(부)</b>: 축의 위쪽이 <b>앞으로</b> 누움.</li>
+        <li><b>트레일</b>: 축을 땅까지 연장한 점이 타이어 접지점보다 앞에 있는 거리. 마트 카트 바퀴처럼 바퀴가 <b>뒤에서 끌려가며</b> 똑바로 서려는 힘(복원력)이 생깁니다.</li>
+        <li><b>역할</b>: 직진 안정성, 핸들 복원력. 너무 크면 핸들이 무겁고, 좌우가 다르면 <b>캐스터가 작은 쪽으로 쏠림</b>.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>값 조절 <small>초록 = 정상 범위(예시)</small></h2>
+    <div class="ctrl">
+      <div class="row"><label class="legendL">왼쪽</label><input id="sL" type="range" min="-3" max="10" step="0.25" value="4"><span class="val" id="vL"></span></div>
+      <div class="row"><label class="legendR">오른쪽</label><input id="sR" type="range" min="-3" max="10" step="0.25" value="4"><span class="val" id="vR"></span></div>
+      <div class="scale"><div></div><div><span>−3°</span><span>0°</span><span>+2°</span><span>+6°</span><span>+10°</span></div><div></div></div>
+      <label class="lock"><input type="checkbox" id="lock"> 좌우 같이 움직이기</label>
+      <div class="chips">
+        <button data-p="4,4">정상</button>
+        <button data-p="3,4.5">왼쪽이 작음</button>
+        <button data-p="4.5,3">오른쪽이 작음</button>
+        <button data-p="9,9">양쪽 과대 +</button>
+        <button data-p="0.5,0.5">양쪽 부족</button>
+        <button data-p="-1.5,-1.5">양쪽 − (부)</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>결과 <small>지금 값 기준</small></h2>
+    <div class="sym" id="sym"></div>
+  </section>
+
+  <section class="card span2">
+    <h2>주행해 보기 <small>위에서 본 모습</small></h2>
+    <div class="modes">
+      <button data-m="straight" class="on">직진</button>
+      <button data-m="left">좌회전</button>
+      <button data-m="right">우회전</button>
+      <button data-m="reverse">후진</button>
+    </div>
+    <canvas id="top" width="680" height="560"></canvas>
+    <div class="explain" id="explain"></div>
+  </section>
+
+  <section class="card">
+    <h2>옆에서 본 모습 <small>차 앞쪽 →</small></h2>
+    <div class="sides"><div id="sideL"></div><div id="sideR"></div></div>
+    <p class="cap">그림은 잘 보이게 각도를 3배 과장했습니다. 빨간 점 = 축이 땅에 닿는 점, 검은 점 = 타이어 접지점.</p>
+  </section>
+
+  <section class="card">
+    <h2>회전할 때 캠버 변화 <small>뒤에서 본 모습</small></h2>
+    <div class="front" id="front"></div>
+    <p class="cap">캐스터가 있으면 핸들을 꺾을 때 바깥 바퀴는 −캠버, 안쪽 바퀴는 +캠버 쪽으로 기웁니다. 주행해 보기에서 좌·우회전을 고르면 실시간으로 움직입니다. (그림 3배 과장)</p>
+  </section>
+
+  <section class="card span2 wear">
+    <h2>타이어 마모</h2>
+    <div id="wear"></div>
+  </section>
+</main>
+
+<footer>
+  정상 범위는 일반 승용차 예시입니다(+2° ~ +6°, 좌우 차이 0.5° 이내). 정확한 값은 차종별 정비지침서를 확인하세요.<br>
+  실제 차는 킹핀 경사각·스크럽 반경·타이어 등이 함께 작용합니다. 이 화면은 캐스터만 바꿔 본 단순 모형입니다.
+</footer>
+
+<script>
+const S={L:4,R:4,mode:'straight'};
+const N={min:2,max:6,cross:0.5};
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const D2R=Math.PI/180;
+const fmt=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2).replace(/\.?0+$/,'')+'°';
+
+/* ---------- 입력 ---------- */
+function setVals(l,r){S.L=l;S.R=r;$('sL').value=l;$('sR').value=r;update(true)}
+$('sL').addEventListener('input',e=>{const v=+e.target.value;if($('lock').checked)setVals(v,v);else{S.L=v;update(true)}});
+$('sR').addEventListener('input',e=>{const v=+e.target.value;if($('lock').checked)setVals(v,v);else{S.R=v;update(true)}});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const[l,r]=b.dataset.p.split(',').map(Number);if(l!==r)$('lock').checked=false;setVals(l,r)});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-m]').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.mode=b.dataset.m;resetSim();renderExplain()});
+
+/* ---------- 판정 ---------- */
+function level(v){return v<N.min||v>N.max?'bad':'ok'}
+function judge(){
+  const avg=(S.L+S.R)/2,diff=S.R-S.L,ad=Math.abs(diff);
+  const r={avg,diff};
+  r.pull = ad<=N.cross?{c:'ok',t:'거의 없음',d:`좌우 차이 ${ad.toFixed(2)}° (0.5° 이내)`}
+         : {c:ad>1?'bad':'warn',t:(diff>0?'왼쪽':'오른쪽')+'으로 쏠림',d:`좌우 차이 ${ad.toFixed(2)}° → 캐스터가 작은 ${diff>0?'왼쪽':'오른쪽'}으로 끌려감`};
+  r.weight={p:clamp((avg+3)/13*100,3,100)};
+  r.weight.c=avg>N.max?'warn':avg<N.min?'warn':'ok';
+  r.weight.t=avg>N.max?'무거움':avg<N.min?'가벼움':'보통';
+  r.weight.d=avg>N.max?'주차·저속에서 핸들이 무겁고 노면 충격이 핸들로 더 전달됨':avg<N.min?'가볍지만 고속에서 핸들이 가볍게 떠 불안함':'적당한 무게';
+  r.ret={p:avg<=0?3:clamp(avg/8*100,3,100)};
+  r.ret.c=avg<=0?'bad':avg<N.min?'warn':'ok';
+  r.ret.t=avg<=0?'거의 없음':avg<N.min?'약함':avg>N.max?'강함':'좋음';
+  r.ret.d=avg<=0?'회전 후 핸들이 가운데로 돌아오지 않음 → 손으로 돌려줘야 함':avg<N.min?'회전 후 핸들이 천천히 돌아옴':avg>N.max?'빠르게 돌아오지만 그만큼 핸들이 무거움':'회전 후 핸들이 자연스럽게 가운데로 돌아옴';
+  r.stab={p:clamp(avg/6*100-ad*25,3,100)};
+  r.stab.c=avg<N.min||ad>1?'bad':ad>N.cross?'warn':'ok';
+  r.stab.t=avg<=0?'매우 불안':avg<N.min?'불안':ad>N.cross?'쏠림 있음':'좋음';
+  r.stab.d=avg<N.min?'고속 직진에서 차가 좌우로 흐르고(방황) 계속 핸들을 잡아줘야 함':ad>N.cross?'직진 때 계속 한쪽으로 핸들을 당겨야 함':'손을 살짝 놓아도 똑바로 감';
+  r.shim=avg>7.5?{c:'warn',t:'주의',d:'캐스터 과대: 저속에서 바퀴 떨림(시미)·노면 충격이 커질 수 있음'}
+        :avg<N.min?{c:'warn',t:'주의',d:'캐스터 부족: 고속에서 핸들이 가볍게 흔들리고 직진이 불안정'}
+        :{c:'ok',t:'정상',d:'캐스터로 인한 떨림 요인 없음'};
+  return r;
+}
+const word={ok:'정상',warn:'주의',bad:'이상'};
+function renderSym(){
+  const r=judge();
+  const bar=(p,c)=>`<div class="bar"><i class="${c}" style="width:${p}%"></i></div>`;
+  $('sym').innerHTML=`
+  <div class="item"><span class="name">쏠림</span><span><span class="badge ${r.pull.c}">${r.pull.t}</span></span><span class="txt">${r.pull.d}</span></div>
+  <div class="item"><span class="name">핸들 무게</span>${bar(r.weight.p,r.weight.c)}<span class="txt"><b>${r.weight.t}</b> · ${r.weight.d}</span></div>
+  <div class="item"><span class="name">핸들 복원력</span>${bar(r.ret.p,r.ret.c)}<span class="txt"><b>${r.ret.t}</b> · ${r.ret.d}</span></div>
+  <div class="item"><span class="name">직진 안정성</span>${bar(r.stab.p,r.stab.c)}<span class="txt"><b>${r.stab.t}</b> · ${r.stab.d}</span></div>
+  <div class="item"><span class="name">떨림</span><span><span class="badge ${r.shim.c}">${r.shim.t}</span></span><span class="txt">${r.shim.d}</span></div>
+  <div class="item"><span class="name">개별 판정</span><span><span class="legendL">왼쪽 ${fmt(S.L)}</span> <span class="badge ${level(S.L)}">${word[level(S.L)]}</span> &nbsp; <span class="legendR">오른쪽 ${fmt(S.R)}</span> <span class="badge ${level(S.R)}">${word[level(S.R)]}</span></span></div>`;
+}
+
+/* ---------- 옆모습 SVG ---------- */
+function sideSVG(c,color,name){
+  const W=260,H=220,g=190,r=56,cx=130,cy=g-r,a=clamp(c*3,-40,40)*D2R;
+  const top={x:cx-Math.sin(a)*120,y:cy-Math.cos(a)*120};
+  const gx=cx+Math.tan(a)*(g-cy);
+  const strutBot={x:cx-Math.sin(a)*40,y:cy-Math.cos(a)*40};
+  const trail=gx-cx;
+  const arcR=60, ax=top.x+0, ay=top.y;
+  // 각도 호: 수직선과 축 사이 (top 기준)
+  const p1={x:cx,y:cy-120+arcR*0}, sweep=a>0?0:1;
+  const arcStart={x:cx,y:cy-120+arcR}, arcEnd={x:top.x+Math.sin(a)*arcR,y:top.y+Math.cos(a)*arcR};
+  let trailTxt='';
+  if(Math.abs(trail)>3){
+    const lab=c>0?'트레일':'− 트레일';
+    trailTxt=`<line x1="${cx}" y1="${g+14}" x2="${gx}" y2="${g+14}" stroke="#333" stroke-width="1.5"/>
+      <line x1="${cx}" y1="${g+9}" x2="${cx}" y2="${g+19}" stroke="#333"/><line x1="${gx}" y1="${g+9}" x2="${gx}" y2="${g+19}" stroke="#333"/>
+      <text x="${(cx+gx)/2}" y="${g+30}" font-size="12" text-anchor="middle" fill="#333">${lab}</text>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H+36}">
+    <text x="6" y="16" font-size="14" font-weight="700" fill="${color}">${name} ${fmt(c)}</text>
+    <text x="${W-6}" y="16" font-size="12" text-anchor="end" fill="#888">앞 →</text>
+    <line x1="0" y1="${g}" x2="${W}" y2="${g}" stroke="#999" stroke-width="2"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="#2b2f36"/><circle cx="${cx}" cy="${cy}" r="${r*0.62}" fill="#c9ced6"/>
+    <circle cx="${cx}" cy="${cy}" r="6" fill="#666"/>
+    <line x1="${cx}" y1="${cy-128}" x2="${cx}" y2="${g}" stroke="#888" stroke-dasharray="4 4"/>
+    <line x1="${strutBot.x}" y1="${strutBot.y}" x2="${top.x}" y2="${top.y}" stroke="${color}" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+    <line x1="${top.x}" y1="${top.y}" x2="${gx}" y2="${g}" stroke="${color}" stroke-width="2.5" stroke-dasharray="7 4"/>
+    ${Math.abs(a)>0.01?`<path d="M ${arcStart.x} ${arcStart.y} A ${arcR} ${arcR} 0 0 ${a>0?0:1} ${arcEnd.x} ${arcEnd.y}" fill="none" stroke="${color}" stroke-width="2"/>`:''}
+    <circle cx="${cx}" cy="${g}" r="5" fill="#111"/>
+    <circle cx="${gx}" cy="${g}" r="5" fill="#d64545"/>
+    ${trailTxt}
+    <text x="${W/2}" y="${H+30}" font-size="12" text-anchor="middle" fill="#555">${c>0?'위가 뒤로 누움 (+)':c<0?'위가 앞으로 누움 (−)':'수직 (0°)'}</text>
+  </svg>`;
+}
+function renderSide(){$('sideL').innerHTML=sideSVG(S.L,'#2563eb','왼쪽');$('sideR').innerHTML=sideSVG(S.R,'#e0582b','오른쪽')}
+
+/* ---------- 뒤에서 본 캠버 변화 ---------- */
+function renderFront(delta){
+  const s=Math.sin(delta);
+  const dL=S.L*s, dR=-S.R*s; // 좌회전(δ>0): 오른쪽=바깥 → −, 왼쪽=안쪽 → +
+  const ex=3;
+  const tire=(x,camber,color,name,role)=>{
+    const rot=(x<170?-camber:camber)*ex;
+    return `<g transform="translate(${x} 120) rotate(${rot})"><rect x="-18" y="-50" width="36" height="100" rx="8" fill="#2b2f36"/><rect x="-18" y="-50" width="36" height="100" rx="8" fill="none" stroke="${color}" stroke-width="3"/></g>
+      <text x="${x}" y="196" font-size="13" text-anchor="middle" font-weight="700" fill="${color}">${name}${role?' ('+role+')':''}</text>
+      <text x="${x}" y="214" font-size="13" text-anchor="middle" fill="#333">캠버 변화 ${fmt(Math.round(camber*100)/100)}</text>`;
+  };
+  const turning=Math.abs(delta)>0.02;
+  const roleL=turning?(delta>0?'안쪽':'바깥'):'', roleR=turning?(delta>0?'바깥':'안쪽'):'';
+  $('front').innerHTML=`<svg viewBox="0 0 340 225">
+    <rect x="70" y="36" width="200" height="40" rx="10" fill="#cfd5de"/>
+    <line x1="0" y1="170" x2="340" y2="170" stroke="#999" stroke-width="2"/>
+    <line x1="70" y1="70" x2="70" y2="170" stroke="#bbb" stroke-dasharray="3 4"/><line x1="270" y1="70" x2="270" y2="170" stroke="#bbb" stroke-dasharray="3 4"/>
+    ${tire(70,dL,'#2563eb','왼쪽',roleL)}${tire(270,dR,'#e0582b','오른쪽',roleR)}
+    <text x="170" y="22" font-size="13" text-anchor="middle" fill="#555">조향각 ${(delta/D2R).toFixed(0)}° ${turning?(delta>0?'(좌회전)':'(우회전)'):'(직진)'}</text>
+  </svg>`;
+}
+
+/* ---------- 타이어 마모 ---------- */
+function renderWear(){
+  const r=judge(),ad=Math.abs(r.diff);
+  let msg='<b>캐스터는 타이어 마모에 직접 주는 영향이 거의 없습니다.</b> 타이어 한쪽이 닳아 있다면 토·캠버를 먼저 의심하세요.';
+  if(ad>N.cross) msg+=`<br>다만 지금처럼 쏠림이 있으면 운전자가 계속 핸들을 반대로 잡고 달리게 되어 피로가 크고, 다른 각도(토·캠버)와 함께 점검이 필요합니다.`;
+  if(r.avg>N.max) msg+=`<br>캐스터가 크면 회전할 때 캠버 변화가 커집니다(위 그림). 급한 코너링이 잦으면 타이어 어깨 쪽 마모가 조금 늘 수 있지만 주된 원인은 아닙니다.`;
+  const tread=`<svg viewBox="0 0 300 120" style="max-width:340px;margin:0 auto 8px">
+    <rect x="40" y="10" width="220" height="100" rx="12" fill="#3a3f47"/>
+    ${[0,1,2,3,4].map(i=>`<rect x="${58+i*40}" y="18" width="24" height="84" rx="4" fill="#565c66"/>`).join('')}
+    <text x="150" y="117" font-size="11" text-anchor="middle" fill="#888">고르게 닳음 (캐스터 단독 영향 없음)</text></svg>`;
+  $('wear').innerHTML=tread+`<p style="font-size:14px;margin:0">${msg}</p>`;
+}
+
+/* ---------- 설명 ---------- */
+function renderExplain(){
+  const r=judge(),ad=Math.abs(r.diff),side=r.diff>0?'왼쪽':'오른쪽';
+  const pullTxt=ad>N.cross?`좌우 차이가 ${ad.toFixed(2)}°라서 캐스터가 작은 <b>${side}으로 서서히 쏠립니다</b>.`:'좌우 차이가 작아 <b>쏠림은 거의 없습니다</b>.';
+  let h='';
+  if(S.mode==='straight'){
+    h=`<b>직진 (핸들을 살짝 놓았을 때)</b><br>${pullTxt}<br>`+
+      (r.avg<N.min?`평균 캐스터가 ${fmt(r.avg)}로 작아 <b>차가 좌우로 흐릅니다(방황)</b>. 트레일이 짧아 바퀴를 똑바로 세우는 힘이 약하기 때문입니다.`
+      :r.avg>N.max?`평균 캐스터가 ${fmt(r.avg)}로 커서 직진성은 강하지만 <b>핸들이 무겁고</b> 노면 충격이 핸들로 더 전달됩니다.`
+      :`평균 캐스터 ${fmt(r.avg)}: 바퀴가 카트 바퀴처럼 뒤로 끌려가며 <b>똑바로 서려는 힘</b>이 적당합니다.`);
+  }else if(S.mode==='left'||S.mode==='right'){
+    const dir=S.mode==='left'?'좌회전':'우회전',outer=S.mode==='left'?'오른쪽':'왼쪽',inner=S.mode==='left'?'왼쪽':'오른쪽';
+    h=`<b>${dir} 후 핸들을 놓았을 때</b><br>`+
+      (r.avg<=0?`평균 캐스터가 ${fmt(r.avg)}라 <b>핸들이 가운데로 돌아오지 않고</b> 오히려 더 꺾이려 합니다. 손으로 직접 풀어야 합니다.`
+      :r.avg<N.min?`복원력이 약해 핸들이 <b>천천히</b> 가운데로 돌아옵니다.`
+      :`캐스터 덕분에 <b>핸들이 저절로 가운데로 돌아옵니다</b>(복원력). 캐스터가 클수록 빨리 돌아오고 핸들은 무거워집니다.`)+
+      `<br>꺾는 동안 바깥 바퀴(${outer})는 −캠버, 안쪽 바퀴(${inner})는 +캠버 쪽으로 기웁니다 → 차체가 기울어도 바깥 타이어가 땅을 잘 잡게 도와줍니다.`+
+      (ad>N.cross?`<br>${pullTxt}`:'');
+  }else{
+    h=`<b>후진 (핸들을 살짝 놓았을 때)</b><br>후진하면 접지점과 축의 앞뒤 관계가 반대가 되어 <b>캐스터가 거꾸로 작용</b>합니다. 카트를 뒤로 밀면 바퀴가 휙 돌아가는 것과 같습니다.<br>`+
+      (r.avg>0?`그래서 + 캐스터 차는 후진 때 <b>핸들이 가운데로 돌아오지 않고 한쪽으로 꺾이려 합니다</b>(캐스터가 클수록 강함). 후진할 땐 핸들을 꼭 잡고 있어야 하는 이유입니다.`
+      :`− 캐스터라 후진 때는 오히려 바퀴가 똑바로 서려 합니다. 대신 전진 때 불안정합니다.`)+
+      `<br><span style="color:#888">실제로는 후진 속도가 느려 힘이 약하지만, 방향은 이렇게 작용합니다.</span>`;
+  }
+  $('explain').innerHTML=h;
+}
+
+/* ---------- 주행 애니메이션 ---------- */
+const cv=$('top'),ctx=cv.getContext('2d');
+const W=cv.width,H=cv.height,SC=22,WB=2.5;
+let sim;
+function resetSim(){
+  const r=judge();
+  sim={t:0,x:0,y:0,psi:0,d:0,phase:'go',path:[],relT:0,msg:''};
+  if(S.mode==='reverse'){const sg=r.diff!==0?Math.sign(r.diff):1;sim.d=0.4*D2R*sg}
+}
+function step(dt){
+  const r=judge(),avg=r.avg,bias=0.25*r.diff*D2R; // 캐스터가 작은 쪽으로 끌림 (diff>0 → 왼쪽)
+  sim.t+=dt;let v=0,dEff=0;
+  if(S.mode==='straight'){
+    v=10;
+    const wander=avg<1.5?(1.5-avg)*0.22*(Math.sin(1.7*sim.t)+0.6*Math.sin(3.1*sim.t+1))*D2R:0;
+    sim.d=0;dEff=bias+wander;
+    sim.msg='핸들 놓고 직진';
+    if(sim.t>6)return resetSim();
+  }else if(S.mode==='left'||S.mode==='right'){
+    v=6;const sg=S.mode==='left'?1:-1,target=22*D2R*sg;
+    if(sim.phase==='go'){sim.msg='직진';if(sim.t>0.8)sim.phase='in'}
+    else if(sim.phase==='in'){sim.msg='핸들 꺾는 중';sim.d+= sg*30*D2R*dt;if(Math.abs(sim.d)>=Math.abs(target)){sim.d=target;sim.phase='hold'}}
+    else if(sim.phase==='hold'){sim.msg='회전 중';if(Math.abs(sim.psi)>=70*D2R){sim.phase='rel';sim.relT=0}}
+    else{
+      sim.relT+=dt;
+      const k=avg>0?0.45*avg:0.12*avg;
+      sim.d+=-k*sim.d*dt;
+      sim.d=clamp(sim.d,-32*D2R,32*D2R);
+      sim.msg=avg<=0?'핸들 놓음 → 돌아오지 않음':Math.abs(sim.d)<1.5*D2R?'핸들 놓음 → 가운데로 복귀':'핸들 놓음 → 복원 중';
+      if(sim.relT>5)return resetSim();
+    }
+    dEff=sim.d+bias;
+  }else{
+    v=-2.5;
+    sim.d+=0.3*avg*sim.d*dt;
+    sim.d=clamp(sim.d,-30*D2R,30*D2R);
+    dEff=sim.d;
+    sim.msg=avg>0?(Math.abs(sim.d)>8*D2R?'핸들이 한쪽으로 꺾임!':'핸들 놓고 후진'):'후진: 바퀴가 똑바로 섬';
+    if(sim.t>7)return resetSim();
+  }
+  sim.psi+=v/WB*Math.tan(dEff)*dt;
+  sim.x+=-v*Math.sin(sim.psi)*dt;
+  sim.y+=v*Math.cos(sim.psi)*dt;
+  sim.dEff=dEff;
+  sim.path.push([sim.x,sim.y]);if(sim.path.length>900)sim.path.shift();
+}
+function draw(){
+  const straight=S.mode==='straight';
+  const camX=straight?0:sim.x,camY=sim.y,anchorY=S.mode==='reverse'?H*0.38:H*0.66;
+  const sx=x=>W/2+(x-camX)*SC,sy=y=>anchorY-(y-camY)*SC;
+  ctx.fillStyle='#5d6470';ctx.fillRect(0,0,W,H);
+  // 격자
+  ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;
+  const gs=5,x0=Math.floor((camX-W/2/SC)/gs)*gs,y0=Math.floor((camY-H/SC)/gs)*gs;
+  for(let x=x0;x<camX+W/2/SC+gs;x+=gs){ctx.beginPath();ctx.moveTo(sx(x),0);ctx.lineTo(sx(x),H);ctx.stroke()}
+  for(let y=y0;y<camY+H/SC+gs;y+=gs){ctx.beginPath();ctx.moveTo(0,sy(y));ctx.lineTo(W,sy(y));ctx.stroke()}
+  if(straight){
+    ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.setLineDash([22,18]);
+    [-1.75,1.75].forEach(x=>{ctx.beginPath();ctx.moveTo(sx(x),0);ctx.lineTo(sx(x),H);ctx.stroke()});
+    ctx.strokeStyle='rgba(255,230,120,.7)';ctx.lineWidth=2;ctx.setLineDash([6,8]);
+    ctx.beginPath();ctx.moveTo(sx(0),0);ctx.lineTo(sx(0),H);ctx.stroke();ctx.setLineDash([]);
+  }
+  // 궤적
+  ctx.strokeStyle='#ffd34d';ctx.lineWidth=3;ctx.beginPath();
+  sim.path.forEach((p,i)=>{const X=sx(p[0])+0,Y=sy(p[1]);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();
+  // 차
+  ctx.save();ctx.translate(sx(sim.x),sy(sim.y));ctx.rotate(-sim.psi);
+  const m=SC;
+  ctx.fillStyle='#f2f4f7';ctx.strokeStyle='#222';ctx.lineWidth=2;
+  roundRect(-0.9*m,-3.3*m,1.8*m,4.2*m,0.35*m);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#9fb6d6';roundRect(-0.72*m,-2.35*m,1.44*m,0.75*m,0.15*m);ctx.fill();
+  const wheel=(x,y,ang,col)=>{ctx.save();ctx.translate(x*m,y*m);ctx.rotate(-ang);ctx.fillStyle=col;ctx.fillRect(-0.13*m,-0.33*m,0.26*m,0.66*m);ctx.restore()};
+  const de=sim.dEff||sim.d||0;
+  wheel(-0.85,0,0,'#222');wheel(0.85,0,0,'#222');
+  wheel(-0.85,-WB,de,'#2563eb');wheel(0.85,-WB,de,'#e0582b');
+  ctx.restore();
+  // 핸들 아이콘
+  const hx=W-62,hy=62,hr=40;
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.arc(hx,hy,hr+12,0,7);ctx.fill();
+  ctx.save();ctx.translate(hx,hy);ctx.rotate(-de*14);
+  ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.beginPath();ctx.arc(0,0,hr,0,7);ctx.stroke();
+  ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-hr,0);ctx.lineTo(hr,0);ctx.moveTo(0,0);ctx.lineTo(0,hr);ctx.stroke();
+  ctx.fillStyle='#ffd34d';ctx.beginPath();ctx.arc(0,-hr,6,0,7);ctx.fill();
+  ctx.restore();
+  ctx.fillStyle='#fff';ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillText('핸들',hx,hy+hr+28);
+  // 상태 글
+  ctx.textAlign='left';ctx.font='bold 22px sans-serif';
+  ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(10,10,ctx.measureText(sim.msg).width+20,36);
+  ctx.fillStyle='#fff';ctx.fillText(sim.msg,20,36);
+  if(straight){ctx.font='14px sans-serif';ctx.fillStyle='rgba(255,230,120,.95)';ctx.fillText('노란 점선 = 출발한 줄',14,H-14)}
+}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  step(dt);draw();
+  renderFront((S.mode==='left'||S.mode==='right')?(sim.dEff||0):0);
+  requestAnimationFrame(loop);
+}
+
+/* ---------- 갱신 ---------- */
+function update(reset){
+  $('vL').textContent=fmt(S.L);$('vR').textContent=fmt(S.R);
+  renderSym();renderSide();renderWear();renderExplain();
+  if(reset)resetSim();
+}
+resetSim();update(false);requestAnimationFrame(loop);
+</script>
+</body>
+</html>
