@@ -106,6 +106,46 @@ svg{width:100%;height:auto;display:block}
 .pnl .note{margin:0}
 .stat{font-size:15px;line-height:1.6;background:#fff;border-radius:10px;padding:10px 12px;border:1px solid var(--line)}
 footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color:var(--sub)}
+
+/* ===== 가독성: 글자 크게 ===== */
+body{font-size:16px}
+header h1{font-size:21px}header p{font-size:15px}
+.tabs button,.tabs a{font-size:15px;padding:8px 14px}
+.card h2{font-size:19px}.card h2 small{font-size:14px}
+.cap{font-size:15px;line-height:1.6}
+details p,details li,.more{font-size:16px;line-height:1.65}
+.more ul{margin:6px 0;padding-left:20px}.more li{margin:6px 0}
+.row label{font-size:17px}.row .val small{font-size:13px}
+.scale{font-size:13px}
+.row,.scale{grid-template-columns:60px 1fr 124px}
+#whyHint{font-size:14px!important}
+.total{font-size:17px}
+.chips button{font-size:15px;padding:9px 12px}
+.modes button{font-size:16px}
+.lock{font-size:16px}
+.explain{font-size:16px;line-height:1.65}
+.sym .item{font-size:16px}.sym .txt{font-size:15px}
+.badge{font-size:14px}
+.why{font-size:14px;padding:3px 11px}
+.chain span{font-size:15px}.chain small{font-size:14px}
+.sub{font-size:16px}
+.say{font-size:20px}
+.sc h3{font-size:18px}.sc .tag{font-size:13px}
+.sc ul{font-size:16px}
+.key{font-size:16px;line-height:1.65;padding:10px 14px}
+.key .steps{margin:8px 0 6px;padding-left:24px}.key .steps li{margin:6px 0}
+.key .tip{margin-top:6px}
+.key .kr+.kr{margin-top:10px;padding-top:10px;border-top:1px dashed #e8c96a}
+.note{font-size:14px;line-height:1.6}
+.chain2{font-size:14.5px}
+#tip{font-size:15px;max-width:300px}
+.cbox{font-size:16px}.cbox h3{font-size:18px}.cbox h3 small{font-size:14px}
+.cbox ul{margin:2px 0 8px;padding-left:20px}.cbox li{margin:3px 0}
+.stat{font-size:17px}
+.actl button{font-size:16px}
+footer{font-size:14px;line-height:1.65}
+footer ul{margin:0;padding-left:18px}footer li{margin:3px 0}
+.ver{display:block;text-align:center;font-size:14px;padding:8px;background:#eef2fb;color:#2563eb;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
@@ -113,6 +153,7 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
   <h1>휠 얼라인먼트 시뮬레이터</h1>
   <p>토 값을 바꾸고 핸들 센터·타이어 마모·직진 안정성이 어떻게 되는지 확인해 보세요</p>
 </header>
+<a class="ver" href="m/toe.html">휴대폰용으로 보기 →</a>
 <nav class="tabs">
   <a href="./">캐스터</a>
   <a href="camber.html">캠버</a>
@@ -128,11 +169,13 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
     <div class="def">차를 위에서 봤을 때, <em>바퀴 앞쪽</em>이 <em>안쪽이나 바깥쪽을 향한 각도</em></div>
     <svg id="walk" viewBox="0 0 600 260"></svg>
     <div class="caption" style="font-size:18px" id="walkCap"></div>
-    <p class="cap" style="text-align:center">발끝 방향 = 바퀴 앞쪽 방향이에요. 발끝이 안으로 모이면 안짱걸음(토인), 밖으로 벌어지면 팔자걸음(토아웃)이에요.</p>
+    <p class="cap" style="text-align:center">발끝 방향 = 바퀴 앞쪽 방향<br>안으로 모이면 <b>안짱걸음 = 토인</b> · 밖으로 벌어지면 <b>팔자걸음 = 토아웃</b></p>
     <details class="more"><summary>자세히 ▾</summary>
-      <p><b>토인(+)</b>: 바퀴 앞쪽이 차 안쪽을 봄 (앞쪽 간격이 뒤쪽보다 좁음). <b>토아웃(−)</b>: 바퀴 앞쪽이 차 바깥쪽을 봄 (앞쪽 간격이 더 넓음).</p>
-      <p><b>개별 토</b>는 바퀴 하나의 각도, <b>총 토(전체 토)</b>는 왼쪽+오른쪽을 더한 값입니다. 장비에 따라 각도(°) 대신 앞뒤 간격 차이(mm)로도 나옵니다.</p>
-      <p>요즘 승용차 앞바퀴는 대부분 <b>0° 근처이거나 아주 살짝 토인</b>입니다. 각도가 아주 작아서 그림은 크게 과장했습니다.</p>
+      <ul><li><b>토인(+)</b>: 바퀴 앞쪽이 차 <b>안쪽</b>을 봐요<br>(앞 간격이 뒤 간격보다 좁아요)</li>
+      <li><b>토아웃(−)</b>: 바퀴 앞쪽이 차 <b>바깥쪽</b>을 봐요<br>(앞 간격이 더 넓어요)</li>
+      <li><b>개별 토</b> = 바퀴 하나의 각도<br><b>총 토</b> = 왼쪽 + 오른쪽</li>
+      <li>장비에 따라 각도(°) 대신 <b>앞뒤 간격 차이(mm)</b>로도 나와요</li>
+      <li>요즘 승용차 앞바퀴는 대부분 <b>0° 근처 ~ 아주 살짝 토인</b>이에요<br>(각도가 아주 작아서 그림은 크게 과장했어요)</li></ul>
     </details>
   </section>
 
@@ -148,30 +191,30 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
       <button id="aNext">▶</button>
     </div>
     <details class="more"><summary>자세히 ▾</summary>
-      <p><b>① 방향</b>: 바퀴는 앞쪽이 가리키는 방향으로 굴러가려고 합니다.</p>
-      <p><b>② 직진 안정</b>: 양쪽이 살짝 안쪽을 보면(토인) 두 바퀴가 서로 반대로 밀어 버팁니다. 그래서 작은 흔들림이 생겨도 금방 가라앉습니다. 반대로 토아웃이면 서로 벌어지려 해서 작은 힘에도 차가 좌우로 흔들립니다.</p>
-      <p><b>③ 너무 돌아가 있으면</b>: 차는 똑바로 가는데 바퀴는 비스듬히 가리키고 있으니, 바퀴가 옆으로 미끄러지듯 끌리며 굴러갑니다. 이 끌림 때문에 트레드 블록이 한쪽으로 깎여 톱날 모양(깃털 마모)이 되고, 구름 저항이 늘어 연비가 나빠집니다.</p>
+      <ul><li><b>① 방향</b><br>바퀴는 앞쪽이 가리키는 쪽으로 굴러가요.</li>
+      <li><b>② 직진 안정</b><br>살짝 토인 → 두 바퀴가 서로 반대로 밀며 버텨요 → 흔들려도 금방 가라앉아요.<br>토아웃 → 서로 벌어지려 해요 → 작은 힘에도 좌우로 흔들려요.</li>
+      <li><b>③ 너무 돌아가 있으면</b><br>차는 똑바로, 바퀴는 비스듬히 → 바퀴가 옆으로 끌리며 굴러요.<br>→ 블록이 톱날처럼 닳고(깃털 마모), 연비가 나빠져요.</li></ul>
     </details>
-    <div class="key"><b>어떻게 조정해요?</b> 타이로드 엔드 로크 너트를 풀고 → 벨로즈 클립을 풀고 → 타이로드를 돌려 맞추고 → 클립 장착, 로크 너트 규정 토크. <b>좌우를 같은 양</b>으로 돌려야 핸들 중심이 안 틀어져요. 순서는 <b>뒷바퀴 토 먼저, 앞바퀴는 나중</b>(스러스트각 기준).</div>
+    <div class="key"><b>어떻게 조정해요?</b><ol class="steps"><li>타이로드 엔드 <b>로크 너트</b> 풀기</li><li><b>벨로즈 클립</b> 풀기</li><li><b>타이로드</b>를 돌려 맞추기</li><li>클립 끼우고, 로크 너트 <b>규정 토크</b>로 조이기</li></ol><div class="tip">👉 좌우를 <b>같은 양</b>씩 돌려야 핸들이 안 삐뚤어져요.</div><div class="tip">👉 <b>뒷바퀴 먼저</b>, 앞바퀴는 나중에 맞춰요.</div></div>
   </section>
 
   <section class="card span2 m3">
     <h2><span class="step">2+</span>토인 vs 토아웃 · 어디에 맞춰야 안정적일까?</h2>
     <div class="cmp3">
       <div class="cbox" style="border-color:#2563eb"><h3 style="color:#2563eb">토아웃 <small>총 0° 미만</small></h3>
-        <p><b>장점</b> 핸들 반응이 빨라요 (코너에 빨리 들어감)</p>
-        <p><b>단점</b> 직진에서 흔들리고 예민해요 · 타이어 안쪽 깃털 마모</p>
+        <b>👍 장점</b><ul><li>핸들 반응이 빨라요 (코너에 빨리 들어감)</li></ul>
+        <b>👎 단점</b><ul><li>직진에서 흔들리고 예민해요</li><li>타이어 안쪽 깃털 마모</li></ul>
         <p class="note">일반 승용차엔 잘 안 써요. 일부 경주차가 일부러 줘요.</p></div>
       <div class="cbox best"><h3 style="color:#1f9d55">0° ~ +0.4° 살짝 토인 <small>추천</small></h3>
-        <p><b>장점</b> 서로 살짝 버텨서 직진이 안정적이고, 끌림이 적어 타이어·연비 손해도 적어요</p>
-        <p><b>단점</b> 거의 없어요</p>
+        <b>👍 장점</b><ul><li>서로 살짝 버텨서 직진이 안정적</li><li>끌림이 적어 타이어·연비 손해도 적어요</li></ul>
+        <b>👎 단점</b><ul><li>거의 없어요</li></ul>
         <p class="note">일반 승용차 앞바퀴의 보통 기준(예시)이에요.</p></div>
       <div class="cbox" style="border-color:#d98b00"><h3 style="color:#b36f00">토인 과대 <small>총 +0.4° 초과</small></h3>
-        <p><b>장점</b> 직진에서 버티는 힘은 세요</p>
-        <p><b>단점</b> 타이어 바깥쪽 깃털 마모 · 핸들이 둔해요 · 연비 손해·끌리는 소리</p>
-        <p class="note">"많을수록 안정적"이 아니에요. 손해가 더 빨리 커져요.</p></div>
+        <b>👍 장점</b><ul><li>직진에서 버티는 힘은 세요</li></ul>
+        <b>👎 단점</b><ul><li>타이어 바깥쪽 깃털 마모</li><li>핸들이 둔해요</li><li>연비 손해 · 끌리는 소리</li></ul>
+        <p class="note">"많을수록 안정적"이 아니에요.<br>손해가 더 빨리 커져요.</p></div>
     </div>
-    <div class="key" style="margin-top:12px"><b>왜 딱 0°가 아니라 살짝 토인일까요?</b> 달릴 때는 바퀴에 걸리는 힘 때문에 고무 부싱이 조금 휘어서 토가 변해요. 그래서 멈춰 있을 때 미리 살짝 맞춰 두면, 달릴 때 거의 똑바로(0° 근처)가 돼요. 차마다 변하는 방향과 크기가 달라서 정확한 기준값은 정비지침서를 따라요.</div>
+    <div class="key" style="margin-top:12px"><b>왜 딱 0°가 아니라 살짝 토인일까요?</b><ol class="steps"><li>달리면 바퀴에 힘이 걸려 <b>고무 부싱이 조금 휘어요</b></li><li>그래서 달릴 때 토가 조금 변해요</li><li>멈춰 있을 때 <b>미리 살짝 토인</b>으로 맞춰 두면<br>→ 달릴 때 거의 <b>0°</b>가 돼요</li></ol><div class="tip">👉 차마다 달라서 정확한 값은 <b>정비지침서</b>를 따라요.</div></div>
   </section>
 
   <section class="card">
@@ -208,7 +251,7 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
     <div class="g2 eq">
       <div class="pnl">
         <p class="sub">앞바퀴를 위에서 보면</p>
-        <svg id="top2" viewBox="0 0 400 330"></svg>
+        <svg id="top2" viewBox="0 0 400 340"></svg>
         <p class="note">파란·주황 화살표 = 각 바퀴가 가고 싶은 방향 · 빨간 화살표 = 두 바퀴를 합친 방향</p>
       </div>
       <div class="pnl">
@@ -219,10 +262,10 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
     </div>
     <div class="explain" id="explain"></div>
     <div class="say">바퀴 앞이 조금만 돌아가 있어도 → <span style="color:#d98b00">달리는 내내 옆으로 끌려가요</span><br>0.5°만 돌아가 있어도 1km에 약 9m! 그래서 토는 아주 작은 값으로 맞춰요.</div>
-    <div class="key"><b>토인이 크면:</b> 바퀴가 안쪽으로 끌려요 → 타이어 <b>바깥쪽</b>이 톱날처럼 닳고, 핸들이 둔해지고, 연비가 나빠져요.<br>
-    <b>토아웃이 크면:</b> 바퀴가 바깥으로 벌어지려 해요 → 타이어 <b>안쪽</b>이 닳고, 고속에서 차가 <b>좌우로 흔들려요.</b><br>
-    <b>좌우가 다르면:</b> 두 바퀴를 합친 방향이 한쪽을 봐요 → 똑바로 가려면 핸들을 돌리고 있어야 해서 <b>핸들이 삐뚤어져 보여요.</b></div>
-    <p class="note" style="text-align:center;margin-top:6px">두 바퀴 방향의 평균으로 단순화한 그림입니다. 핸들 각도는 조향비 15:1로 계산했습니다.</p>
+    <div class="key"><div class="kr"><b>토인이 크면</b><br>바퀴가 안쪽으로 끌려요<br>→ 타이어 <b>바깥쪽</b>이 톱날처럼 닳아요<br>→ 핸들이 둔해지고, 연비가 나빠져요</div>
+    <div class="kr"><b>토아웃이 크면</b><br>바퀴가 바깥으로 벌어지려 해요<br>→ 타이어 <b>안쪽</b>이 닳아요<br>→ 고속에서 <b>좌우로 흔들려요</b></div>
+    <div class="kr"><b>좌우가 다르면</b><br>두 바퀴를 합친 방향이 한쪽을 봐요<br>→ 핸들을 돌린 채로 가야 해요<br>→ <b>핸들이 삐뚤어져 보여요</b></div></div>
+    <p class="note" style="text-align:center;margin-top:6px">그림은 두 바퀴 방향의 평균으로 단순화했어요. 핸들 각도는 조향비 15:1로 계산했어요.</p>
   </section>
 
   <section class="card span2 m3">
@@ -230,16 +273,14 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
     <div class="cards" id="cards"></div>
   </section>
 
-  <section class="card span2">
-    <h2>타이어 마모 <small>타이어 바닥을 펼쳐 본 모습</small></h2>
-    <svg id="wear" viewBox="0 0 600 210"></svg>
-    <div class="explain" id="wearTxt"></div>
-  </section>
 </main>
 
 <footer>
-  정상 범위는 일반 승용차 앞바퀴 예시입니다(개별 토 0° ~ +0.2°, 총 토 0° ~ +0.4°). 구 교재는 토인 2~6mm라고 적혀 있어요(시험 대비). mm 값은 지름 약 40cm 기준으로 환산한 대략값입니다. 정확한 값은 차종별 정비지침서를 확인하세요.<br>
-  실제 차는 캐스터·캠버·부싱·타이어 상태 등이 함께 작용합니다. 이 화면은 토만 바꿔 본 단순 모형이고, 그림의 각도는 과장했습니다.
+  <ul><li>정상 범위는 일반 승용차 앞바퀴 <b>예시</b>예요: 개별 토 0° ~ +0.2°, 총 토 0° ~ +0.4°</li>
+  <li>구 교재에는 <b>토인 2~6mm</b>로 적혀 있어요 (시험 대비)</li>
+  <li>mm 값은 바퀴 지름 약 40cm로 환산한 대략값이에요</li>
+  <li>정확한 값은 차종별 <b>정비지침서</b>를 확인하세요</li>
+  <li>실제 차는 캐스터·캠버·부싱·타이어 상태가 함께 작용해요. 이 화면은 토만 바꿔 본 단순 모형이고, 그림 각도는 과장했어요.</li></ul>
 </footer>
 <div id="tip"></div>
 
@@ -345,43 +386,43 @@ function aWhy(t){
   let g='';
   if(WY.sc===0){
     const p=ease(((e%4)/3.4)>1?1:(e%4)/3.4);
-    g+=`<text x="170" y="24" text-anchor="middle" font-size="16" font-weight="800">똑바로 본 바퀴</text><text x="430" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="${RC}">오른쪽을 본 바퀴</text>`;
+    g+=`<text x="170" y="24" text-anchor="middle" font-size="18" font-weight="800">똑바로 본 바퀴</text><text x="430" y="24" text-anchor="middle" font-size="18" font-weight="800" fill="${RC}">오른쪽을 본 바퀴</text>`;
     g+=`<line x1="170" y1="280" x2="170" y2="50" stroke="#1f9d55" stroke-width="3" stroke-dasharray="7 6"/>`;
     g+=wTop(170,270-200*p,0,'R',{W:28,H:62,al:30,ac:'#1f9d55',ref:false});
     const ang=14,dx=Math.tan(ang*D2R)*200*p;
     g+=`<line x1="400" y1="280" x2="400" y2="50" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="5 5"/><line x1="400" y1="270" x2="${(400+Math.tan(ang*D2R)*220).toFixed(1)}" y2="50" stroke="${RC}" stroke-width="3" stroke-dasharray="7 6"/>`;
     g+=`<g transform="translate(${(400+dx).toFixed(1)} ${(270-200*p).toFixed(1)}) rotate(${ang})"><rect x="-14" y="-31" width="28" height="62" rx="8" fill="#2a2f3a"/><line x1="0" y1="-27" x2="0" y2="-50" stroke="${RC}" stroke-width="3"/><path d="M0 -61 L-7 -49 L7 -49Z" fill="${RC}"/></g>`;
-    g+=`<text x="420" y="292" text-anchor="middle" font-size="12" fill="#5b6475">가리키는 쪽으로 비스듬히 가요</text><text x="170" y="292" text-anchor="middle" font-size="12" fill="#5b6475">곧장 가요</text>`;
+    g+=`<text x="420" y="292" text-anchor="middle" font-size="14" fill="#5b6475">가리키는 쪽으로 비스듬히 가요</text><text x="170" y="292" text-anchor="middle" font-size="14" fill="#5b6475">곧장 가요</text>`;
   }else if(WY.sc===1){
     const u=e%6,bump=u>1.2&&u<1.6?Math.sin((u-1.2)/0.4*Math.PI):0;
     [[150,0.35,'살짝 토인','#1f9d55',1],[450,-0.35,'토아웃',RC,-1]].forEach(([cx,tv,lab,lc,k])=>{
       const dec=u<1.2?0:k>0?Math.exp(-(u-1.2)*2.2):Math.min(1,(u-1.2)/2.5);
       const wob=u<1.2?0:Math.sin((u-1.2)*7)*(k>0?dec*10:4+dec*16);
-      g+=`<text x="${cx}" y="22" text-anchor="middle" font-size="16" font-weight="800" fill="${lc}">${lab}</text>`;
+      g+=`<text x="${cx}" y="22" text-anchor="middle" font-size="18" font-weight="800" fill="${lc}">${lab}</text>`;
       // 지나온 길
       let d=`M${cx} 290`;for(let yy=290;yy>=150;yy-=6){const uu=u-(yy-150)/90;const dd=uu<1.2?0:k>0?Math.exp(-(uu-1.2)*2.2):Math.min(1,(uu-1.2)/2.5);const ww=uu<1.2?0:Math.sin((uu-1.2)*7)*(k>0?dd*10:4+dd*16);d+=` L${(cx+ww).toFixed(1)} ${yy}`}
       g+=`<path d="${d}" fill="none" stroke="${lc}" stroke-width="3" stroke-dasharray="6 5" opacity=".7"/>`;
       g+=carTop(cx+wob,150,wob*0.6,'#d5dbe5',1,1.25,tv,tv,EX);
       g+=arrowH(cx-60,92,k>0?22:-22,lc,4)+arrowH(cx+60,92,k>0?-22:22,lc,4);
-      g+=`<text x="${cx}" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="${lc}">${k>0?'→ 서로 버팀 ←':'← 서로 벌어짐 →'}</text>`;
+      g+=`<text x="${cx}" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="${lc}">${k>0?'→ 서로 버팀 ←':'← 서로 벌어짐 →'}</text>`;
     });
-    if(u>1.1&&u<2)g+=`<text x="300" y="160" text-anchor="middle" font-size="15" font-weight="800" fill="#d64545">툭! (작은 충격)</text>`;
-    g+=`<text x="150" y="296" text-anchor="middle" font-size="12" fill="#5b6475">금방 가라앉아요</text><text x="450" y="296" text-anchor="middle" font-size="12" fill="#5b6475">계속 흔들려요</text>`;
+    if(u>1.1&&u<2)g+=`<text x="300" y="160" text-anchor="middle" font-size="17" font-weight="800" fill="#d64545">툭! (작은 충격)</text>`;
+    g+=`<text x="150" y="296" text-anchor="middle" font-size="14" fill="#5b6475">금방 가라앉아요</text><text x="450" y="296" text-anchor="middle" font-size="14" fill="#5b6475">계속 흔들려요</text>`;
   }else{
     const k=ease(Math.min(e/2,1)),w2=ease(clamp((e-2)/2.5,0,1));
-    g+=`<text x="150" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="${RC}">차는 똑바로, 바퀴는 비스듬히</text>`;
+    g+=`<text x="150" y="24" text-anchor="middle" font-size="17" font-weight="800" fill="${RC}">차는 똑바로, 바퀴는 비스듬히</text>`;
     g+=`<line x1="150" y1="285" x2="150" y2="55" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="5 5"/>`;
     const sy=(e*90)%40;
     for(let yy=190+sy;yy<236;yy+=40)g+=`<path d="M138 ${yy.toFixed(1)} l-14 6 M140 ${(yy+10).toFixed(1)} l-14 6" stroke="#d64545" stroke-width="2.5" opacity="${k}"/>`;
     g+=`<g transform="translate(150 150) rotate(${(12*k).toFixed(1)})"><rect x="-18" y="-40" width="36" height="80" rx="10" fill="#2a2f3a"/><line x1="0" y1="-36" x2="0" y2="-62" stroke="${RC}" stroke-width="3"/><path d="M0 -74 L-7 -61 L7 -61Z" fill="${RC}"/></g>`;
     g+=arrowH(150,215,-46*k,'#d64545',4);
-    g+=`<text x="150" y="275" text-anchor="middle" font-size="13" font-weight="700" fill="#d64545">옆으로 문질러지며 굴러요</text>`;
-    g+=`<text x="345" y="24" text-anchor="middle" font-size="15" font-weight="800">톱날처럼 닳아요</text>`;
+    g+=`<text x="150" y="275" text-anchor="middle" font-size="15" font-weight="700" fill="#d64545">옆으로 문질러지며 굴러요</text>`;
+    g+=`<text x="345" y="24" text-anchor="middle" font-size="17" font-weight="800">톱날처럼 닳아요</text>`;
     g+=tread(345,40,0.8,'R',{w:90,h:180,amt:w2});
-    g+=`<text x="500" y="24" text-anchor="middle" font-size="15" font-weight="800">기름도 더 먹어요</text>`;
+    g+=`<text x="500" y="24" text-anchor="middle" font-size="17" font-weight="800">기름도 더 먹어요</text>`;
     const fa=-60+120*(1-0.35*w2);
-    g+=`<path d="M450 160 A50 50 0 0 1 550 160" fill="none" stroke="#c9cfd9" stroke-width="10"/><line x1="500" y1="160" x2="${(500+42*Math.cos((fa-90)*D2R)).toFixed(1)}" y2="${(160+42*Math.sin((fa-90)*D2R)).toFixed(1)}" stroke="#d64545" stroke-width="4" stroke-linecap="round"/><circle cx="500" cy="160" r="6" fill="#1d2330"/><text x="452" y="180" font-size="12" fill="#5b6475">E</text><text x="540" y="180" font-size="12" fill="#5b6475">F</text>`;
-    g+=`<text x="500" y="210" text-anchor="middle" font-size="12" fill="#5b6475">끌리는 만큼 힘이 더 들어요</text>`;
+    g+=`<path d="M450 160 A50 50 0 0 1 550 160" fill="none" stroke="#c9cfd9" stroke-width="10"/><line x1="500" y1="160" x2="${(500+42*Math.cos((fa-90)*D2R)).toFixed(1)}" y2="${(160+42*Math.sin((fa-90)*D2R)).toFixed(1)}" stroke="#d64545" stroke-width="4" stroke-linecap="round"/><circle cx="500" cy="160" r="6" fill="#1d2330"/><text x="452" y="180" font-size="14" fill="#5b6475">E</text><text x="540" y="180" font-size="14" fill="#5b6475">F</text>`;
+    g+=`<text x="500" y="210" text-anchor="middle" font-size="14" fill="#5b6475">끌리는 만큼 힘이 더 들어요</text>`;
   }
   $('why').innerHTML=g;
 }
@@ -405,13 +446,13 @@ function aWalk(t){
   for(let i=-1;i<5;i++){const y=230-i*60+off-60,isL=i%2===0;if(y<30||y>230)continue;
     const op=clamp((y-30)/60,0.15,1)*clamp((230-y)/30,0.2,1);
     g+=`<g opacity="${op.toFixed(2)}">`+footP(isL?118:162,y,isL?ang:-ang,isL?'L':'R',col)+`</g>`;}
-  g+=`<text x="140" y="252" text-anchor="middle" font-size="12" fill="#5b6475">위에서 본 발자국 (걸어가는 방향 ↑)</text>`;
+  g+=`<text x="140" y="252" text-anchor="middle" font-size="15" fill="#5b6475">위에서 본 발자국 (걸어가는 방향 ↑)</text>`;
   g+=`<text x="290" y="140" text-anchor="middle" font-size="40" font-weight="800" fill="#9aa3b2">=</text>`;
   g+=`<rect x="420" y="70" width="80" height="150" rx="20" fill="#d5dbe5"/><rect x="400" y="100" width="120" height="8" fill="#8d96a6"/><rect x="400" y="185" width="120" height="8" fill="#8d96a6"/>`;
   g+=wTop(390,104,ph*1.2,'L',{W:24,H:62,al:30,ac:col});
   g+=wTop(530,104,ph*1.2,'R',{W:24,H:62,al:30,ac:col});
   g+=`<rect x="378" y="160" width="24" height="56" rx="7" fill="#2a2f3a"/><rect x="518" y="160" width="24" height="56" rx="7" fill="#2a2f3a"/>`;
-  g+=`<text x="460" y="252" text-anchor="middle" font-size="12" fill="#5b6475">위에서 본 차 (앞 ↑)</text>`;
+  g+=`<text x="460" y="252" text-anchor="middle" font-size="15" fill="#5b6475">위에서 본 차 (앞 ↑)</text>`;
   g+=`<text x="460" y="30" text-anchor="middle" font-size="17" font-weight="800" fill="${col}">${ph>0.3?'토인':ph<-0.3?'토아웃':'토 0°'}</text>`;
   $('walk').innerHTML=g;
   const np=ph>0.5?1:ph<-0.5?-1:0;
@@ -421,15 +462,15 @@ function aWalk(t){
 /* ---------- 먼저 알고 가기 ---------- */
 function buildTop2(){
   const L=S.L,R=S.R,c=center(),bad=c.ad>N.cross;
-  let g=`<rect x="140" y="60" width="120" height="196" rx="24" fill="#d5dbe5"/><rect x="110" y="128" width="180" height="8" fill="#8d96a6"/><text x="200" y="88" text-anchor="middle" font-size="12" fill="#5b6475">▲ 차 앞</text>`;
-  g+=wTop(100,132,L,'L',{W:28,H:76,al:48,label:'왼쪽 '+fmt(L)});
-  g+=wTop(300,132,R,'R',{W:28,H:76,al:48,label:'오른쪽 '+fmt(R)});
-  const tx=(cx,t,s)=>Math.abs(t)>=0.05?`<text x="${cx}" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#d64545">${(s*t>0)?'오른쪽으로':'왼쪽으로'} 끌림</text>`:`<text x="${cx}" y="196" text-anchor="middle" font-size="12" fill="#1f9d55">끌림 거의 없음</text>`;
+  let g=`<rect x="140" y="60" width="120" height="196" rx="24" fill="#d5dbe5"/><rect x="110" y="128" width="180" height="8" fill="#8d96a6"/><text x="200" y="88" text-anchor="middle" font-size="17" fill="#5b6475">▲ 차 앞</text>`;
+  g+=wTop(100,132,L,'L',{W:28,H:76,al:48,label:'왼쪽 '+fmt(L),fs:18});
+  g+=wTop(300,132,R,'R',{W:28,H:76,al:48,label:'오른쪽 '+fmt(R),fs:18});
+  const tx=(cx,t,s)=>Math.abs(t)>=0.05?`<text x="${cx}" y="196" text-anchor="middle" font-size="17" font-weight="700" fill="#d64545">${(s*t>0)?'오른쪽으로':'왼쪽으로'} 끌림</text>`:`<text x="${cx}" y="196" text-anchor="middle" font-size="17" fill="#1f9d55">끌림 거의 없음</text>`;
   g+=tx(100,L,1)+tx(300,R,-1);
   const col=bad?'#d64545':'#1f9d55';
   g+=`<line x1="200" y1="240" x2="200" y2="150" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="5 4"/><g transform="translate(200 240) rotate(${(c.n*EX).toFixed(2)})"><line x1="0" y1="0" x2="0" y2="-74" stroke="${col}" stroke-width="6" stroke-linecap="round"/><path d="M0 -88 L-10 -72 L10 -72Z" fill="${col}"/></g>`;
-  g+=`<text x="200" y="274" text-anchor="middle" font-size="13" font-weight="800" fill="${col}">합친 방향: ${bad?(c.n>0?'오른쪽':'왼쪽'):'정면'}</text>`;
-  g+=`<text x="200" y="294" text-anchor="middle" font-size="13" font-weight="800">총 토 ${fmt(L+R)} (${kind(L+R)})</text>`;
+  g+=`<text x="200" y="276" text-anchor="middle" font-size="18" font-weight="800" fill="${col}">합친 방향: ${bad?(c.n>0?'오른쪽':'왼쪽'):'정면'}</text>`;
+  g+=`<text x="200" y="300" text-anchor="middle" font-size="18" font-weight="800">총 토 ${fmt(L+R)} (${kind(L+R)})</text>`;
   $('top2').innerHTML=`<g transform="translate(0 16)">${g}</g>`;
 }
 /* ---------- 입력 ---------- */
@@ -479,44 +520,44 @@ $('sym').addEventListener('click',e=>{
 /* ---------- 좌우 차이 → 핸들 센터 ---------- */
 /* ---------- 운전자가 느끼는 것 ---------- */
 function sc(tag,tc,title,svg,ch,note){
-  return `<div class="sc"><h3><span class="tag" style="background:${tc}">${tag}</span>${title}</h3>${svg?`<svg viewBox="0 0 300 150" style="background:#fafbfc;border-radius:10px">${svg}</svg>`:''}${ch?`<div class="chain2">${ch.map((x,i)=>(i?'<em>→</em>':'')+`<span>${x}</span>`).join('')}</div>`:''}${note?`<p class="note">${note}</p>`:''}</div>`;
+  return `<div class="sc"><h3><span class="tag" style="background:${tc}">${tag}</span>${title}</h3>${svg?`<svg viewBox="0 0 300 160" style="background:#fafbfc;border-radius:10px">${svg}</svg>`:''}${ch?`<div class="chain2">${ch.map((x,i)=>(i?'<em>→</em>':'')+`<span>${x}</span>`).join('')}</div>`:''}${note?`<p class="note">${note}</p>`:''}</div>`;
 }
 function buildCards(){
   const L=S.L,R=S.R,T=L+R,c=center(),drag=Math.abs(L)+Math.abs(R),dm=Math.tan(drag*D2R)*1000;
   const out=[];
   if(c.ad>N.cross){
     const swDir=c.sw>0?'왼쪽':'오른쪽',rot=clamp(-c.sw*3,-70,70);
-    const s=`<text x="75" y="18" text-anchor="middle" font-size="12" fill="#5b6475">정상</text><text x="225" y="18" text-anchor="middle" font-size="12" font-weight="800">지금</text><line x1="150" y1="10" x2="150" y2="145" stroke="#e3e6ec"/>`+wheelSW(75,80,0,40)+wheelSW(225,80,rot,40)+`<text x="225" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#d64545">직진 중 · ${swDir}으로 약 ${Math.abs(c.sw).toFixed(1)}°</text><text x="75" y="142" text-anchor="middle" font-size="11" fill="#5b6475">직진 중 · 가운데</text>`;
-    out.push(sc('좌우 차이','#d64545','"직진하는데 핸들이 삐뚤어요"',s,[`좌우 토 차이 ${c.ad.toFixed(2)}°`,`두 바퀴 합친 방향이 ${c.n>0?'오른쪽':'왼쪽'}`,`핸들을 ${swDir}으로 잡아야 직진`],'"핸들이 삐뚤어요"로 들어오는 대표 증상이에요. 토를 좌우 따로 맞춰서 핸들 센터를 잡아요.'));
+    const s=`<text x="75" y="18" text-anchor="middle" font-size="15" fill="#5b6475">정상</text><text x="225" y="18" text-anchor="middle" font-size="15" font-weight="800">지금</text><line x1="150" y1="10" x2="150" y2="145" stroke="#e3e6ec"/>`+wheelSW(75,80,0,40)+wheelSW(225,80,rot,40)+`<text x="225" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#d64545">${swDir}으로 ${Math.abs(c.sw).toFixed(1)}°</text><text x="75" y="142" text-anchor="middle" font-size="14" fill="#5b6475">가운데</text>`;
+    out.push(sc('좌우 차이','#d64545','"직진하는데 핸들이 삐뚤어요"',s,[`좌우 토 차이 ${c.ad.toFixed(2)}°`,`두 바퀴 합친 방향이 ${c.n>0?'오른쪽':'왼쪽'}`,`핸들을 ${swDir}으로 잡아야 직진`],'"핸들이 삐뚤어요"로 들어오는 대표 증상이에요.<br>👉 토를 좌우 따로 맞춰서 핸들 센터를 잡아요.'));
   }
   const pos=[['L',L],['R',R]].filter(([,v])=>wearOf(v).dir>0).sort((a,b)=>b[1]-a[1]);
   if(pos.length){const[sd,v]=pos[0];
-    const s=`<text x="85" y="18" text-anchor="middle" font-size="12" fill="#5b6475">정상</text><text x="215" y="18" text-anchor="middle" font-size="12" font-weight="800">지금 (${sd==='L'?'왼쪽':'오른쪽'} ${fmt(v)})</text>`+tread(85,26,N.ideal,sd,{w:66,h:98})+tread(215,26,v,sd,{w:66,h:98});
-    out.push(sc('토인 과대','#d98b00','"타이어 바깥쪽이 톱날처럼 닳아요"',s,['바퀴가 안쪽을 많이 봄','굴러가며 옆으로 문질러짐','바깥쪽 블록이 톱날처럼 닳음'],'손바닥으로 쓸어 보면 한쪽 방향으로만 걸려요(깃털 마모). 캠버 마모는 한쪽이 매끈하게 닳아서 구분돼요.'));}
+    const s=`<text x="85" y="18" text-anchor="middle" font-size="15" fill="#5b6475">정상</text><text x="215" y="18" text-anchor="middle" font-size="15" font-weight="800">지금 (${sd==='L'?'왼쪽':'오른쪽'} ${fmt(v)})</text>`+tread(85,26,N.ideal,sd,{w:66,h:98})+tread(215,26,v,sd,{w:66,h:98});
+    out.push(sc('토인 과대','#d98b00','"타이어 바깥쪽이 톱날처럼 닳아요"',s,['바퀴가 안쪽을 많이 봄','굴러가며 옆으로 문질러짐','바깥쪽 블록이 톱날처럼 닳음'],'손바닥으로 쓸면 한쪽 방향으로만 걸려요 (깃털 마모)<br>캠버 마모는 한쪽이 매끈하게 닳아서 구분돼요.'));}
   const neg=[['L',L],['R',R]].filter(([,v])=>wearOf(v).dir<0).sort((a,b)=>a[1]-b[1]);
   if(neg.length){const[sd,v]=neg[0];
-    const s=`<text x="85" y="18" text-anchor="middle" font-size="12" fill="#5b6475">정상</text><text x="215" y="18" text-anchor="middle" font-size="12" font-weight="800">지금 (${sd==='L'?'왼쪽':'오른쪽'} ${fmt(v)})</text>`+tread(85,26,N.ideal,sd,{w:66,h:98})+tread(215,26,v,sd,{w:66,h:98});
-    out.push(sc('토아웃','#2563eb','"타이어 안쪽이 톱날처럼 닳아요"',s,['바퀴가 바깥을 봄','굴러가며 옆으로 문질러짐','안쪽 블록이 톱날처럼 닳음'],'안쪽이라 밖에서는 잘 안 보여요. 핸들을 끝까지 꺾고 손으로 쓸어 확인해요.'));}
+    const s=`<text x="85" y="18" text-anchor="middle" font-size="15" fill="#5b6475">정상</text><text x="215" y="18" text-anchor="middle" font-size="15" font-weight="800">지금 (${sd==='L'?'왼쪽':'오른쪽'} ${fmt(v)})</text>`+tread(85,26,N.ideal,sd,{w:66,h:98})+tread(215,26,v,sd,{w:66,h:98});
+    out.push(sc('토아웃','#2563eb','"타이어 안쪽이 톱날처럼 닳아요"',s,['바퀴가 바깥을 봄','굴러가며 옆으로 문질러짐','안쪽 블록이 톱날처럼 닳음'],'안쪽이라 밖에서는 잘 안 보여요.<br>👉 핸들을 끝까지 꺾고 손으로 쓸어 확인해요.'));}
   if(T<-0.05){
-    const s=`<rect x="10" y="30" width="280" height="90" rx="8" fill="#5d6470"/><path d="M20 75 Q55 55 90 75 T160 75 T230 75 T290 75" fill="none" stroke="#ffb199" stroke-width="3" stroke-dasharray="7 5"/>`+carTop(250,75,90,'#e0582b',1,0.4)+`<text x="150" y="140" text-anchor="middle" font-size="12" fill="#5b6475">고속에서 차가 좌우로 흐름</text>`;
-    out.push(sc('토아웃','#2563eb','"고속에서 흔들리고 핸들이 예민해요"',s,['양쪽 바퀴가 바깥을 봄','서로 벌어지려 함','작은 충격에도 한쪽이 이김','좌우로 흔들림'],'홈 파인 길·바람에서 더 심해요. 코너 진입은 빨라서 일부러 토아웃을 주는 경주차도 있어요.'));
+    const s=`<rect x="10" y="30" width="280" height="90" rx="8" fill="#5d6470"/><path d="M20 75 Q55 55 90 75 T160 75 T230 75 T290 75" fill="none" stroke="#ffb199" stroke-width="3" stroke-dasharray="7 5"/>`+carTop(250,75,90,'#e0582b',1,0.4)+`<text x="150" y="140" text-anchor="middle" font-size="15" fill="#5b6475">고속에서 차가 좌우로 흐름</text>`;
+    out.push(sc('토아웃','#2563eb','"고속에서 흔들리고 핸들이 예민해요"',s,['양쪽 바퀴가 바깥을 봄','서로 벌어지려 함','작은 충격에도 한쪽이 이김','좌우로 흔들림'],'홈 파인 길·바람에서 더 심해요.<br>코너 진입이 빨라서 일부러 토아웃을 주는 경주차도 있어요.'));
   }
   if(dm>12){
-    const s=`<g transform="translate(80 75) rotate(14)"><rect x="-16" y="-38" width="32" height="76" rx="9" fill="#2a2f3a"/></g><path d="M58 110 l-16 6 M62 124 l-16 6 M66 96 l-16 6" stroke="#d64545" stroke-width="3"/><text x="80" y="140" text-anchor="middle" font-size="11" fill="#5b6475">끼익·웅 소리</text>`+
-      `<path d="M170 95 A45 45 0 0 1 260 95" fill="none" stroke="#c9cfd9" stroke-width="10"/><line x1="215" y1="95" x2="190" y2="70" stroke="#d64545" stroke-width="4" stroke-linecap="round"/><circle cx="215" cy="95" r="6" fill="#1d2330"/><text x="215" y="125" text-anchor="middle" font-size="11" fill="#5b6475">연비 손해</text>`;
+    const s=`<g transform="translate(80 75) rotate(14)"><rect x="-16" y="-38" width="32" height="76" rx="9" fill="#2a2f3a"/></g><path d="M58 110 l-16 6 M62 124 l-16 6 M66 96 l-16 6" stroke="#d64545" stroke-width="3"/><text x="80" y="140" text-anchor="middle" font-size="14" fill="#5b6475">끼익·웅 소리</text>`+
+      `<path d="M170 95 A45 45 0 0 1 260 95" fill="none" stroke="#c9cfd9" stroke-width="10"/><line x1="215" y1="95" x2="190" y2="70" stroke="#d64545" stroke-width="4" stroke-linecap="round"/><circle cx="215" cy="95" r="6" fill="#1d2330"/><text x="215" y="125" text-anchor="middle" font-size="14" fill="#5b6475">연비 손해</text>`;
     out.push(sc('가능성','#8d96a6','"연비가 떨어지고 타이어 소리가 나요"',s,[`1km에 옆으로 약 ${dm.toFixed(0)}m 끌림`,'구름 저항 늘어남','연비 손해·마찰 소리'],'정상(총 0.2°)이면 1km에 약 3.5m 정도예요.'));
   }
-  if(!out.length)out.push(sc('정상','#1f9d55','지금 값은 정상 범위예요','',null,'양쪽이 같고 아주 살짝 토인이라 핸들 센터·마모 걱정이 적어요. 위의 버튼(예: 좌우 다름)을 눌러 증상을 비교해 보세요.'));
-  const adj=`<line x1="40" y1="100" x2="150" y2="100" stroke="#8d96a6" stroke-width="10"/><text x="60" y="130" font-size="11" fill="#5b6475">스티어링 랙</text>`+
-    `<line x1="150" y1="100" x2="232" y2="100" stroke="#5b6475" stroke-width="6"/><rect x="176" y="92" width="16" height="16" rx="2" fill="#f2c94c"/><text x="184" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#b8860b">고정 너트</text>`+
-    `<path d="M196 114 A9 9 0 1 0 212 114" fill="none" stroke="#d64545" stroke-width="2.5"/><path d="M212 114 l-2 -8 l7 3z" fill="#d64545"/><text x="204" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#d64545">돌려서 길이 조절</text>`+
-    `<g transform="translate(262 70)"><rect x="-14" y="-40" width="28" height="80" rx="8" fill="#2a2f3a"/></g><line x1="232" y1="100" x2="255" y2="100" stroke="#5b6475" stroke-width="5"/><circle cx="232" cy="100" r="5" fill="#1d2330"/><text x="262" y="20" text-anchor="middle" font-size="11" fill="#5b6475">바퀴</text>`+
-    `<text x="96" y="30" text-anchor="middle" font-size="12" font-weight="800">위에서 본 모습 (예시)</text><text x="190" y="62" text-anchor="middle" font-size="11" fill="#5b6475">타이로드</text>`;
+  if(!out.length)out.push(sc('정상','#1f9d55','지금 값은 정상 범위예요','',null,'양쪽이 같고 아주 살짝 토인이라 핸들 센터·마모 걱정이 적어요.<br>👉 위의 버튼(예: 좌우 다름)을 눌러 증상을 비교해 보세요.'));
+  const adj=`<line x1="40" y1="100" x2="150" y2="100" stroke="#8d96a6" stroke-width="10"/><text x="60" y="130" font-size="14" fill="#5b6475">스티어링 랙</text>`+
+    `<line x1="150" y1="100" x2="232" y2="100" stroke="#5b6475" stroke-width="6"/><rect x="176" y="92" width="16" height="16" rx="2" fill="#f2c94c"/><text x="184" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#b8860b">고정 너트</text>`+
+    `<path d="M196 114 A9 9 0 1 0 212 114" fill="none" stroke="#d64545" stroke-width="2.5"/><path d="M212 114 l-2 -8 l7 3z" fill="#d64545"/><text x="204" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#d64545">돌려서 길이 조절</text>`+
+    `<g transform="translate(262 70)"><rect x="-14" y="-40" width="28" height="80" rx="8" fill="#2a2f3a"/></g><line x1="232" y1="100" x2="255" y2="100" stroke="#5b6475" stroke-width="5"/><circle cx="232" cy="100" r="5" fill="#1d2330"/><text x="262" y="20" text-anchor="middle" font-size="14" fill="#5b6475">바퀴</text>`+
+    `<text x="96" y="30" text-anchor="middle" font-size="15" font-weight="800">위에서 본 모습 (예시)</text><text x="190" y="62" text-anchor="middle" font-size="14" fill="#5b6475">타이로드</text>`;
   out.push(`<div class="sc"><h3><span class="tag" style="background:#5b6475">조정</span>토는 어떻게 맞춰요?</h3><svg viewBox="0 0 300 150" style="background:#fafbfc;border-radius:10px">${adj}</svg>
     <ul><li><b>타이로드</b> 길이를 돌려서 바꾸면 바퀴 앞쪽이 안팎으로 조금씩 돌아가요</li>
     <li>좌우를 <b>따로</b> 맞춰서 총 토와 <b>핸들 센터</b>를 함께 잡아요</li>
     <li>얼라인먼트에서 <b>가장 자주 조정</b>하는 값이에요</li></ul>
-    <p class="note"><b>틀어지는 원인:</b> 연석·포트홀 충격(타이로드 휨), 타이로드 엔드·볼조인트·부싱 유격, 하체 부품(타이로드·로어암·쇼바) 교환. 그래서 하체 부품을 바꾼 뒤엔 얼라인먼트를 같이 권해요.</p></div>`);
+    <p class="note"><b>틀어지는 원인</b></p><ul class="note"><li>연석·포트홀 충격 (타이로드 휨)</li><li>타이로드 엔드·볼조인트·부싱 유격</li><li>하체 부품 교환 (타이로드·로어암·쇼바)</li></ul><p class="note">👉 하체 부품을 바꾸면 얼라인먼트도 같이 봐요.</p></div>`);
   $('cards').innerHTML=out.join('');
 }
 
@@ -524,12 +565,12 @@ function buildCards(){
 function explain(){
   const L=S.L,R=S.R,T=L+R,c=center(),m=S.mode,nd=c.n>0?'오른쪽':'왼쪽';
   let h='';
-  if(m==='straight')h=(c.ad>N.cross?`<b>${nd}으로 흘러요.</b> 두 바퀴를 합친 방향이 ${nd}을 봐서, 똑바로 가려면 핸들을 반대로 잡아야 해요(핸들 삐뚤어짐). `:'')+
-    (T<-0.05?`<b>좌우로 흔들려요.</b> 토아웃(총 ${fmt(T)})이라 두 바퀴가 서로 벌어지려 해서 작은 충격에도 흔들려요. `:'')+
-    (c.ad<=N.cross&&T>=-0.05?`양쪽이 같고 살짝 토인이라 <b>똑바로, 흔들림 없이</b> 가요. 위의 "좌우 다름"이나 "양쪽 토아웃" 버튼으로 비교해 보세요.`:'')+'';
-  else if(m==='reverse')h=`뒤로 가면 바퀴의 '앞쪽'이 거꾸로 돼요. 그래서 <b>토인은 후진할 때 토아웃처럼</b>, 토아웃은 토인처럼 작용해요. 지금 총 ${fmt(T)} → 후진 땐 ${T>0.05?'토아웃처럼 돼서 조금 불안정해요':T<-0.05?'토인처럼 돼서 오히려 안정돼요':'거의 차이 없어요'}. 후진은 느려서 크게 문제 되진 않아요.`;
+  if(m==='straight')h=(c.ad>N.cross?`<b>${nd}으로 흘러요.</b><br>두 바퀴를 합친 방향이 ${nd}을 봐요.<br>→ 똑바로 가려면 핸들을 반대로 잡아야 해요 (핸들 삐뚤어짐)<br>`:'')+
+    (T<-0.05?`<b>좌우로 흔들려요.</b><br>토아웃(총 ${fmt(T)})이라 두 바퀴가 서로 벌어지려 해요.<br>→ 작은 충격에도 흔들려요<br>`:'')+
+    (c.ad<=N.cross&&T>=-0.05?`<b>똑바로, 흔들림 없이 가요.</b><br>양쪽이 같고 살짝 토인이에요.<br>위의 "좌우 다름"이나 "양쪽 토아웃" 버튼을 눌러 비교해 보세요.`:'')+'';
+  else if(m==='reverse')h=`<b>후진하면 토가 반대로 작용해요.</b><br>뒤로 가면 바퀴의 '앞쪽'이 거꾸로 되기 때문이에요.<br>토인 → 토아웃처럼 · 토아웃 → 토인처럼<br>지금 총 ${fmt(T)} → 후진 땐 ${T>0.05?'토아웃처럼 돼서 조금 불안정해요':T<-0.05?'토인처럼 돼서 오히려 안정돼요':'거의 차이 없어요'}<br>👉 후진은 느려서 크게 문제 되진 않아요.`;
   else{const left=m==='left';
-    h=`${left?'좌':'우'}회전 · 총 ${fmt(T)}: `+(T<-0.05?'토아웃이라 핸들을 꺾으면 <b>코너에 빨리 들어가요</b>(반응 빠름). 대신 직진에서는 예민해요.':T>0.6?'토인이 커서 <b>코너에 늦게 들어가고 바깥으로 넓게 돌아요</b>(반응 굼뜸). 타이어도 더 끌려요.':'정상 범위라 <b>정상 차와 거의 같은 길</b>로 돌아요.')+'';}
+    h=`${left?'좌':'우'}회전 · 총 ${fmt(T)}<br>`+(T<-0.05?'토아웃이라 <b>코너에 빨리 들어가요</b> (반응 빠름)<br>대신 직진에서는 예민해요.':T>0.6?'토인이 커서 <b>코너에 늦게 들어가고 바깥으로 넓게 돌아요</b> (반응 굼뜸)<br>타이어도 더 끌려요.':'정상 범위라 <b>정상 차와 거의 같은 길</b>로 돌아요.')+'';}
   $('explain').innerHTML=h;
 }
 function aDrive(t){
@@ -543,15 +584,15 @@ function aDrive(t){
     const wa=T<-0.05?Math.sin(p*Math.PI*5)*clamp(-T*60,0,40)*Math.min(p*1.5,1):0;
     g+=carTop(340,400,0,'#ffffff',0.35,1.6,N.ideal,N.ideal,EX);
     g+=carTop(340+drift+wa,400,clamp(drift/9+wa*0.5,-16,16),'#e0582b',1,1.6,L,R,EX);
-    g+=`<rect x="12" y="12" width="150" height="34" rx="8" fill="#1d2330" opacity=".8"/><text x="87" y="35" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">핸들 놓고 직진</text>`;
+    g+=`<rect x="12" y="12" width="260" height="56" rx="10" fill="#1d2330" opacity=".8"/><text x="142" y="50" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">핸들 놓고 직진</text>`;
   }else if(m==='reverse'){
     g+=`<rect width="680" height="560" fill="#5d6470"/>`;
     const off=(t/7)%60;
     for(const x of[200,480])for(let y=-60-off;y<620;y+=60)g+=`<rect x="${x-2}" y="${y.toFixed(1)}" width="4" height="30" fill="#fff" opacity=".8"/>`;
     const rv=-T,p=((t/1000)%5)/5,wa=rv<-0.05?Math.sin(p*Math.PI*4)*clamp(-rv*40,0,30)*Math.min(p*1.5,1):0;
     g+=carTop(340+wa,260,wa*0.4,'#e0582b',1,2,L,R,EX);
-    g+=`<path d="M340 420 L340 500" stroke="#fff" stroke-width="5"/><path d="M340 520 L328 498 L352 498Z" fill="#fff"/><text x="360" y="480" font-size="14" font-weight="700" fill="#fff">진행 방향 (후진)</text>`;
-    g+=`<rect x="12" y="12" width="300" height="56" rx="8" fill="#1d2330" opacity=".85"/><text x="24" y="35" font-size="14" font-weight="700" fill="#fff">차 앞 ↑ · 뒤로 가는 중 ↓</text><text x="24" y="57" font-size="13" fill="#ffd2c2">진행 방향으로 보면 ${T>0.05?'토인 → 토아웃처럼':T<-0.05?'토아웃 → 토인처럼':'토 0° 근처'}</text>`;
+    g+=`<path d="M340 420 L340 500" stroke="#fff" stroke-width="5"/><path d="M340 520 L328 498 L352 498Z" fill="#fff"/><text x="360" y="484" font-size="26" font-weight="700" fill="#fff">진행 방향 (후진)</text>`;
+    g+=`<rect x="12" y="12" width="500" height="96" rx="10" fill="#1d2330" opacity=".85"/><text x="28" y="50" font-size="26" font-weight="700" fill="#fff">차 앞 ↑ · 뒤로 가는 중 ↓</text><text x="28" y="90" font-size="24" fill="#ffd2c2">진행 방향으로 보면 ${T>0.05?'토인 → 토아웃처럼':T<-0.05?'토아웃 → 토인처럼':'토 0° 근처'}</text>`;
   }else{
     const left=m==='left',R0=250,Rr=R0*(1+clamp(T-N.ideal*2,-0.6,1.2)*0.22),sx=left?470:210,sy=540;
     g+=`<rect width="680" height="560" fill="#5d6470"/>`;
@@ -567,15 +608,6 @@ function aDrive(t){
   $('drive').innerHTML=g;
 }
 
-/* ---------- 타이어 마모 ---------- */
-function buildWear(){
-  const L=S.L,R=S.R;
-  let g=`<text x="170" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="${LC}">왼쪽 앞 ${fmt(L)}</text><text x="430" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="${RC}">오른쪽 앞 ${fmt(R)}</text>`;
-  g+=tread(170,32,L,'L',{w:110,h:150});g+=tread(430,32,R,'R',{w:110,h:150});
-  $('wear').innerHTML=g;
-  const d=(nm,v)=>{const w=wearOf(v);return w.dir>0?`${nm}(${fmt(v)}): 안쪽을 많이 봐서 <b>바깥쪽</b> 블록이 톱날처럼 닳아요.`:w.dir<0?`${nm}(${fmt(v)}): 바깥을 봐서 <b>안쪽</b> 블록이 톱날처럼 닳아요. 밖에서 잘 안 보이니 손으로 쓸어 확인하세요.`:`${nm}(${fmt(v)}): 고르게 닳아요.`};
-  $('wearTxt').innerHTML=d('왼쪽',L)+'<br>'+d('오른쪽',R)+'<br><span style="color:#5b6475;font-size:12px">※ 깃털 마모 = 블록 한쪽 모서리만 깎여 톱날처럼 된 것. 손바닥으로 한 방향으로 쓸면 매끈하고 반대로 쓸면 걸려요. 캠버 마모는 한쪽이 매끈하게 닳아요.</span>';
-}
 
 /* ---------- 용어 풍선 ---------- */
 document.addEventListener('click',e=>{
@@ -593,7 +625,7 @@ function update(){
   $('vL').innerHTML=v(S.L);$('vR').innerHTML=v(S.R);
   const T=tot(),ok=T>=N.tmin-0.001&&T<=N.tmax+0.001;
   $('tot').innerHTML=`총 토 = 왼쪽 + 오른쪽 = <b>${fmt(T)}</b> (약 ${mm(T)} ${kind(T)==='0'?'':kind(T)}) <span class="badge ${ok?'ok':'warn'}">${ok?'정상':'범위 밖'}</span>`;
-  buildTop2();buildSym();buildCards();buildWear();explain();
+  buildTop2();buildSym();buildCards();explain();
 }
 const VIS=new Set();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?VIS.add(e.target.id):VIS.delete(e.target.id)));
