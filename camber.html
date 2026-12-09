@@ -195,11 +195,6 @@ footer{max-width:1120px;margin:0 auto;padding:4px 16px 28px;font-size:12px;color
     <div class="cards" id="cards"></div>
   </section>
 
-  <section class="card span2">
-    <h2>타이어 마모 <small>타이어 바닥을 펼쳐 본 모습</small></h2>
-    <svg id="wear" viewBox="0 0 600 200"></svg>
-    <div class="explain" id="wearTxt"></div>
-  </section>
 </main>
 
 <footer>
@@ -434,23 +429,23 @@ function bar(p,c){return `<div class="bar"><i class="${c}" style="width:${clamp(
 function judge(c){return c>N.max?['warn','정의 캠버 과대']:c<N.min?['warn','부의 캠버 과대']:['ok','정상']}
 function buildSym(){
   const L=S.L,R=S.R,diff=L-R,ad=Math.abs(diff),avg=(L+R)/2,dir=diff>0?'왼쪽':'오른쪽';
-  const wL=wearOf(L),wR=wearOf(R),pf=pfrac(avg),pc=pfrac(avg+N.roll);
+  const wL=wearOf(L),wR=wearOf(R),pf=Math.min(pfrac(L),pfrac(R)),pcL=pfrac(L+N.roll),pcR=pfrac(R+N.roll),pc=Math.min(pcL,pcR),ws=pcL<=pcR?'왼쪽':'오른쪽',wt=pcL<=pcR?'오른쪽':'왼쪽',fs=pfrac(L)<=pfrac(R)?'왼쪽':'오른쪽';
   const pullB=ad>N.cross?`<span class="badge ${ad>1?'bad':'warn'}">${dir}으로 쏠림</span>`:`<span class="badge ok">${ad>0.25?'아주 약함':'없음'}</span>`;
   const wb=k=>`<button class="why${openWhy.has(k)?' on':''}" data-w="${k}">왜?</button>`;
   const ch=k=>openWhy.has(k)?W[k]:'';
   const W={
     pull: ad>N.cross?chain([`왼쪽 ${fmt(L)}`,`오른쪽 ${fmt(R)}`,'기운 바퀴는 기운 쪽으로 가려 함',`더 정(+) 쪽인 ${dir} 바퀴가 이김`,`${dir}으로 쏠림`],'아래 "좌우 차이 → 쏠림"에서 그림으로 볼 수 있어요')
       :chain(['양쪽 기울기 비슷','양쪽이 미는 힘이 같음','비겨서 똑바로 감']),
-    wear: chain((wL.dir>0||wR.dir>0)?['위가 바깥으로 기욺(정의 캠버)','바깥 모서리에 무게가 몰림','바깥쪽만 빨리 닳음']:(wL.dir<0||wR.dir<0)?['위가 안쪽으로 기욺(부의 캠버)','안쪽 모서리에 무게가 몰림','안쪽만 닳음 (밖에서 잘 안 보임)']:['거의 똑바로 섬','고르게 닿음','고르게 닳음'],'아래 "타이어 마모"에서 바닥 모양을 볼 수 있어요'),
+    wear: chain(wL.dir*wR.dir<0?[`왼쪽 ${fmt(L)}: ${wL.dir>0?'위가 바깥으로 → 바깥쪽':'위가 안쪽으로 → 안쪽'}이 닳음`,`오른쪽 ${fmt(R)}: ${wR.dir>0?'위가 바깥으로 → 바깥쪽':'위가 안쪽으로 → 안쪽'}이 닳음`]:(wL.dir>0||wR.dir>0)?['위가 바깥으로 기욺(정의 캠버)','바깥 모서리에 무게가 몰림','바깥쪽만 빨리 닳음']:(wL.dir<0||wR.dir<0)?['위가 안쪽으로 기욺(부의 캠버)','안쪽 모서리에 무게가 몰림','안쪽만 닳음 (밖에서 잘 안 보임)']:['거의 똑바로 섬','고르게 닿음','고르게 닳음'],'아래 "운전자가 느끼는 것" 카드에서 바닥 모양을 볼 수 있어요'),
     flat: chain(['많이 기울수록','한쪽 모서리 위주로 닿음','닿는 면이 좁아짐','급제동·빗길에서 덜 붙음']),
-    corner: chain(['코너에서 차체가 바깥으로 기욺','바깥 바퀴 위도 바깥으로(정 쪽) 더 기욺',avg+N.roll>1.2?'원래 정(+) 쪽이면 모서리만 닿음 → 바깥으로 밀림':'미리 부(−)면 평평해짐 → 꽉 붙음'],'<span class="golink" data-go="roll">주행해 보기 → \'코너에서 차가 기울 때\'</span>에서 움직임으로 볼 수 있어요')
+    corner: chain(['코너에서 차체가 바깥으로 기욺','바깥 바퀴 위도 바깥으로(정 쪽) 더 기욺',Math.max(L,R)+N.roll>1.2?'원래 정(+) 쪽이면 모서리만 닿음 → 바깥으로 밀림':'미리 부(−)면 평평해짐 → 꽉 붙음'],'<span class="golink" data-go="roll">주행해 보기 → \'코너에서 차가 기울 때\'</span>에서 움직임으로 볼 수 있어요')
   };
   const jL=judge(L),jR=judge(R);
   $('sym').innerHTML=`
   <div class="item"><span class="name">쏠림${wb('pull')}</span><div>${pullB}</div><span class="txt">${ad>N.cross?`좌우 차이 ${ad.toFixed(2)}° → 더 정(+) 쪽(위가 바깥)인 ${dir}으로 끌려감`:'좌우 차이 0.5° 이내 → 똑바로 감'}</span>${ch('pull')}</div>
   <div class="item"><span class="name">타이어 마모${wb('wear')}</span><div><span class="legendL">왼쪽</span> <span class="badge ${wL.k}">${wL.t}</span> <span class="legendR">오른쪽</span> <span class="badge ${wR.k}">${wR.t}</span></div>${ch('wear')}</div>
-  <div class="item"><span class="name">직진 때 닿는 면${wb('flat')}</span>${bar(pf*100,pf>=0.8?'ok':pf>=0.6?'warn':'bad')}<span class="txt">${Math.round(pf*100)}% · ${pf>=0.8?'평평하게 잘 닿음':'한쪽 모서리 위주로 닿음 → 급제동·빗길에서 덜 붙음'}</span>${ch('flat')}</div>
-  <div class="item"><span class="name">코너 때 붙는 힘${wb('corner')}</span>${bar(pc*100,pc>=0.75?'ok':pc>=0.55?'warn':'bad')}<span class="txt">${Math.round(pc*100)}% · ${pc>=0.75?'바깥 바퀴가 코너에서 평평하게 버팀':'바깥 바퀴가 코너에서 모서리만 닿음 → 바깥으로 밀림'}</span>${ch('corner')}</div>
+  <div class="item"><span class="name">직진 때 닿는 면${wb('flat')}</span>${bar(pf*100,pf>=0.8?'ok':pf>=0.6?'warn':'bad')}<span class="txt">${Math.round(pf*100)}% · ${pf>=0.8?'양쪽 다 평평하게 잘 닿음':`${Math.abs(L-R)<0.01?'양쪽':fs} 바퀴가 한쪽 모서리 위주로 닿음 → 급제동·빗길에서 덜 붙음`}</span>${ch('flat')}</div>
+  <div class="item"><span class="name">코너 때 붙는 힘${wb('corner')}</span>${bar(pc*100,pc>=0.75?'ok':pc>=0.55?'warn':'bad')}<span class="txt">${Math.round(pc*100)}% · ${pc>=0.75?'바깥 바퀴가 코너에서 평평하게 버팀':`${Math.abs(L-R)<0.01?'양쪽 코너 모두':`${ws} 바퀴가 바깥이 되는 ${wt} 코너에서`} 모서리만 닿음 → 바깥으로 밀림`}</span>${ch('corner')}</div>
   <div class="item"><span class="name">개별 판정</span><div><span class="legendL">왼쪽 ${fmt(L)}</span> <span class="badge ${jL[0]}">${jL[1]}</span> <span class="legendR">오른쪽 ${fmt(R)}</span> <span class="badge ${jR[0]}">${jR[1]}</span></div></div>`;
 }
 $('sym').addEventListener('click',e=>{
@@ -494,7 +489,7 @@ function buildCards(){
   if(pos.length){
     const [sd,c]=pos[0];
     const s=`<text x="85" y="18" text-anchor="middle" font-size="12" fill="#5b6475">정상</text><text x="215" y="18" text-anchor="middle" font-size="12" font-weight="800">지금 (${sd==='L'?'왼쪽':'오른쪽'} ${fmt(c)})</text>`+tread(85,26,N.ideal,sd,{w:66,h:98})+tread(215,26,c,sd,{w:66,h:98});
-    out.push(sc('정의 캠버 과대','#d98b00','"타이어 바깥쪽만 닳아요"',s,['위가 바깥으로 기욺(정의 캠버)','바깥 모서리에 무게가 몰림','바깥쪽만 빨리 닳음'],'바깥쪽이라 눈에 잘 띄어서 차주도 쉽게 알아채요.'));
+    out.push(sc('정의 캠버 과대','#d98b00','"타이어 바깥쪽만 닳아요"',s,['위가 바깥으로 기욺(정의 캠버)','바깥 모서리에 무게가 몰림','바깥쪽만 빨리 닳음'],'바깥쪽이라 눈에 잘 띄어서 차주도 쉽게 알아채요.<br>※ 한쪽 마모는 토가 틀어져도 생겨요 (토 탭 참고).'));
   }
   const neg=[['L',L],['R',R]].filter(([,c])=>c<N.min).sort((a,b)=>a[1]-b[1]);
   if(neg.length){
@@ -505,15 +500,18 @@ function buildCards(){
     out.push(sc('부의 캠버 과대','#2563eb','"타이어 안쪽만 닳아요 (밖에선 안 보여요)"',s,['위가 안쪽으로 기욺(부의 캠버)','안쪽 모서리에 무게가 몰림','안쪽만 닳음'],'핸들을 끝까지 꺾거나 리프트에 올려야 보여요. 차고를 낮춘 차에서 흔해요. 철심이 보일 때까지 모르고 타기 쉬워요.'));
   }
   if(Math.max(L,R)>N.max){
-    const c=Math.max(L,R),Rr=80*(1+clamp((pfrac(N.ideal+N.roll)-pfrac(c+N.roll))*1.6,0,0.45));
-    const s=`<path d="M210 132 A80 80 0 0 0 130 52" fill="none" stroke="#1f9d55" stroke-width="3" stroke-dasharray="6 5"/>`+
-      `<path d="M210 132 A${Rr.toFixed(1)} ${Rr.toFixed(1)} 0 0 0 ${(210-Rr).toFixed(1)} ${(132-Rr).toFixed(1)}" fill="none" stroke="#d64545" stroke-width="3"/>`+
-      `<text x="8" y="146" font-size="11" fill="#5b6475">위에서 본 회전 · <tspan fill="#1f9d55" font-weight="700">초록 = 정상</tspan> · <tspan fill="#d64545" font-weight="700">빨강 = 실제(밀림)</tspan></text>`+foot(268,30,c+N.roll,'R',{w:40,h:50,txt:false})+`<text x="268" y="96" text-anchor="middle" font-size="11" fill="#5b6475">바깥 바퀴</text>`;
-    out.push(sc('정의 캠버 과대','#d98b00','"코너에서 바깥으로 밀려요"',s,['코너에서 차체가 바깥으로 기욺','바깥 바퀴가 정(+) 쪽으로 더 기욺','모서리만 닿아 덜 붙음','바깥으로 밀림'],'원래 정(+) 쪽인 바퀴가 바깥 바퀴가 되는 방향의 코너에서 더 심해요.'));
+    const sd=L>=R?'L':'R',c=Math.max(L,R),Rr=80*(1+clamp((pfrac(N.ideal+N.roll)-pfrac(c+N.roll))*1.6,0,0.45));
+    const m=sd==='R'?1:-1,X=x=>(150+m*(x-150)).toFixed(1),sw=sd==='R'?0:1,wx=sd==='R'?250:50;
+    const sn=sd==='L'?'왼쪽':'오른쪽',tn=sd==='L'?'오른쪽':'왼쪽';
+    const s=`<path d="M${X(210)} 132 A80 80 0 0 ${sw} ${X(130)} 52" fill="none" stroke="#1f9d55" stroke-width="3" stroke-dasharray="6 5"/>`+
+      `<path d="M${X(210)} 132 A${Rr.toFixed(1)} ${Rr.toFixed(1)} 0 0 ${sw} ${X(210-Rr)} ${(132-Rr).toFixed(1)}" fill="none" stroke="#d64545" stroke-width="3"/>`+
+      `<text x="8" y="146" font-size="11" fill="#5b6475">위에서 본 ${tn} 코너 · <tspan fill="#1f9d55" font-weight="700">초록 = 정상</tspan> · <tspan fill="#d64545" font-weight="700">빨강 = 실제(밀림)</tspan></text>`+
+      foot(wx,24,c+N.roll,sd,{w:40,h:50,txt:false,io:true})+`<text x="${wx}" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#5b6475">바깥 바퀴</text><text x="${wx}" y="104" text-anchor="middle" font-size="11" fill="#5b6475">(${sn} ${fmt(c)})</text>`;
+    out.push(sc('정의 캠버 과대','#d98b00','"코너에서 바깥으로 밀려요"',s,['코너에서 차체가 바깥으로 기욺','바깥 바퀴가 정(+) 쪽으로 더 기욺','바깥 모서리만 닿아 덜 붙음','바깥으로 밀림'],`${sn} 바퀴가 바깥이 되는 ${tn} 코너에서 더 심해요. 바퀴 그림의 빨간 부분 = 땅에 닿는 바깥 모서리예요.`));
   }
   if(Math.min(L,R)<-1.5){
-    const c=Math.min(L,R);
-    const s=`<text x="80" y="18" text-anchor="middle" font-size="12" fill="#5b6475">정상 (${fmt(N.ideal)})</text><text x="220" y="18" text-anchor="middle" font-size="12" font-weight="800">지금 (${fmt(c)})</text>`+foot(80,30,N.ideal,'R',{w:70,h:84,io:true})+foot(220,30,c,'R',{w:70,h:84,io:true});
+    const sd=L<=R?'L':'R',c=Math.min(L,R),sn=sd==='L'?'왼쪽':'오른쪽';
+    const s=`<text x="80" y="18" text-anchor="middle" font-size="12" fill="#5b6475">정상 (${fmt(N.ideal)})</text><text x="220" y="18" text-anchor="middle" font-size="12" font-weight="800">지금 (${sn} ${fmt(c)})</text>`+foot(80,30,N.ideal,sd,{w:70,h:84,io:true})+foot(220,30,c,sd,{w:70,h:84,io:true});
     out.push(sc('가능성','#8d96a6','"급제동·빗길에서 덜 붙어요"',s,['부의 캠버가 큼','직진 때 안쪽 모서리 위주로 닿음','닿는 면 좁아짐','제동·빗길 접지 불리'],'코너는 잘 붙지만 직진에서 손해예요. 그래서 "부의 캠버가 클수록 좋다"가 아니에요.'));
   }
   if(!out.length)out.push(sc('정상','#1f9d55','지금 값은 정상 범위예요','',null,'양쪽이 비슷하고 정상 범위 안이라 쏠림·편마모 걱정이 적어요. 위의 버튼(예: 왼쪽 정의 캠버 큼)을 눌러 증상을 비교해 보세요.'));
@@ -583,16 +581,6 @@ function aDrive(t){
   $('drive').innerHTML=g;
 }
 
-/* ---------- 타이어 마모 ---------- */
-function buildWear(){
-  const L=S.L,R=S.R;
-  let g=`<text x="170" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="${LC}">왼쪽 앞 ${fmt(L)}</text><text x="430" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="${RC}">오른쪽 앞 ${fmt(R)}</text>`;
-  g+=tread(170,32,L,'L',{w:110,h:140});g+=tread(430,32,R,'R',{w:110,h:140});
-  $('wear').innerHTML=g;
-  const d=(nm,c)=>{const w=wearOf(c);return w.dir>0?`${nm}(${fmt(c)}): 위가 바깥으로 기울어 <b>바깥쪽</b>이 닳아요.`:w.dir<0?`${nm}(${fmt(c)}): 위가 안쪽으로 기울어 <b>안쪽</b>이 닳아요. 밖에서는 잘 안 보이니 꼭 바닥까지 확인하세요.`:`${nm}(${fmt(c)}): 고르게 닳아요.`};
-  $('wearTxt').innerHTML=d('왼쪽',L)+'<br>'+d('오른쪽',R)+'<br><span style="color:#5b6475;font-size:12px">※ 한쪽 모서리 마모는 토(바퀴가 안팎으로 벌어짐)가 틀어져도 생겨요. 토는 다음 탭에서 다룹니다.</span>';
-}
-
 /* ---------- 용어 풍선 ---------- */
 document.addEventListener('click',e=>{
   const tp=$('tip'),el=e.target.closest('.term');
@@ -606,7 +594,7 @@ document.addEventListener('click',e=>{
 /* ---------- 실행 ---------- */
 function update(){
   $('vL').textContent=fmt(S.L);$('vR').textContent=fmt(S.R);
-  buildSide2();buildSym();buildPull();buildCards();buildWear();explain();
+  buildSide2();buildSym();buildPull();buildCards();explain();
 }
 const VIS=new Set();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?VIS.add(e.target.id):VIS.delete(e.target.id)));
